@@ -22,7 +22,7 @@ export function Exams() {
         <div className="row wrap" style={{ gap: 8, marginTop: 16 }}>
           <span className="chip"><FileText /> {INFO_EXAME.questoes} questões · {INFO_EXAME.alternativas} alternativas</span>
           <span className="chip ok"><CircleCheck /> Aprova com {INFO_EXAME.aprovacao} acertos</span>
-          <span className="chip"><Info /> {INFO_EXAME.vigencia}</span>
+          <span className="chip long"><Info /> {INFO_EXAME.vigencia}</span>
         </div>
       </section>
 
@@ -60,11 +60,11 @@ export function Exams() {
         <div className="eyebrow">Mapa de calor</div>
         <h2 style={{ fontSize: 19, margin: '4px 0 18px' }}>Questões por disciplina em cada edição</h2>
         <div style={{ overflowX: 'auto' }}>
-          <div className="heat" style={{ minWidth: 560 }}>
+          <div className="heat">
             <div className="heat-row" style={{ color: 'var(--muted)', fontSize: 12, fontWeight: 650 }}>
               <span>Disciplina</span>
-              {PROVAS.map((p) => <span key={p.id} style={{ textAlign: 'center' }} className="mono">{p.id}</span>)}
-              <span style={{ textAlign: 'center' }}>Média</span>
+              {PROVAS.map((p) => <span key={p.id} style={{ textAlign: 'center' }} className="mono"><span className="hide-mobile">{p.id}</span><span className="only-mobile">{p.id.slice(2)}</span></span>)}
+              <span style={{ textAlign: 'center' }}><span className="hide-mobile">Média</span><span className="only-mobile">Méd.</span></span>
             </div>
             {media.map((d) => (
               <div key={d.id} className="heat-row">

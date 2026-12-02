@@ -60,7 +60,7 @@ function Flashcards() {
         <Layers />
         <h3 style={{ color: 'var(--text)', marginBottom: 6 }}>Seus cartões aparecem aqui</h3>
         <p style={{ maxWidth: 420, margin: '0 auto 18px' }}>Cada lição concluída libera os flashcards dela. Se preferir, libere todos os {CARDS.length} cartões agora.</p>
-        <div className="row" style={{ justifyContent: 'center', gap: 10 }}>
+        <div className="row wrap" style={{ justifyContent: 'center', gap: 10 }}>
           <a className="btn btn-primary" href="#/trilha">Ir para a trilha <ArrowRight /></a>
           <button className="btn" onClick={() => { dispatch({ type: 'adicionarCards', ids: CARDS.map((c) => c.id) }); avisar('Todos os cartões foram liberados') }}><Unlock /> Liberar todos</button>
         </div>

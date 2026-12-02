@@ -1,6 +1,6 @@
 {
-  "name": "Suficiente · Rumo ao CRC",
-  "short_name": "Suficiente",
+  "name": "Rota CRC",
+  "short_name": "Rota CRC",
   "description": "Trilha de estudos para o Exame de Suficiência do CFC (banca FGV).",
   "start_url": "/",
   "display": "standalone",

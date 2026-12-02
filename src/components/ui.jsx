@@ -34,11 +34,11 @@ export function Logo({ size = 40 }) {
       </defs>
       <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#lg-a)" />
       <rect x="2" y="2" width="44" height="44" rx="14" fill="none" stroke="rgba(255,255,255,.35)" />
-      {/* razonete estilizado: o "T" das partidas dobradas */}
-      <path d="M12 16h24" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" />
-      <path d="M24 16v19" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" />
-      <path d="M14.5 23.5l3 3 5-6" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none" opacity=".95" />
-      <path d="M28 23h6M28 28h4" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" opacity=".8" />
+      {/* rota: partida → caminho sinuoso → destino (marcador) */}
+      <path d="M13 36 C13 28, 27 30, 26 23 C25 17, 18 18, 20 13" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" strokeDasharray="0.1 5" fill="none" opacity=".9" />
+      <circle cx="13" cy="36" r="3.2" fill="#fff" />
+      <path d="M33 9.5c-3.6 0-6.3 2.7-6.3 6.1 0 4.4 6.3 10.4 6.3 10.4s6.3-6 6.3-10.4c0-3.4-2.7-6.1-6.3-6.1z" fill="#fff" />
+      <circle cx="33" cy="15.6" r="2.3" fill="url(#lg-a)" />
     </svg>
   )
 }

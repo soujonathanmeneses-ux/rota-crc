@@ -1,4 +1,4 @@
-# Suficiente · Rumo ao CRC
+# Rota CRC
 
 App de estudo para o **Exame de Suficiência do CFC** (banca FGV).
 

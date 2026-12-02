@@ -13,8 +13,8 @@ export default function More() {
       <div className="row" style={{ gap: 12, marginBottom: 20 }}>
         <Logo size={44} />
         <div>
-          <h1 style={{ fontSize: 24 }}>Suficiente</h1>
-          <span className="muted" style={{ fontSize: 13 }}>Seu app de estudo para o Exame de Suficiência</span>
+          <h1 style={{ fontSize: 24 }}>Rota CRC</h1>
+          <span className="muted" style={{ fontSize: 13 }}>O caminho certo até o seu registro no CRC</span>
         </div>
       </div>
       <div className="stack">

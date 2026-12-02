@@ -36,11 +36,11 @@ export function Sidebar({ rota }) {
   const lv = nivel(state.xp)
   return (
     <aside className="sidebar">
-      <a href="#/" className="brand" aria-label="Suficiente — início">
+      <a href="#/" className="brand" aria-label="Rota CRC — início">
         <Logo size={40} />
         <div>
-          <div className="brand-name">Suficiente</div>
-          <div className="brand-sub">Rumo ao CRC · FGV</div>
+          <div className="brand-name">Rota CRC</div>
+          <div className="brand-sub">Seu caminho até o registro</div>
         </div>
       </a>
       <nav className="stack gap-s" style={{ gap: 4 }}>

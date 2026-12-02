@@ -154,11 +154,18 @@ export default function Home() {
           <Sparkles />
           <p>Estudantes a partir do <strong>5º semestre</strong> já podem prestar o exame.</p>
         </div>
-        <div className="grid g4" style={{ marginTop: 18 }}>
-          <div className="row" style={{ gap: 12 }}><FileText style={{ color: 'var(--accent-3)' }} /><div><strong>50 questões</strong><div className="muted" style={{ fontSize: 13 }}>4 alternativas (A–D)</div></div></div>
-          <div className="row" style={{ gap: 12 }}><Target style={{ color: 'var(--accent)' }} /><div><strong>25 acertos</strong><div className="muted" style={{ fontSize: 13 }}>para ser aprovado</div></div></div>
-          <div className="row" style={{ gap: 12 }}><Clock style={{ color: 'var(--accent-2)' }} /><div><strong>4 horas</strong><div className="muted" style={{ fontSize: 13 }}>das 10h às 14h</div></div></div>
-          <div className="row" style={{ gap: 12 }}><Calculator style={{ color: 'var(--warn)' }} /><div><strong>Calculadora</strong><div className="muted" style={{ fontSize: 13 }}>HP 12C e Casio FX-82 permitidas</div></div></div>
+        <div className="facts">
+          {[
+            [FileText, 'var(--accent-3)', '50 questões', 'Alternativas A a D'],
+            [Target, 'var(--accent)', '25 acertos', 'Nota para aprovar'],
+            [Clock, 'var(--accent-2)', '4 horas', 'Das 10h às 14h'],
+            [Calculator, 'var(--warn)', 'Calculadora', 'HP 12C ou FX-82'],
+          ].map(([I, c, t, s]) => (
+            <div className="fact" key={t}>
+              <span className="fact-ic" style={{ color: c, background: `color-mix(in srgb, ${c} 14%, transparent)` }}><I /></span>
+              <div><strong>{t}</strong><span>{s}</span></div>
+            </div>
+          ))}
         </div>
       </section>
     </div>

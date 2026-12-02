@@ -535,6 +535,14 @@ select option { background: var(--bg-2); color: var(--text); }
   border-left: 3px solid var(--ok); font-size: 14px; color: var(--text-2); line-height: 1.45;
 }
 .notice svg { width: 18px; height: 18px; flex: none; color: var(--ok); }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.fact { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--r-md); background: var(--glass-soft); border: 1px solid var(--line); min-width: 0; }
+.fact-ic { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; flex: none; }
+.fact-ic svg { width: 19px; height: 19px; }
+.fact strong { display: block; font-size: 15px; line-height: 1.3; }
+.fact > div > span { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+@media (max-width: 1080px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .fact { flex-direction: column; align-items: flex-start; gap: 10px; } }
 .only-mobile { display: none; }
 .path { --k: 1; padding-top: 30px !important; }
 .soon { opacity: 0.7; border-style: dashed !important; }

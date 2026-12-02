@@ -1,7 +1,7 @@
 {
   "name": "Rota CRC",
   "short_name": "Rota CRC",
-  "description": "Trilha de estudos para o Exame de Suficiência do CFC (banca FGV).",
+  "description": "Trilha de estudos para o exame do CFC (banca FGV).",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#06080f",

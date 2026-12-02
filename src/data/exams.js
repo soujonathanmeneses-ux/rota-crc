@@ -1,4 +1,4 @@
-// Raio-x das 5 últimas provas aplicadas pela FGV (Exame de Suficiência CFC)
+// Raio-x das 5 últimas provas aplicadas pela FGV (Exame do CFC)
 // Classificação de cada questão feita a partir dos cadernos oficiais.
 // As descrições são resumos próprios do assunto cobrado (não reproduzem os enunciados).
 

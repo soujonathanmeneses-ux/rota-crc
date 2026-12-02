@@ -95,8 +95,8 @@ export const etica = [
     resumo: 'Decreto-Lei 9.295/46 e o Regulamento Geral (Res. 1.612/21).',
     tempo: 8,
     blocos: [
-      { t: 'lista', itens: ['**Decreto-Lei 9.295/1946**: cria o CFC e os CRCs, define as atribuições do contador e exige registro no CRC para exercer a profissão. A Lei 12.249/2010 incluiu o Exame de Suficiência como requisito.', '**Decreto-Lei 1.040/1969**: trata da composição dos conselhos e das eleições.', '**Resolução CFC 1.612/2021**: Regulamento Geral dos Conselhos de Contabilidade.', 'CFC fica em Brasília; há um CRC em cada estado e no DF.'] },
-      { t: 'p', x: 'Para exercer: bacharelado em Ciências Contábeis + aprovação no Exame de Suficiência + registro ativo no CRC.' },
+      { t: 'lista', itens: ['**Decreto-Lei 9.295/1946**: cria o CFC e os CRCs, define as atribuições do contador e exige registro no CRC para exercer a profissão. A Lei 12.249/2010 incluiu o exame do CFC como requisito.', '**Decreto-Lei 1.040/1969**: trata da composição dos conselhos e das eleições.', '**Resolução CFC 1.612/2021**: Regulamento Geral dos Conselhos de Contabilidade.', 'CFC fica em Brasília; há um CRC em cada estado e no DF.'] },
+      { t: 'p', x: 'Para exercer: bacharelado em Ciências Contábeis + aprovação no exame do CFC + registro ativo no CRC.' },
       { t: 'p', x: 'A **responsabilidade técnica é pessoal e indelegável**: exige supervisão efetiva, observância das normas e cooperação com a fiscalização, preservando o interesse público. Não se limita ao contrato com o cliente.' },
       { t: 'pegadinha', x: 'Delegar todo o serviço a não registrados e só assinar sem revisar é infração — a responsabilidade não é "apenas contratual".' },
     ],

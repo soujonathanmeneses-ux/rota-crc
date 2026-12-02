@@ -149,7 +149,7 @@ export default function Home() {
 
       <section className="glass card-lg" style={{ marginTop: 18 }}>
         <div className="eyebrow">Como é a prova</div>
-        <h2 style={{ fontSize: 19, marginTop: 4 }}>Exame de Suficiência CFC · banca FGV</h2>
+        <h2 style={{ fontSize: 19, marginTop: 4 }}>Exame do CFC · banca FGV</h2>
         <div className="notice">
           <Sparkles />
           <p>Estudantes a partir do <strong>5º semestre</strong> já podem prestar o exame.</p>

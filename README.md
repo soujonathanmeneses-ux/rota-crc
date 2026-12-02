@@ -1,6 +1,6 @@
 # Rota CRC
 
-App de estudo para o **Exame de Suficiência do CFC** (banca FGV).
+App de estudo para o **exame do CFC** (banca FGV).
 
 - **Trilha** estilo Duolingo: 15 unidades, 93 lições cobrindo todo o edital, com exemplos ilustrados (razonetes, balanços, lançamentos, DRE).
 - **Raio-x das provas**: as 250 questões das edições 2024.2 a 2026.2 classificadas por disciplina e assunto, com link para os cadernos oficiais.

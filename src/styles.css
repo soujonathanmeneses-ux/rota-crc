@@ -529,6 +529,12 @@ select option { background: var(--bg-2); color: var(--text); }
   font-weight: 600; font-size: 14px; animation: pageIn 300ms var(--ease) both;
 }
 
+.notice {
+  display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 12px 14px;
+  border-radius: var(--r-md); background: var(--glass-soft); border: 1px solid var(--line);
+  border-left: 3px solid var(--ok); font-size: 14px; color: var(--text-2); line-height: 1.45;
+}
+.notice svg { width: 18px; height: 18px; flex: none; color: var(--ok); }
 .only-mobile { display: none; }
 .path { --k: 1; padding-top: 30px !important; }
 .soon { opacity: 0.7; border-style: dashed !important; }

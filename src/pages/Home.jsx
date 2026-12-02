@@ -148,12 +148,11 @@ export default function Home() {
       </div>
 
       <section className="glass card-lg" style={{ marginTop: 18 }}>
-        <div className="row between wrap" style={{ gap: 16 }}>
-          <div>
-            <div className="eyebrow">Como é a prova</div>
-            <h2 style={{ fontSize: 19, marginTop: 4 }}>Exame de Suficiência CFC · banca FGV</h2>
-          </div>
-          <span className="chip ok"><Sparkles /> Estudante a partir do 5º semestre já pode prestar</span>
+        <div className="eyebrow">Como é a prova</div>
+        <h2 style={{ fontSize: 19, marginTop: 4 }}>Exame de Suficiência CFC · banca FGV</h2>
+        <div className="notice">
+          <Sparkles />
+          <p>Estudantes a partir do <strong>5º semestre</strong> já podem prestar o exame.</p>
         </div>
         <div className="grid g4" style={{ marginTop: 18 }}>
           <div className="row" style={{ gap: 12 }}><FileText style={{ color: 'var(--accent-3)' }} /><div><strong>50 questões</strong><div className="muted" style={{ fontSize: 13 }}>4 alternativas (A–D)</div></div></div>

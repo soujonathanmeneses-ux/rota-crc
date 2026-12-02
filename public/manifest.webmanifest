@@ -1,0 +1,11 @@
+{
+  "name": "Suficiente · Rumo ao CRC",
+  "short_name": "Suficiente",
+  "description": "Trilha de estudos para o Exame de Suficiência do CFC (banca FGV).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#06080f",
+  "theme_color": "#06080f",
+  "lang": "pt-BR",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -5,7 +5,12 @@ import { QUESTOES, QUESTAO, DISCIPLINAS, disc } from '../data/index.js'
 import { Ring, Bar, Confetti } from '../components/ui.jsx'
 import { LETRAS, embaralhar, pct } from '../lib/text.jsx'
 
-const SIM_KEY = 'suficiente:sim'
+const SIM_KEY = 'rotacrc:sim'
+try {
+  const velho = localStorage.getItem('suficiente:sim')
+  if (velho && !localStorage.getItem(SIM_KEY)) localStorage.setItem(SIM_KEY, velho)
+  localStorage.removeItem('suficiente:sim')
+} catch { /* sem armazenamento */ }
 const ORDEM = ['portugues', 'matfin', 'direito', 'etica', 'teoria', 'nbc', 'geral', 'custos', 'gerencial', 'publica', 'controladoria', 'auditoria', 'pericia']
 const DIST50 = { portugues: 2, matfin: 2, direito: 3, etica: 2, teoria: 4, nbc: 4, geral: 17, custos: 4, gerencial: 3, publica: 3, controladoria: 2, auditoria: 2, pericia: 2 }
 

@@ -4,19 +4,15 @@ import { useStore, STORAGE_KEY } from '../lib/store.jsx'
 import { LICOES, UNIDADE } from '../data/index.js'
 import { diasAte } from '../lib/text.jsx'
 
-export const EDICOES = [
-  { id: '2028.1', label: '1ª edição de 2028', data: '2028-05-28', nota: 'estimada — primeira em que você estará no 5º semestre' },
-  { id: '2028.2', label: '2ª edição de 2028', data: '2028-09-24', nota: 'estimada' },
-  { id: '2028.3', label: '3ª edição de 2028', data: '2028-12-10', nota: 'estimada, se o CFC mantiver 3 edições por ano' },
-  { id: '2029.1', label: '1ª edição de 2029', data: '2029-05-27', nota: 'estimada' },
-  { id: 'custom', label: 'Data personalizada', data: null, nota: '' },
-]
+import { EDICOES as LISTA, notaEdicao } from '../data/edicoes.js'
+
+export const EDICOES = [...LISTA.map((e) => ({ ...e, nota: notaEdicao(e) })), { id: 'custom', label: 'Data personalizada', data: null, nota: '' }]
 
 export function edicaoLabel(meta) {
   const e = EDICOES.find((x) => x.id === meta.edicao)
   const dt = new Date(meta.data + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })
   if (!e || e.id === 'custom') return dt
-  return `${e.label} (${dt}, data estimada)`
+  return `${e.label} (${dt}${e.oficial ? '' : ', data estimada'})`
 }
 
 export default function Plan() {
@@ -48,7 +44,7 @@ export default function Plan() {
     const blob = new Blob([localStorage.getItem(STORAGE_KEY) || '{}'], { type: 'application/json' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
-    a.download = `suficiente-progresso-${new Date().toISOString().slice(0, 10)}.json`
+    a.download = `rota-crc-progresso-${new Date().toISOString().slice(0, 10)}.json`
     a.click()
     URL.revokeObjectURL(a.href)
   }
@@ -74,7 +70,7 @@ export default function Plan() {
         <span className="eyebrow">Plano de estudos</span>
         <h1 style={{ marginTop: 6 }}>Seu cronograma até a prova</h1>
         <p className="muted" style={{ marginTop: 8, maxWidth: 640 }}>
-          Pela regra atual, você poderá prestar o exame a partir do 5º semestre. Escolha a edição-alvo e quantos dias por semana quer estudar — o plano se recalcula sozinho.
+          Escolha a edição em que vai prestar o exame e quantos dias por semana quer estudar — o plano se recalcula sozinho.
         </p>
         <div className="grid g4" style={{ marginTop: 22 }}>
           <div className="stack" style={{ gap: 6 }}>

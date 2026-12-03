@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { ArrowLeft, ArrowRight, ExternalLink, FileText, CircleCheck, Info, CalendarDays } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ExternalLink, FileText, CircleCheck, Info, CalendarDays, Share2, Target } from 'lucide-react'
+import { proximasEdicoes } from '../data/edicoes.js'
+import { diasAte } from '../lib/text.jsx'
 import { PROVAS, DISCIPLINAS, contagemPorDisciplina, mediaPorDisciplina, disc, INFO_EXAME } from '../data/exams.js'
 import { LICAO } from '../data/index.js'
 import { useStore } from '../lib/store.jsx'
@@ -46,15 +48,9 @@ export function Exams() {
             </a>
           )
         })}
-        <div className="glass card soon">
-          <div className="row between">
-            <span className="eyebrow">3ª edição 2026</span>
-            <span className="chip"><CalendarDays /> 13/12/2026</span>
-          </div>
-          <div className="mono" style={{ fontSize: 34, fontWeight: 750, margin: '10px 0 6px', color: 'var(--muted)' }}>2026.3</div>
-          <p className="muted" style={{ fontSize: 13.5 }}>Ainda não aplicada. Entra no raio-x assim que a FGV publicar o caderno e o gabarito.</p>
-        </div>
       </div>
+
+      <Proximas />
 
       <section className="glass card-lg" style={{ marginTop: 18 }}>
         <div className="eyebrow">Mapa de calor</div>
@@ -105,6 +101,56 @@ export function Exams() {
         </div>
       </section>
     </div>
+  )
+}
+
+function Proximas() {
+  const { state, dispatch, avisar } = useStore()
+  const lista = proximasEdicoes(4)
+  async function compartilhar(e, dias) {
+    const dt = new Date(e.data + 'T12:00:00').toLocaleDateString('pt-BR')
+    const texto = `Faltam ${dias} dias para o Exame do CFC ${e.id} (${dt}${e.oficial ? '' : ', data estimada'}). Bora estudar com a Rota CRC?`
+    const url = window.location.origin
+    try {
+      if (navigator.share) await navigator.share({ title: 'Rota CRC', text: texto, url })
+      else { await navigator.clipboard.writeText(`${texto} ${url}`); avisar('Mensagem copiada — é só colar e enviar') }
+    } catch { /* compartilhamento cancelado */ }
+  }
+  return (
+    <section style={{ marginTop: 26 }}>
+      <div className="section-head" style={{ marginTop: 0 }}>
+        <div>
+          <div className="eyebrow">Calendário</div>
+          <h2>Próximas edições</h2>
+        </div>
+      </div>
+      <div className="grid g4 next-grid">
+        {lista.map((e) => {
+          const dias = diasAte(e.data)
+          const alvo = state.meta.edicao === e.id
+          return (
+            <div key={e.id} className={`glass card next-ed ${alvo ? 'alvo' : ''}`}>
+              <div className="row between" style={{ gap: 8 }}>
+                <span className="mono" style={{ fontWeight: 800, fontSize: 20 }}>{e.id}</span>
+                <span className={`chip ${e.oficial ? 'ok' : ''}`}>{e.oficial ? 'Oficial' : 'Estimada'}</span>
+              </div>
+              <div className="next-days"><b className="mono">{dias}</b> dias</div>
+              <div className="muted" style={{ fontSize: 13 }}>{new Date(e.data + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'long', year: 'numeric' })}</div>
+              <div className="row" style={{ gap: 6, marginTop: 12 }}>
+                <button className={`btn ${alvo ? '' : 'btn-primary'}`} style={{ flex: 1, padding: '9px 10px', fontSize: 13.5 }} disabled={alvo}
+                  onClick={() => { dispatch({ type: 'meta', meta: { edicao: e.id, data: e.data } }); avisar(`Prova-alvo: ${e.id}`) }}>
+                  <Target /> {alvo ? 'Sua meta' : 'Definir meta'}
+                </button>
+                <button className="icon-btn" aria-label={`Compartilhar contagem da edição ${e.id}`} title="Compartilhar" onClick={() => compartilhar(e, dias)}><Share2 /></button>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+      <p className="muted" style={{ fontSize: 12.5, marginTop: 10 }}>
+        Datas estimadas seguem o padrão de 2026 (três edições por ano) e são atualizadas quando o CFC publica cada edital.
+      </p>
+    </section>
   )
 }
 

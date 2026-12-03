@@ -14,7 +14,7 @@
     <script>
       // aplica o tema salvo antes de pintar a tela (evita "piscar" claro/escuro)
       try {
-        var s = JSON.parse(localStorage.getItem('suficiente:v1') || '{}');
+        var s = JSON.parse((localStorage.getItem('rotacrc:v1') || localStorage.getItem('suficiente:v1')) || '{}');
         var t = s.tema || 'dark';
         if (t === 'system') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', t);

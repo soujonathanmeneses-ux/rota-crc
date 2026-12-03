@@ -640,6 +640,12 @@ select option { background: var(--bg-2); color: var(--text); }
   .badges { grid-template-columns: 1fr; }
 }
 
+.grid.next-grid { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.next-ed { display: flex; flex-direction: column; }
+.next-ed.alvo { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.next-days { font-family: var(--font-display); font-size: 15px; color: var(--muted); margin-top: 12px; }
+.next-days b { font-size: 38px; font-weight: 800; color: var(--text); letter-spacing: -0.03em; margin-right: 4px; }
+
 /* ---------- responsivo ---------- */
 @media (max-width: 1080px) {
   .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }

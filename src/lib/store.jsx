@@ -1,6 +1,9 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, useState, useCallback } from 'react'
 
-const KEY = 'suficiente:v1'
+import { edicaoPadrao } from '../data/edicoes.js'
+
+const KEY = 'rotacrc:v1'
+const KEY_ANTIGA = 'suficiente:v1' // nome antigo do app: migra o progresso salvo
 const DIA = 86400000
 // Intervalos da revisão espaçada (caixas de Leitner), em dias
 export const INTERVALOS = [0, 1, 3, 7, 16, 35]
@@ -13,7 +16,7 @@ export const hoje = () => {
 const inicial = {
   versao: 1,
   tema: 'dark',
-  meta: { edicao: '2028.1', data: '2028-05-28', diasSemana: 5, horasSemana: 6 },
+  meta: { edicao: edicaoPadrao().id, data: edicaoPadrao().data, diasSemana: 5, horasSemana: 6 },
   licoes: {}, // id -> { estrelas, acertos, total, data }
   respostas: {}, // questaoId -> { certas, erradas, ultima: bool, quando }
   cards: {}, // cardId -> { caixa, proxima }
@@ -29,7 +32,11 @@ const inicial = {
 
 function carregar() {
   try {
-    const raw = localStorage.getItem(KEY)
+    let raw = localStorage.getItem(KEY)
+    if (!raw) {
+      raw = localStorage.getItem(KEY_ANTIGA)
+      if (raw) { localStorage.setItem(KEY, raw); localStorage.removeItem(KEY_ANTIGA) }
+    }
     if (!raw) return inicial
     const s = JSON.parse(raw)
     return { ...inicial, ...s, tempo: s.tempo || {}, notas: s.notas || {}, meta: { ...inicial.meta, ...(s.meta || {}) }, streak: { ...inicial.streak, ...(s.streak || {}) } }

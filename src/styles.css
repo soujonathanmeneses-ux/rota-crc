@@ -80,7 +80,7 @@
   --shadow-sm: 0 4px 12px -8px rgba(15, 27, 51, 0.3);
   --route: rgba(36, 84, 214, 0.18);
   --route-2: rgba(15, 27, 51, 0.05);
-  --wm: rgba(36, 84, 214, 0.10);
+  --wm: rgba(36, 84, 214, 0.17);
 }
 
 /* no claro, a barra lateral vira um painel azul-marinho com a marca em amarelo */
@@ -144,6 +144,8 @@ strong { font-weight: 650; color: var(--text); }
 /* blocos translúcidos: deixam a marca d'água aparecer por trás */
 :root { --surf: 62%; }
 @media (max-width: 900px) { :root { --surf: 58%; } }
+:root[data-theme='light'] { --surf: 54%; }
+@media (max-width: 900px) { :root[data-theme='light'] { --surf: 50%; } }
 .hero { background: color-mix(in srgb, var(--bg-2) var(--surf), transparent); }
 @keyframes rotaAnda { to { stroke-dashoffset: -240; } }
 @media (prefers-reduced-motion: reduce) { .backdrop .r1 { animation: none; } }

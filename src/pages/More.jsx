@@ -1,5 +1,5 @@
 import { ChartColumn, Gauge, CalendarDays, ArrowRight, Timer, Trophy, NotebookPen } from 'lucide-react'
-import { Logo } from '../components/ui.jsx'
+import { Logo, Wordmark } from '../components/ui.jsx'
 
 const ITENS = [
   { to: '/simulado', titulo: 'Simulado', desc: 'Prova completa ou rápida, com cronômetro e cartão de respostas', icon: Timer, cor: 'var(--accent-text)' },
@@ -16,7 +16,7 @@ export default function More() {
       <div className="row" style={{ gap: 12, marginBottom: 20 }}>
         <Logo size={44} />
         <div>
-          <h1 style={{ fontSize: 24 }}>Rota CRC</h1>
+          <h1 style={{ fontSize: 24 }}><Wordmark /></h1>
           <span className="muted" style={{ fontSize: 13 }}>O caminho certo até o seu registro no CRC</span>
         </div>
       </div>

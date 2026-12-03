@@ -1,5 +1,5 @@
 import { House, Route, ChartColumn, Timer, Layers, Gauge, CalendarDays, Ellipsis, Flame, Sun, Moon, Zap, ListChecks, Trophy } from 'lucide-react'
-import { Logo } from './ui.jsx'
+import { Logo, Wordmark } from './ui.jsx'
 import { useStore, nivel } from '../lib/store.jsx'
 
 const NAV = [
@@ -41,7 +41,7 @@ export function Sidebar({ rota }) {
       <a href="#/" className="brand" aria-label="Rota CRC — início">
         <Logo size={40} />
         <div>
-          <div className="brand-name">Rota CRC</div>
+          <div className="brand-name"><Wordmark /></div>
           <div className="brand-sub">Seu caminho até o registro</div>
         </div>
       </a>

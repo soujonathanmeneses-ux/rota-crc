@@ -1,3 +1,4 @@
+import { MARK_PATH, MARK_TRANSFORM } from './brandmark.js'
 import { useId } from 'react'
 import {
   Scale, Package, Network, Lightbulb, ScrollText, Factory, ChartLine, Calculator, ShieldCheck, Type, Gavel, Landmark,
@@ -23,16 +24,17 @@ export const ICONES = {
 }
 
 export function Logo({ size = 40 }) {
+  // quadrado amarelo (var(--accent): #FFC53D no escuro, #A96F00 no claro) + R em forma de pista
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
-      <rect x="2" y="2" width="44" height="44" rx="12" fill="#ffc53d" />
-      {/* rota: partida → caminho sinuoso → destino (marcador) */}
-      <path d="M13 36 C13 28, 27 30, 26 23 C25 17, 18 18, 20 13" stroke="#1c1405" strokeWidth="3" strokeLinecap="round" strokeDasharray="0.1 5.2" fill="none" />
-      <circle cx="13" cy="36" r="3.4" fill="#1c1405" />
-      <path d="M33 9.5c-3.6 0-6.3 2.7-6.3 6.1 0 4.4 6.3 10.4 6.3 10.4s6.3-6 6.3-10.4c0-3.4-2.7-6.1-6.3-6.1z" fill="#1c1405" />
-      <circle cx="33" cy="15.6" r="2.3" fill="#ffc53d" />
+    <svg width={size} height={size} viewBox="0 0 512 512" aria-hidden="true" style={{ flex: 'none' }}>
+      <rect width="512" height="512" rx="112" fill="var(--accent)" />
+      <path transform={MARK_TRANSFORM} d={MARK_PATH} fill="#1C1405" />
     </svg>
   )
+}
+
+export function Wordmark() {
+  return <>Rota <span style={{ color: 'var(--accent)' }}>CRC</span></>
 }
 
 export function Ring({ value = 0, size = 120, stroke = 10, color = 'var(--accent)', gradient = false, track = 'var(--glass-soft)', children }) {

@@ -1,5 +1,6 @@
 import { House, Route, ChartColumn, Timer, Layers, Gauge, CalendarDays, Ellipsis, Flame, Sun, Moon, Zap, ListChecks, Trophy } from 'lucide-react'
 import { Logo, Wordmark } from './ui.jsx'
+import { MARK_PATH, MARK_TRANSFORM } from './brandmark.js'
 import { useStore, nivel } from '../lib/store.jsx'
 
 const NAV = [
@@ -23,6 +24,7 @@ function ativo(item, rota) {
 export function Backdrop() {
   return (
     <div className="backdrop" aria-hidden="true">
+      <svg className="wm" viewBox="0 0 512 512"><path transform={MARK_TRANSFORM} d={MARK_PATH} fill="currentColor" /></svg>
       <svg viewBox="0 0 1100 700" fill="none">
         <path className="r2" d="M-20 120 C180 90 260 200 460 180 S760 60 1120 110" strokeWidth="1.2" />
         <path className="r2" d="M-20 260 C200 230 300 330 520 310 S820 200 1120 250" strokeWidth="1.2" />

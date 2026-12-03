@@ -128,6 +128,11 @@ export function StoreProvider({ children }) {
   const [state, dispatch] = useReducer(reducer, undefined, carregar)
   const [toast, setToast] = useState(null)
 
+  // pede ao navegador para não apagar o progresso sozinho (Safari limpa dados de sites pouco visitados)
+  useEffect(() => {
+    try { navigator.storage?.persist?.() } catch { /* sem suporte */ }
+  }, [])
+
   useEffect(() => {
     try {
       localStorage.setItem(KEY, JSON.stringify(state))
@@ -142,7 +147,7 @@ export function StoreProvider({ children }) {
       const t = state.tema === 'system' ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : state.tema
       root.setAttribute('data-theme', t)
       const meta = document.querySelector('meta[name="theme-color"]')
-      if (meta) meta.setAttribute('content', t === 'light' ? '#f4f2ec' : '#0b1019')
+      if (meta) meta.setAttribute('content', t === 'light' ? '#f2f4f9' : '#0b1019')
     }
     aplicar()
     if (state.tema === 'system') {

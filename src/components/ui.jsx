@@ -24,17 +24,17 @@ export const ICONES = {
 }
 
 export function Logo({ size = 40 }) {
-  // quadrado amarelo (var(--accent): #FFC53D no escuro, #A96F00 no claro) + R em forma de pista
+  // quadrado amarelo da marca + R em forma de pista
   return (
     <svg width={size} height={size} viewBox="0 0 512 512" aria-hidden="true" style={{ flex: 'none' }}>
-      <rect width="512" height="512" rx="112" fill="var(--accent)" />
+      <rect width="512" height="512" rx="112" fill="var(--brand, #FFC53D)" />
       <path transform={MARK_TRANSFORM} d={MARK_PATH} fill="#1C1405" />
     </svg>
   )
 }
 
 export function Wordmark() {
-  return <>Rota <span style={{ color: 'var(--accent)' }}>CRC</span></>
+  return <>Rota <span style={{ color: 'var(--accent-text)' }}>CRC</span></>
 }
 
 export function Ring({ value = 0, size = 120, stroke = 10, color = 'var(--accent)', gradient = false, track = 'var(--glass-soft)', children }) {

@@ -48,7 +48,7 @@
   --route: rgba(255, 197, 61, 0.16);
   --route-2: rgba(255, 255, 255, 0.05);
   --brand: #ffc53d;
-  --wm: rgba(255, 255, 255, 0.035);
+  --wm: rgba(255, 255, 255, 0.085);
 }
 
 :root[data-theme='light'] {
@@ -80,7 +80,7 @@
   --shadow-sm: 0 4px 12px -8px rgba(15, 27, 51, 0.3);
   --route: rgba(36, 84, 214, 0.18);
   --route-2: rgba(15, 27, 51, 0.05);
-  --wm: rgba(15, 27, 51, 0.045);
+  --wm: rgba(36, 84, 214, 0.10);
 }
 
 /* no claro, a barra lateral vira um painel azul-marinho com a marca em amarelo */
@@ -135,8 +135,16 @@ strong { font-weight: 650; color: var(--text); }
 .backdrop .r1 { stroke: var(--route); stroke-dasharray: 2 10; stroke-linecap: round; animation: rotaAnda 18s linear infinite; }
 .backdrop .r2 { stroke: var(--route-2); }
 .backdrop .pin { fill: var(--route); }
-.backdrop .wm { position: absolute; top: 50%; right: max(-6vw, -90px); width: min(620px, 72vw); height: auto; transform: translateY(-46%); color: var(--wm); bottom: auto; opacity: 1; }
-@media (max-width: 900px) { .backdrop .wm { right: -18vw; width: 86vw; top: 58%; } }
+.backdrop .wm {
+  position: absolute; top: 50%; left: calc(264px + (100vw - 264px) / 2); right: auto; bottom: auto;
+  width: min(560px, 52vw); height: auto; transform: translate(-50%, -50%); color: var(--wm); opacity: 1;
+}
+@media (max-width: 900px) { .backdrop .wm { left: 50%; top: 50%; width: min(78vw, 440px); } }
+
+/* blocos translúcidos: deixam a marca d'água aparecer por trás */
+:root { --surf: 62%; }
+@media (max-width: 900px) { :root { --surf: 58%; } }
+.hero { background: color-mix(in srgb, var(--bg-2) var(--surf), transparent); }
 @keyframes rotaAnda { to { stroke-dashoffset: -240; } }
 @media (prefers-reduced-motion: reduce) { .backdrop .r1 { animation: none; } }
 
@@ -192,7 +200,7 @@ strong { font-weight: 650; color: var(--text); }
 
 /* ---------- superfícies ---------- */
 .glass {
-  background: var(--glass); border: 1px solid var(--line); border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--glass) var(--surf), transparent); border: 1px solid var(--line); border-radius: var(--r-lg);
   box-shadow: var(--shadow-sm);
 }
 .card { padding: 22px; }
@@ -264,7 +272,6 @@ strong { font-weight: 650; color: var(--text); }
 
 /* ---------- home ---------- */
 .hero { position: relative; overflow: hidden; padding: 32px; border-radius: var(--r-xl); }
-.hero { background: var(--bg-2); }
 .hero > * { position: relative; z-index: 1; }
 .hero h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; }
 .countdown { font-family: var(--font-display); font-size: clamp(44px, 7vw, 68px); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; line-height: 1; }
@@ -573,7 +580,7 @@ select option { background: var(--bg-2); color: var(--text); }
 .search button { border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; padding: 4px; }
 
 .tree { display: flex; flex-direction: column; gap: 8px; }
-.tree-item { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--glass); }
+.tree-item { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: color-mix(in srgb, var(--glass) var(--surf), transparent); }
 .tree-item.open { border-color: var(--line-strong); }
 .tree-head { width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 0; background: transparent; cursor: pointer; font: inherit; color: inherit; }
 .tree-head:hover { background: var(--glass-soft); }
@@ -629,7 +636,7 @@ select option { background: var(--bg-2); color: var(--text); }
 .qc-ic svg { width: 19px; height: 19px; }
 
 .ladder { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-.rung { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); }
+.rung { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--glass) var(--surf), transparent); }
 .rung-emoji { font-size: 24px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: var(--glass-soft); flex: none; }
 .rung-n { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; color: var(--muted); }
 .rung-name { font-weight: 700; font-size: 13.5px; line-height: 1.25; }

@@ -10,6 +10,10 @@ import Review from './pages/Review.jsx'
 import Stats from './pages/Stats.jsx'
 import Plan from './pages/Plan.jsx'
 import More from './pages/More.jsx'
+import Questoes from './pages/Questoes.jsx'
+import Conquistas from './pages/Conquistas.jsx'
+import { useEffect, useRef } from 'react'
+import { useStore } from './lib/store.jsx'
 
 const TITULOS = {
   '': 'Início',
@@ -18,10 +22,12 @@ const TITULOS = {
   desafio: 'Desafio da unidade',
   provas: 'Raio-x das provas',
   simulado: 'Simulado',
-  revisao: 'Revisão',
+  revisao: 'Revisão e erros',
   desempenho: 'Desempenho',
   plano: 'Plano de estudos',
   mais: 'Mais',
+  questoes: 'Banco de questões',
+  conquistas: 'Níveis e conquistas',
 }
 
 function Pagina({ rota }) {
@@ -40,21 +46,48 @@ function Pagina({ rota }) {
     case 'simulado':
       return <Simulado />
     case 'revisao':
-      return <Review />
+      return <Review aba={b} />
     case 'desempenho':
       return <Stats />
     case 'plano':
       return <Plan />
     case 'mais':
       return <More />
+    case 'questoes':
+      return <Questoes />
+    case 'conquistas':
+      return <Conquistas />
     default:
       return <Home />
   }
 }
 
+const ESTUDO = ['licao', 'desafio', 'simulado', 'revisao', 'questoes']
+
+// Conta minutos de estudo ativo: aba visível, numa tela de estudo e com interação nos últimos 3 min.
+function useTempoDeEstudo(rota) {
+  const { dispatch } = useStore()
+  const ultimo = useRef(Date.now())
+  const rotaRef = useRef(rota)
+  rotaRef.current = rota
+  useEffect(() => {
+    const marca = () => { ultimo.current = Date.now() }
+    const evs = ['pointerdown', 'keydown', 'scroll', 'touchstart']
+    evs.forEach((e) => window.addEventListener(e, marca, { passive: true }))
+    const t = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return
+      if (!ESTUDO.includes(rotaRef.current[0])) return
+      if (Date.now() - ultimo.current > 180000) return
+      dispatch({ type: 'tempo', min: 1 })
+    }, 60000)
+    return () => { evs.forEach((e) => window.removeEventListener(e, marca)); window.clearInterval(t) }
+  }, [dispatch])
+}
+
 export default function App() {
   const rota = useRoute()
   const chave = rota.join('/')
+  useTempoDeEstudo(rota)
   return (
     <>
       <Backdrop />

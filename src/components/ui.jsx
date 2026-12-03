@@ -25,20 +25,12 @@ export const ICONES = {
 export function Logo({ size = 40 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
-      <defs>
-        <linearGradient id="lg-a" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="var(--accent)" />
-          <stop offset="0.55" stopColor="var(--accent-3)" />
-          <stop offset="1" stopColor="var(--accent-2)" />
-        </linearGradient>
-      </defs>
-      <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#lg-a)" />
-      <rect x="2" y="2" width="44" height="44" rx="14" fill="none" stroke="rgba(255,255,255,.35)" />
+      <rect x="2" y="2" width="44" height="44" rx="12" fill="#ffc53d" />
       {/* rota: partida → caminho sinuoso → destino (marcador) */}
-      <path d="M13 36 C13 28, 27 30, 26 23 C25 17, 18 18, 20 13" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" strokeDasharray="0.1 5" fill="none" opacity=".9" />
-      <circle cx="13" cy="36" r="3.2" fill="#fff" />
-      <path d="M33 9.5c-3.6 0-6.3 2.7-6.3 6.1 0 4.4 6.3 10.4 6.3 10.4s6.3-6 6.3-10.4c0-3.4-2.7-6.1-6.3-6.1z" fill="#fff" />
-      <circle cx="33" cy="15.6" r="2.3" fill="url(#lg-a)" />
+      <path d="M13 36 C13 28, 27 30, 26 23 C25 17, 18 18, 20 13" stroke="#1c1405" strokeWidth="3" strokeLinecap="round" strokeDasharray="0.1 5.2" fill="none" />
+      <circle cx="13" cy="36" r="3.4" fill="#1c1405" />
+      <path d="M33 9.5c-3.6 0-6.3 2.7-6.3 6.1 0 4.4 6.3 10.4 6.3 10.4s6.3-6 6.3-10.4c0-3.4-2.7-6.1-6.3-6.1z" fill="#1c1405" />
+      <circle cx="33" cy="15.6" r="2.3" fill="#ffc53d" />
     </svg>
   )
 }
@@ -55,7 +47,7 @@ export function Ring({ value = 0, size = 120, stroke = 10, color = 'var(--accent
           <defs>
             <linearGradient id={`rg${id}`} x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor="var(--accent)" />
-              <stop offset="1" stopColor="var(--accent-2)" />
+              <stop offset="1" stopColor="var(--accent)" />
             </linearGradient>
           </defs>
         )}
@@ -95,16 +87,17 @@ export function UnitIcon({ unidade, size = 52 }) {
         width: size,
         height: size,
         color: unidade.cor,
-        background: `linear-gradient(135deg, ${unidade.cor}, color-mix(in srgb, ${unidade.cor} 55%, #000))`,
+        background: `color-mix(in srgb, ${unidade.cor} 16%, transparent)`,
+        boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${unidade.cor} 30%, transparent)`,
       }}
     >
-      <I style={{ color: '#fff' }} />
+      <I style={{ color: unidade.cor }} />
     </div>
   )
 }
 
 export function Confetti({ n = 36 }) {
-  const cores = ['var(--accent)', 'var(--accent-2)', 'var(--accent-3)', 'var(--warn)', '#ff7ab6']
+  const cores = ['var(--accent)', 'var(--text)', 'var(--accent-2)', 'var(--ok)', 'var(--warn)']
   return (
     <div className="confetti" aria-hidden="true">
       {Array.from({ length: n }).map((_, i) => (

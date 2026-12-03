@@ -13,7 +13,7 @@ export const hoje = () => {
 const inicial = {
   versao: 1,
   tema: 'dark',
-  meta: { edicao: '2028.1', data: '2028-05-28', diasSemana: 5 },
+  meta: { edicao: '2028.1', data: '2028-05-28', diasSemana: 5, horasSemana: 6 },
   licoes: {}, // id -> { estrelas, acertos, total, data }
   respostas: {}, // questaoId -> { certas, erradas, ultima: bool, quando }
   cards: {}, // cardId -> { caixa, proxima }
@@ -22,6 +22,9 @@ const inicial = {
   dias: [], // dias com atividade (YYYY-MM-DD)
   simulados: [],
   ultimaLicao: null,
+  tempo: {}, // YYYY-MM-DD -> minutos de estudo
+  notas: {}, // licaoId -> texto
+  treino: null, // sessão de questões em andamento
 }
 
 function carregar() {
@@ -29,7 +32,7 @@ function carregar() {
     const raw = localStorage.getItem(KEY)
     if (!raw) return inicial
     const s = JSON.parse(raw)
-    return { ...inicial, ...s, meta: { ...inicial.meta, ...(s.meta || {}) }, streak: { ...inicial.streak, ...(s.streak || {}) } }
+    return { ...inicial, ...s, tempo: s.tempo || {}, notas: s.notas || {}, meta: { ...inicial.meta, ...(s.meta || {}) }, streak: { ...inicial.streak, ...(s.streak || {}) } }
   } catch {
     return inicial
   }
@@ -74,6 +77,18 @@ function reducer(s, a) {
         ultimaLicao: a.id,
       })
     }
+    case 'tempo': {
+      const d = hoje()
+      return { ...s, tempo: { ...s.tempo, [d]: (s.tempo?.[d] || 0) + (a.min || 1) } }
+    }
+    case 'nota':
+      return { ...s, notas: { ...s.notas, [a.id]: a.texto } }
+    case 'treino':
+      return { ...s, treino: a.treino }
+    case 'treinoAcerto':
+      return s.treino ? { ...s, treino: { ...s.treino, acertos: s.treino.acertos + 1 } } : s
+    case 'treinoAvancar':
+      return s.treino ? { ...s, treino: { ...s.treino, i: s.treino.i + 1 } } : s
     case 'visitar':
       return { ...s, ultimaLicao: a.id }
     case 'card': {
@@ -120,7 +135,7 @@ export function StoreProvider({ children }) {
       const t = state.tema === 'system' ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : state.tema
       root.setAttribute('data-theme', t)
       const meta = document.querySelector('meta[name="theme-color"]')
-      if (meta) meta.setAttribute('content', t === 'light' ? '#f3f1ec' : '#06080f')
+      if (meta) meta.setAttribute('content', t === 'light' ? '#f4f2ec' : '#0b1019')
     }
     aplicar()
     if (state.tema === 'system') {
@@ -149,17 +164,39 @@ export function useStore() {
   return useContext(Ctx)
 }
 
+// Escada de carreira: cada nível é um degrau da profissão até o registro.
+export const NIVEIS = [
+  { xp: 0, nome: 'Calouro', emoji: '🎒' },
+  { xp: 150, nome: 'Estagiário', emoji: '📎' },
+  { xp: 400, nome: 'Auxiliar de escrita', emoji: '🧾' },
+  { xp: 800, nome: 'Assistente fiscal', emoji: '🗂️' },
+  { xp: 1400, nome: 'Analista júnior', emoji: '📊' },
+  { xp: 2200, nome: 'Analista pleno', emoji: '📈' },
+  { xp: 3200, nome: 'Analista sênior', emoji: '🧮' },
+  { xp: 4500, nome: 'Coordenador contábil', emoji: '🧭' },
+  { xp: 6000, nome: 'Controller', emoji: '🏛️' },
+  { xp: 8000, nome: 'Contador registrado', emoji: '🎓' },
+]
+
 export function nivel(xp) {
-  // nível cresce suavemente: 100, 250, 450, 700...
-  let n = 1
-  let precisa = 100
-  let resto = xp
-  while (resto >= precisa) {
-    resto -= precisa
-    n++
-    precisa += 50 * n
+  let i = 0
+  while (i < NIVEIS.length - 1 && xp >= NIVEIS[i + 1].xp) i++
+  const atual = NIVEIS[i]
+  const prox = NIVEIS[i + 1] || null
+  const precisa = prox ? prox.xp - atual.xp : 1
+  const resto = prox ? xp - atual.xp : 1
+  return { n: i + 1, nome: atual.nome, emoji: atual.emoji, resto, precisa, prox }
+}
+
+// Minutos estudados nos últimos n dias (do mais antigo para hoje)
+export function ultimosDias(tempo = {}, n = 7) {
+  const out = []
+  for (let k = n - 1; k >= 0; k--) {
+    const d = new Date(Date.now() - k * DIA)
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+    out.push({ key, dia: d, min: tempo[key] || 0 })
   }
-  return { n, resto, precisa }
+  return out
 }
 
 export const STORAGE_KEY = KEY

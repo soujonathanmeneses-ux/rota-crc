@@ -1,7 +1,10 @@
-import { ChartColumn, Gauge, CalendarDays, ArrowRight } from 'lucide-react'
+import { ChartColumn, Gauge, CalendarDays, ArrowRight, Timer, Trophy, NotebookPen } from 'lucide-react'
 import { Logo } from '../components/ui.jsx'
 
 const ITENS = [
+  { to: '/simulado', titulo: 'Simulado', desc: 'Prova completa ou rápida, com cronômetro e cartão de respostas', icon: Timer, cor: 'var(--accent-text)' },
+  { to: '/revisao/erros', titulo: 'Caderno de erros', desc: 'Onde você mais erra, por disciplina e por assunto', icon: NotebookPen, cor: 'var(--bad)' },
+  { to: '/conquistas', titulo: 'Níveis e conquistas', desc: 'Sua escada de carreira, medalhas e como ganhar XP', icon: Trophy, cor: 'var(--warn)' },
   { to: '/provas', titulo: 'Raio-x das provas', desc: 'As 5 últimas provas da FGV classificadas por assunto', icon: ChartColumn, cor: 'var(--accent-3)' },
   { to: '/desempenho', titulo: 'Desempenho', desc: 'Acerto por disciplina, projeção de nota e constância', icon: Gauge, cor: 'var(--accent)' },
   { to: '/plano', titulo: 'Plano de estudos', desc: 'Prova-alvo, cronograma semanal e ajustes', icon: CalendarDays, cor: 'var(--accent-2)' },
@@ -21,8 +24,8 @@ export default function More() {
         {ITENS.map((it) => (
           <a key={it.to} href={`#${it.to}`} className="continue glass hover-lift">
             <span className="stripe" style={{ background: it.cor }} />
-            <div className="unit-icon" style={{ width: 46, height: 46, background: `linear-gradient(135deg, ${it.cor}, color-mix(in srgb, ${it.cor} 45%, #000))` }}>
-              <it.icon style={{ color: '#fff' }} />
+            <div className="unit-icon" style={{ width: 46, height: 46, background: `color-mix(in srgb, ${it.cor} 15%, transparent)` }}>
+              <it.icon style={{ color: it.cor }} />
             </div>
             <div style={{ flex: 1 }}>
               <div style={{ fontWeight: 650 }}>{it.titulo}</div>

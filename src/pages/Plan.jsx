@@ -76,7 +76,7 @@ export default function Plan() {
         <p className="muted" style={{ marginTop: 8, maxWidth: 640 }}>
           Pela regra atual, você poderá prestar o exame a partir do 5º semestre. Escolha a edição-alvo e quantos dias por semana quer estudar — o plano se recalcula sozinho.
         </p>
-        <div className="grid g3" style={{ marginTop: 22 }}>
+        <div className="grid g4" style={{ marginTop: 22 }}>
           <div className="stack" style={{ gap: 6 }}>
             <label className="eyebrow" htmlFor="ed">Prova-alvo</label>
             <select id="ed" value={state.meta.edicao} onChange={(e) => {
@@ -96,6 +96,12 @@ export default function Plan() {
             <label className="eyebrow" htmlFor="ds">Dias de estudo por semana</label>
             <select id="ds" value={state.meta.diasSemana} onChange={(e) => dispatch({ type: 'meta', meta: { diasSemana: Number(e.target.value) } })}>
               {[2, 3, 4, 5, 6, 7].map((n) => <option key={n} value={n}>{n} dias</option>)}
+            </select>
+          </div>
+          <div className="stack" style={{ gap: 6 }}>
+            <label className="eyebrow" htmlFor="hs">Meta de horas por semana</label>
+            <select id="hs" value={state.meta.horasSemana || 6} onChange={(e) => dispatch({ type: 'meta', meta: { horasSemana: Number(e.target.value) } })}>
+              {[2, 3, 4, 5, 6, 8, 10, 12, 15, 20].map((n) => <option key={n} value={n}>{n} horas</option>)}
             </select>
           </div>
         </div>

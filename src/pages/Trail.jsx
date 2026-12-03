@@ -30,7 +30,7 @@ export default function Trail() {
               <span className="muted">Progresso</span>
               <span className="mono" style={{ fontWeight: 650 }}>{nFeitas}/{total}</span>
             </div>
-            <Bar value={nFeitas / total} color="linear-gradient(90deg,var(--accent),var(--accent-2))" />
+            <Bar value={nFeitas / total} color="var(--accent)" />
           </div>
         </div>
       </div>
@@ -42,12 +42,12 @@ export default function Trail() {
             <div
               className="unit-banner"
               style={{
-                background: `linear-gradient(135deg, color-mix(in srgb, ${u.cor} 92%, #000), color-mix(in srgb, ${u.cor} 45%, #0b0f1c))`,
-                color: '#fff',
-                boxShadow: `0 24px 50px -24px ${u.cor}`,
+                background: `color-mix(in srgb, ${u.cor} 11%, var(--glass))`,
+                color: 'var(--text)',
+                border: `1px solid color-mix(in srgb, ${u.cor} 30%, var(--line))`,
+                borderLeft: `5px solid ${u.cor}`,
               }}
             >
-              <div className="shine" style={{ background: 'radial-gradient(400px 160px at 85% 0%, #fff, transparent 70%)' }} />
               <div className="row" style={{ gap: 16, position: 'relative' }}>
                 <UnitIcon unidade={u} size={54} />
                 <div>

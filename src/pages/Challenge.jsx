@@ -42,7 +42,7 @@ export default function Challenge({ id }) {
         <a href="#/trilha" className="btn btn-ghost"><ArrowLeft /> Trilha</a>
         {!fim && <span className="chip mono">{i + 1}/{questoes.length}</span>}
       </div>
-      <header className="lesson-head glass" style={{ background: `linear-gradient(135deg, color-mix(in srgb, ${u.cor} 22%, var(--glass)), var(--glass))` }}>
+      <header className="lesson-head glass" style={{ background: `color-mix(in srgb, ${u.cor} 10%, var(--glass))` }}>
         <div className="row" style={{ gap: 14 }}>
           <UnitIcon unidade={u} size={46} />
           <div>

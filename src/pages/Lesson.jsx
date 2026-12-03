@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, ArrowRight, Clock, ListChecks, Flame, Star, RotateCcw, Route, Layers, ExternalLink } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Clock, ListChecks, Flame, Star, RotateCcw, Route, Layers, ExternalLink, NotebookPen, CircleCheck, Circle, Check } from 'lucide-react'
 import { useStore } from '../lib/store.jsx'
 import { LICAO, UNIDADE, QUESTOES, CARDS, licaoSeguinte } from '../data/index.js'
 import { frequenciaLicao, PROVAS } from '../data/exams.js'
@@ -79,7 +79,7 @@ export default function Lesson({ id }) {
 
       <header
         className="lesson-head glass"
-        style={{ background: `linear-gradient(135deg, color-mix(in srgb, ${u.cor} 22%, var(--glass)), var(--glass))`, borderColor: `color-mix(in srgb, ${u.cor} 35%, var(--line))` }}
+        style={{ background: `color-mix(in srgb, ${u.cor} 10%, var(--glass))`, borderColor: `color-mix(in srgb, ${u.cor} 35%, var(--line))` }}
       >
         <div className="row" style={{ gap: 14 }}>
           <UnitIcon unidade={u} size={46} />
@@ -147,6 +147,24 @@ export default function Lesson({ id }) {
             </section>
           )}
 
+          <Anotacoes id={id} />
+
+          <section className="glass card" style={{ marginTop: 18 }}>
+            <div className="row between" style={{ marginBottom: 8 }}>
+              <div className="eyebrow">Nesta unidade</div>
+              <span className="muted mono" style={{ fontSize: 12.5 }}>{u.licoes.filter((x) => state.licoes[x.id]).length}/{u.licoes.length} concluídas</span>
+            </div>
+            <div className="mod-list">
+              {u.licoes.map((x) => (
+                <a key={x.id} href={`#/licao/${x.id}`} className={`mod-item ${x.id === id ? 'cur' : ''}`}>
+                  {state.licoes[x.id] ? <CircleCheck style={{ color: 'var(--ok)' }} /> : <Circle style={{ color: 'var(--line-strong)' }} />}
+                  <span style={{ flex: 1, minWidth: 0 }}>{x.titulo}</span>
+                  <span className="muted mono" style={{ fontSize: 12 }}>{x.tempo} min</span>
+                </a>
+              ))}
+            </div>
+          </section>
+
           <div className="row" style={{ justifyContent: 'flex-end', marginTop: 22, gap: 10 }}>
             {questoes.length > 0 ? (
               <button className="btn btn-primary btn-lg" onClick={() => { setFase('pratica'); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>
@@ -184,6 +202,37 @@ export default function Lesson({ id }) {
         />
       )}
     </div>
+  )
+}
+
+function Anotacoes({ id }) {
+  const { state, dispatch } = useStore()
+  const [texto, setTexto] = useState(state.notas?.[id] || '')
+  const [salvo, setSalvo] = useState(true)
+  useEffect(() => {
+    if (salvo) return
+    const t = window.setTimeout(() => { dispatch({ type: 'nota', id, texto }); setSalvo(true) }, 600)
+    return () => window.clearTimeout(t)
+  }, [texto, salvo, id, dispatch])
+  return (
+    <section className="glass card" style={{ marginTop: 18 }}>
+      <div className="row between" style={{ marginBottom: 10 }}>
+        <div className="row" style={{ gap: 8 }}>
+          <NotebookPen style={{ width: 18, color: 'var(--accent-text)' }} />
+          <b>Minhas anotações</b>
+        </div>
+        <span className="muted" style={{ fontSize: 12.5, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+          {salvo ? <><Check style={{ width: 14 }} /> salvo neste aparelho</> : 'salvando…'}
+        </span>
+      </div>
+      <textarea
+        className="notes"
+        value={texto}
+        onChange={(e) => { setTexto(e.target.value); setSalvo(false) }}
+        placeholder="Escreva com suas palavras o que entendeu, um macete ou uma dúvida para revisar depois."
+        rows={4}
+      />
+    </section>
   )
 }
 

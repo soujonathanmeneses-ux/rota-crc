@@ -112,8 +112,8 @@ export default function Simulado() {
           return (
             <button key={m.id} className={`glass card mode-card hover-lift ${modo === m.id ? 'on' : ''}`} onClick={() => !desab && setModo(m.id)} disabled={desab} style={desab ? { opacity: 0.5 } : null}>
               <div className="row" style={{ gap: 14 }}>
-                <div className="unit-icon" style={{ width: 44, height: 44, background: modo === m.id ? 'linear-gradient(135deg,var(--accent),var(--accent-3))' : 'var(--glass-strong)' }}>
-                  <m.icon style={{ color: modo === m.id ? '#fff' : 'var(--text-2)' }} />
+                <div className="unit-icon" style={{ width: 44, height: 44, background: modo === m.id ? 'var(--accent)' : 'var(--glass-soft)', color: modo === m.id ? 'var(--accent-ink)' : 'var(--text-2)' }}>
+                  <m.icon style={{ color: modo === m.id ? 'var(--accent-ink)' : 'var(--text-2)' }} />
                 </div>
                 <div>
                   <div style={{ fontWeight: 650, fontSize: 16 }}>{m.titulo}</div>

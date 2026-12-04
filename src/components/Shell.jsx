@@ -1,5 +1,6 @@
 import { House, Route, ChartColumn, Timer, Layers, Gauge, CalendarDays, Ellipsis, Flame, Sun, Moon, Zap, ListChecks, Trophy } from './icons.jsx'
 import { Logo, Wordmark, Insignia } from './ui.jsx'
+import { TOPO } from './topo.js'
 import { useStore, nivel } from '../lib/store.jsx'
 
 const NAV = [
@@ -23,11 +24,13 @@ function ativo(item, rota) {
 const PISTA = 'M 1180 -60 C 1020 180, 1340 360, 1140 620 C 980 820, 1180 920, 1120 1020'
 
 // Fundo: luz ambiente âmbar + estrada parada com veículos passando nas duas mãos
+// mesma velocidade dentro de cada faixa (só muda a largada), para ninguém atravessar o carro da frente
 const VEICULOS = [
-  { faixa: 14, dur: 17, ini: -3, sobe: false },
-  { faixa: 14, dur: 23, ini: -14, sobe: false },
-  { faixa: -14, dur: 20, ini: -8, sobe: true },
-  { faixa: -14, dur: 29, ini: -21, sobe: true },
+  { faixa: 14, dur: 21, ini: -2, sobe: false },
+  { faixa: 14, dur: 21, ini: -9, sobe: false },
+  { faixa: 14, dur: 21, ini: -16, sobe: false },
+  { faixa: -14, dur: 26, ini: -5, sobe: true },
+  { faixa: -14, dur: 26, ini: -18, sobe: true },
 ]
 
 function Veiculo({ faixa, dur, ini, sobe }) {
@@ -59,6 +62,7 @@ export function Backdrop() {
   return (
     <div className="app-bg" aria-hidden="true">
       <div className="app-bg-glow" />
+      <div className="app-bg-grain" />
       <svg className="app-bg-route" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMaxYMid slice">
         <defs>
           <linearGradient id="farol" x1="0" y1="0" x2="1" y2="0">
@@ -66,7 +70,11 @@ export function Backdrop() {
             <stop offset="1" stopColor="var(--car-beam)" stopOpacity="0" />
           </linearGradient>
         </defs>
+        <g className="topo">{TOPO.map((d, i) => <path key={i} d={d} />)}</g>
+        <path className="shoulder" d={PISTA} strokeWidth="96" />
         <path className="lane" d={PISTA} strokeWidth="60" />
+        <path className="stud" d={PISTA} transform="translate(-38 0)" strokeWidth="3" />
+        <path className="stud" d={PISTA} transform="translate(38 0)" strokeWidth="3" />
         <path className="edge" d={PISTA} transform="translate(-30 0)" strokeWidth="1.5" />
         <path className="edge" d={PISTA} transform="translate(30 0)" strokeWidth="1.5" />
         <path className="dash" d={PISTA} strokeWidth="2" />

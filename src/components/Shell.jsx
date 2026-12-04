@@ -45,7 +45,7 @@ function Veiculo({ faixa, dur, ini, sobe }) {
           dur={`${dur}s`}
           begin={`${ini}s`}
           repeatCount="indefinite"
-          rotate="auto"
+          rotate={sobe ? "auto-reverse" : "auto"}
           path={PISTA}
           {...(sobe ? { keyPoints: '1;0', keyTimes: '0;1', calcMode: 'linear' } : {})}
         />

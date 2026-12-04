@@ -7,6 +7,7 @@ import { matfin, portugues } from './units/matfin.js'
 import { etica, direito } from './units/etica.js'
 import { publica, controladoria } from './units/publica.js'
 import { auditoria, pericia } from './units/auditoria.js'
+import reforma from './units/reforma.js'
 import { DISCIPLINAS, disc } from './exams.js'
 import EXTRAS from './extras/index.js'
 
@@ -23,6 +24,7 @@ const BRUTO = [
   { id: 'etica', disciplina: 'etica', nome: 'Legislação e Ética Profissional', licoes: etica, descricao: 'Código de Ética, princípios fundamentais, CFC/CRC e EPC.' },
   { id: 'portugues', disciplina: 'portugues', nome: 'Língua Portuguesa Aplicada', licoes: portugues, descricao: 'Interpretação, sentido e a gramática que mais cai.' },
   { id: 'direito', disciplina: 'direito', nome: 'Noções de Direito', licoes: direito, descricao: 'Administrativo, tributário, civil, empresarial e trabalhista.' },
+  { id: 'reforma', disciplina: 'direito', nome: 'Reforma Tributária: IBS, CBS e IS', licoes: reforma, descricao: 'EC 132/2023 e LC 214/2025: IVA dual, transição até 2033 e impactos na contabilidade.', novidade: true },
   { id: 'publica', disciplina: 'publica', nome: 'Contabilidade do Setor Público', licoes: publica, descricao: 'Orçamento, receita e despesa, PCASP e demonstrações públicas.' },
   { id: 'controladoria', disciplina: 'controladoria', nome: 'Controladoria', licoes: controladoria, descricao: 'Controller, compliance, orçamento e avaliação de desempenho.' },
   { id: 'auditoria', disciplina: 'auditoria', nome: 'Auditoria Contábil', licoes: auditoria, descricao: 'Objetivo, risco, evidência, fraude e tipos de opinião.' },

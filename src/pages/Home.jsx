@@ -1,7 +1,8 @@
-import { ArrowRight, Layers, Timer, Flame, Target, CircleCheck, Clock, Calculator, FileText, ChartColumn, Sparkles, ListChecks, NotebookPen } from '../components/icons.jsx'
+import { ArrowRight, Layers, Timer, Flame, Target, CircleCheck, Clock, Calculator, FileText, ChartColumn, Sparkles, ListChecks, NotebookPen, Megaphone } from '../components/icons.jsx'
 import { useStore, hoje, ultimosDias } from '../lib/store.jsx'
 import { LICOES, LICAO, UNIDADE, QUESTOES, CARDS } from '../data/index.js'
 import { proximoPasso, licaoLiberada, licaoAprovada } from '../lib/trava.js'
+import { NOVIDADES } from '../data/novidades.js'
 import { PROVAS, mediaPorDisciplina } from '../data/exams.js'
 import { HeroSeal, UnitIcon } from '../components/ui.jsx'
 import { saudacao, diasAte, pct } from '../lib/text.jsx'
@@ -94,7 +95,7 @@ export default function Home() {
               <UnitIcon unidade={passo.unidade} size={46} />
               <div style={{ minWidth: 0 }}>
                 <div className="ck-title">Desafio: {passo.unidade.nome}</div>
-                <div className="muted" style={{ fontSize: 13.5, marginTop: 4 }}>Uma questão de cada lição · passe com 60% ou mais para abrir a próxima unidade</div>
+                <div className="muted" style={{ fontSize: 13.5, marginTop: 4 }}>10 questões ou mais, de todas as lições · passe com 60% para abrir a próxima unidade</div>
               </div>
             </div>
             <a href={`#/desafio/${passo.unidade.id}`} className="btn btn-primary btn-lg btn-block" style={{ marginTop: 16 }}>Fazer o desafio <ArrowRight /></a>
@@ -118,6 +119,17 @@ export default function Home() {
           </div>
         ))}
       </div>
+
+      {NOVIDADES[0] && (state.vistoNovidades || '') < NOVIDADES[0].data && (
+        <a href="#/novidades" className="glass nov-banner hover-lift">
+          <span className="nov-ic"><Megaphone weight="duotone" /></span>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div className="eyebrow" style={{ color: 'var(--accent-text)' }}>Atualização do conteúdo</div>
+            <b style={{ display: 'block', marginTop: 2 }}>{NOVIDADES[0].titulo}</b>
+          </div>
+          <ArrowRight style={{ width: 18, color: 'var(--muted)', flex: 'none' }} />
+        </a>
+      )}
 
       {dias <= 21 && dias >= 0 && (
         <div className="reta glass">

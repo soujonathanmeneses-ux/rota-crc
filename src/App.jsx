@@ -12,6 +12,7 @@ import Plan from './pages/Plan.jsx'
 import More from './pages/More.jsx'
 import Questoes from './pages/Questoes.jsx'
 import Conquistas from './pages/Conquistas.jsx'
+import Novidades from './pages/Novidades.jsx'
 import { useEffect, useRef } from 'react'
 import { useStore } from './lib/store.jsx'
 
@@ -29,6 +30,7 @@ const TITULOS = {
   mais: 'Mais',
   questoes: 'Banco de questões',
   conquistas: 'Níveis e conquistas',
+  novidades: 'Atualizações',
 }
 
 function Pagina({ rota }) {
@@ -60,6 +62,8 @@ function Pagina({ rota }) {
       return <Questoes />
     case 'conquistas':
       return <Conquistas />
+    case 'novidades':
+      return <Novidades />
     default:
       return <Home />
   }

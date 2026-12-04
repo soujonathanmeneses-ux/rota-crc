@@ -7,6 +7,9 @@ import Blocks from '../components/Blocks.jsx'
 import Question from '../components/Question.jsx'
 import { UnitIcon, Confetti } from '../components/ui.jsx'
 import { NOTA_MINIMA, licaoLiberada } from '../lib/trava.js'
+import { CONTEUDO_REVISADO } from '../data/novidades.js'
+
+const revisadoEm = (d) => new Date((d || CONTEUDO_REVISADO) + 'T12:00:00').toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' }).replace('.', '')
 
 export function estrelasDe(acertos, total) {
   if (!total) return 3
@@ -98,11 +101,14 @@ export default function Lesson({ id }) {
         <div className="row wrap" style={{ gap: 8, marginTop: 16 }}>
           <span className="chip"><Clock /> {l.tempo} min</span>
           <span className="chip"><ListChecks /> {questoes.length} {questoes.length === 1 ? 'questão' : 'questões'}</span>
-          {freq.vezes > 0 ? (
+          {u.novidade ? (
+            <span className="chip ok">Novo no edital 2026.3</span>
+          ) : freq.vezes > 0 ? (
             <span className="chip hot"><Flame /> Caiu {freq.vezes}× em {freq.provas.join(' · ')}</span>
           ) : (
             <span className="chip">Base para outros assuntos</span>
           )}
+          <span className="chip" title="Data da última revisão do conteúdo">Revisado em {revisadoEm(l.revisado)}</span>
           {jaFeita && <span className="chip ok"><Star /> {jaFeita.estrelas} estrela{jaFeita.estrelas > 1 ? 's' : ''}</span>}
         </div>
       </header>

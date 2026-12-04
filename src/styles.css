@@ -949,3 +949,9 @@ select option { background: var(--bg-2); color: var(--text); }
 .lock-badge { width: 64px; height: 64px; border-radius: 18px; display: inline-grid; place-items: center; background: var(--brand-soft); color: var(--accent-text); }
 .lock-badge svg { width: 32px; height: 32px; }
 .lock-badge.bad { background: var(--warn-bg); color: var(--warn); }
+
+/* ---------- atualizações ---------- */
+.nov-item { display: flex; align-items: flex-start; gap: 14px; }
+.nov-ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex: none; background: var(--brand-soft); color: var(--accent-text); }
+.nov-ic svg { width: 22px; height: 22px; }
+.nov-banner { display: flex; align-items: center; gap: 14px; padding: 14px 16px; margin-top: 16px; border-color: var(--border-brand); }

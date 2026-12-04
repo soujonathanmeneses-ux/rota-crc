@@ -8,13 +8,23 @@ import Question from '../components/Question.jsx'
 import { UnitIcon, Confetti, Ring } from '../components/ui.jsx'
 import { embaralhar } from '../lib/text.jsx'
 
+const DESAFIO_MINIMO = 10
+
 export default function Challenge({ id }) {
   const u = UNIDADE[id]
   const { state, dispatch } = useStore()
   const [rodada, setRodada] = useState(0)
   // uma questão sorteada de cada lição da unidade (muda a cada tentativa)
   const questoes = useMemo(
-    () => (u ? embaralhar(u.licoes.map((l) => embaralhar(QUESTOES.filter((q) => q.licao === l.id))[0]).filter(Boolean)) : []),
+    () => {
+      if (!u) return []
+      // uma de cada lição; se a unidade tiver menos de 10 lições, completa até 10 com outras questões da unidade
+      const porLicao = u.licoes.map((l) => embaralhar(QUESTOES.filter((q) => q.licao === l.id)))
+      const escolhidas = porLicao.map((qs) => qs[0]).filter(Boolean)
+      const resto = embaralhar(porLicao.flatMap((qs) => qs.slice(1)))
+      while (escolhidas.length < DESAFIO_MINIMO && resto.length) escolhidas.push(resto.shift())
+      return embaralhar(escolhidas)
+    },
     [id, rodada], // eslint-disable-line react-hooks/exhaustive-deps
   )
   const [i, setI] = useState(0)

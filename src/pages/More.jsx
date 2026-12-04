@@ -1,4 +1,4 @@
-import { ChartColumn, Gauge, CalendarDays, ArrowRight, Timer, Trophy, NotebookPen, DevicesIcon } from '../components/icons.jsx'
+import { ChartColumn, Gauge, CalendarDays, ArrowRight, Timer, Trophy, NotebookPen, DevicesIcon, Megaphone } from '../components/icons.jsx'
 import { Logo, Wordmark } from '../components/ui.jsx'
 
 const ITENS = [
@@ -8,6 +8,7 @@ const ITENS = [
   { to: '/provas', titulo: 'Raio-x das provas', desc: 'As 5 últimas provas da FGV classificadas por assunto', icon: ChartColumn, cor: 'var(--accent-3)' },
   { to: '/desempenho', titulo: 'Desempenho', desc: 'Acerto por disciplina, projeção de nota e constância', icon: Gauge, cor: 'var(--accent)' },
   { to: '/plano', titulo: 'Plano de estudos', desc: 'Prova-alvo, cronograma semanal e ajustes', icon: CalendarDays, cor: 'var(--accent-2)' },
+  { to: '/novidades', titulo: 'Atualizações do conteúdo', desc: 'O que mudou nas leis, normas e no app', icon: Megaphone, cor: 'var(--warn)' },
   { to: '/sync', titulo: 'Sincronizar aparelhos', desc: 'Continue no computador de onde parou no celular', icon: DevicesIcon, cor: 'var(--ok)' },
 ]
 

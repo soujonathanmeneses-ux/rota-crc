@@ -53,7 +53,7 @@ export default function Trail() {
               <div className="row" style={{ gap: 16, position: 'relative' }}>
                 <UnitIcon unidade={u} size={54} />
                 <div>
-                  <div className="unit-num">Unidade {u.numero} · {u.disciplinaNome}</div>
+                  <div className="unit-num">Unidade {u.numero} · {u.disciplinaNome}{u.novidade && <span className="chip ok" style={{ marginLeft: 8, padding: '1px 8px', fontSize: 11 }}>Novo no edital</span>}</div>
                   <h2>{u.nome}</h2>
                   <p style={{ opacity: 0.85, fontSize: 14, marginTop: 2 }}>{u.descricao}</p>
                 </div>

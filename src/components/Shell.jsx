@@ -15,7 +15,7 @@ const NAV = [
   { to: '/plano', label: 'Plano de estudos', icon: CalendarDays, match: ['plano', 'sync'] },
 ]
 
-const MOBILE = [NAV[0], NAV[1], NAV[2], NAV[4], { to: '/mais', label: 'Mais', icon: Ellipsis, match: ['mais', 'provas', 'desempenho', 'plano', 'simulado', 'conquistas', 'sync'] }]
+const MOBILE = [NAV[0], NAV[1], NAV[2], NAV[4], { to: '/mais', label: 'Mais', icon: Ellipsis, match: ['mais', 'provas', 'desempenho', 'plano', 'simulado', 'conquistas', 'sync', 'novidades'] }]
 
 function ativo(item, rota) {
   return item.match.includes(rota[0] || '')

@@ -93,6 +93,8 @@ function reducer(s, a) {
       const d = hoje()
       return { ...s, tempo: { ...s.tempo, [d]: (s.tempo?.[d] || 0) + (a.min || 1) } }
     }
+    case 'vistoNovidades':
+      return { ...s, vistoNovidades: a.data }
     case 'nota':
       return { ...s, notas: { ...s.notas, [a.id]: a.texto } }
     case 'treino':

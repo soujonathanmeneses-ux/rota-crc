@@ -2,7 +2,7 @@ import { MARK_PATH, MARK_TRANSFORM } from './brandmark.js'
 import { useId, useEffect } from 'react'
 import {
   Scale, Package, Network, Lightbulb, ScrollText, Factory, ChartLine, Calculator, ShieldCheck, Type, Gavel, Landmark,
-  Target, SearchCheck, FileSearch,
+  Target, SearchCheck, FileSearch, Receipt,
 } from './icons.jsx'
 
 export const ICONES = {
@@ -21,6 +21,7 @@ export const ICONES = {
   controladoria: Target,
   auditoria: SearchCheck,
   pericia: FileSearch,
+  reforma: Receipt,
 }
 
 export function Logo({ size = 40 }) {

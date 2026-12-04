@@ -75,7 +75,7 @@
   --car-glass: rgba(150, 180, 220, 0.35);
   --car-beam: #ffe7a8;
   --car-op: 0.85;
-  --sc-ground: rgba(150, 115, 70, 0.04);
+  --sc-ground: rgba(150, 115, 70, 0.06);
   --sc-op: 0.9;
   --sc-bush: #253421;
   --sc-bush-hi: #34482c;
@@ -84,7 +84,7 @@
   --sc-rock-hi: #343a45;
   --sc-grass: #36452b;
   --sc-ripple: rgba(200, 160, 100, 0.08);
-  --route-edge: rgba(255, 255, 255, 0.1);
+  --route-edge: rgba(255, 255, 255, 0.3);
   --route-dash: rgba(255, 197, 61, 0.28);
   /* insígnias */
   --ins-bronze: #d19a5c;
@@ -150,7 +150,7 @@
   --car-glass: rgba(200, 215, 235, 0.7);
   --car-beam: #ffc53d;
   --car-op: 0.55;
-  --sc-ground: rgba(214, 170, 100, 0.1);
+  --sc-ground: rgba(214, 170, 100, 0.16);
   --sc-op: 0.7;
   --sc-bush: #b2c091;
   --sc-bush-hi: #ccd8ab;
@@ -159,7 +159,7 @@
   --sc-rock-hi: #e9e1d2;
   --sc-grass: #b9bc8c;
   --sc-ripple: rgba(170, 120, 50, 0.16);
-  --route-edge: rgba(28, 20, 5, 0.1);
+  --route-edge: rgba(28, 20, 5, 0.26);
   --route-dash: rgba(184, 122, 0, 0.38);
   --ins-bronze: #9a6229;
   --ins-steel: #46658c;

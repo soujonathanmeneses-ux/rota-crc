@@ -106,14 +106,13 @@ export function Backdrop() {
             <stop offset="1" stopColor="var(--car-beam)" stopOpacity="0" />
           </linearGradient>
         </defs>
-        <path className="ground" d={PISTA} strokeWidth="560" />
-        <path className="ground" d={PISTA} strokeWidth="300" />
+        <path className="ground" d={PISTA} strokeWidth="112" />
         <Cenario />
         <path className="lane" d={PISTA} strokeWidth="60" />
         <path className="stud" d={PISTA} transform="translate(-38 0)" strokeWidth="3" />
         <path className="stud" d={PISTA} transform="translate(38 0)" strokeWidth="3" />
-        <path className="edge" d={PISTA} transform="translate(-30 0)" strokeWidth="1.5" />
-        <path className="edge" d={PISTA} transform="translate(30 0)" strokeWidth="1.5" />
+        <path className="edge" d={PISTA} transform="translate(-30 0)" strokeWidth="2.2" />
+        <path className="edge" d={PISTA} transform="translate(30 0)" strokeWidth="2.2" />
         <path className="dash" d={PISTA} strokeWidth="2" />
         {!parado && VEICULOS.map((v, i) => <Veiculo key={i} {...v} />)}
       </svg>

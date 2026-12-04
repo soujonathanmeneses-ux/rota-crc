@@ -180,8 +180,8 @@ export function useStore() {
 export const NIVEIS = [
   { xp: 0, nome: 'Calouro' },
   { xp: 150, nome: 'Estagiário' },
-  { xp: 400, nome: 'Auxiliar de escrita' },
-  { xp: 800, nome: 'Assistente fiscal' },
+  { xp: 400, nome: 'Auxiliar contábil' },
+  { xp: 800, nome: 'Assistente contábil' },
   { xp: 1400, nome: 'Analista júnior' },
   { xp: 2200, nome: 'Analista pleno' },
   { xp: 3200, nome: 'Analista sênior' },

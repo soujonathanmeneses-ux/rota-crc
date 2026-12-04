@@ -1,6 +1,6 @@
 // Sincronização do progresso entre aparelhos via Google Planilhas (Apps Script).
 // O link do app da web fica aqui; cada pessoa usa um código próprio gerado pelo app.
-export const SYNC_URL = import.meta.env.VITE_SYNC_URL || ''
+export const SYNC_URL = import.meta.env.VITE_SYNC_URL || 'https://script.google.com/macros/s/AKfycbwKgJsmTimgm3FhACmyW1dk5yQoi-qcPpCWyg3g0ymYUhnssBVq-UhNK4_V4tc4Yy6MOQ/exec'
 
 const CFG = 'rotacrc:sync'
 

@@ -1,8 +1,8 @@
-import { ArrowRight, Layers, Timer, Flame, Target, CircleCheck, Clock, Calculator, FileText, ChartColumn, Sparkles, ListChecks, NotebookPen } from 'lucide-react'
+import { ArrowRight, Layers, Timer, Flame, Target, CircleCheck, Clock, Calculator, FileText, ChartColumn, Sparkles, ListChecks, NotebookPen } from '../components/icons.jsx'
 import { useStore, hoje, ultimosDias } from '../lib/store.jsx'
 import { LICOES, LICAO, UNIDADE, QUESTOES, CARDS, proximaLicao } from '../data/index.js'
 import { PROVAS, mediaPorDisciplina } from '../data/exams.js'
-import { Ring, UnitIcon } from '../components/ui.jsx'
+import { HeroSeal, UnitIcon } from '../components/ui.jsx'
 import { saudacao, diasAte, pct } from '../lib/text.jsx'
 import { edicaoLabel } from './Plan.jsx'
 
@@ -44,99 +44,89 @@ export default function Home() {
   const estudouHoje = state.streak.ultimoDia === hoje()
   const nome = state.nome ?? 'Jonathan'
 
+  const pctTrilha = nFeitas / LICOES.length
+  const kpis = [
+    [tentativas ? pct(certas / tentativas) : '—', 'de acerto geral', Target],
+    [tentativas, 'questões respondidas', ListChecks],
+    [state.streak.atual, `dias seguidos · recorde ${state.streak.melhor}`, Flame],
+    [`${nFeitas}/${LICOES.length}`, 'lições concluídas', CircleCheck],
+  ]
+
   return (
     <div className="page">
-      <section className="hero glass">
-        <div className="row between wrap gap-l" style={{ alignItems: 'center' }}>
-          <div className="stack" style={{ gap: 14, flex: '1 1 380px' }}>
-            <span className="eyebrow">{saudacao()}{nome ? `, ${nome}` : ''}</span>
-            <h1>
-              Faltam <span className="countdown grad-text">{dias}</span> dias
-            </h1>
-            <p className="muted" style={{ maxWidth: 520 }}>
-              até a sua prova-alvo: <strong>{edicaoLabel(state.meta)}</strong>. Cada lição concluída é um passo a menos. Hoje,{' '}
-              {estudouHoje ? 'você já marcou presença — bora manter o ritmo.' : 'uma lição já mantém sua sequência viva.'}
-            </p>
-            <div className="row wrap" style={{ gap: 10, marginTop: 6 }}>
-              {prox ? (
-                <a href={`#/licao/${prox.id}`} className="btn btn-primary btn-lg">
-                  {nFeitas ? 'Continuar a trilha' : 'Começar agora'} <ArrowRight />
-                </a>
-              ) : (
-                <a href="#/simulado" className="btn btn-primary btn-lg">Fazer um simulado <ArrowRight /></a>
-              )}
-              <a href="#/plano" className="btn btn-lg">Ajustar meu plano</a>
+      <section className="hero glass cockpit">
+        <HeroSeal />
+        <div className="ck-main">
+          <span className="eyebrow">{saudacao()}{nome ? `, ${nome}` : ''}</span>
+          <h1>
+            {dias > 0 ? <>Prova em <span className="countdown grad-text">{dias}</span> dia{dias > 1 ? 's' : ''}</> : dias === 0 ? <>A prova é <span className="grad-text">hoje</span></> : <>Defina sua <span className="grad-text">prova-alvo</span></>}
+          </h1>
+          <p className="muted ck-sub">{edicaoLabel(state.meta)} · {estudouHoje ? 'presença de hoje marcada' : 'uma lição mantém a sequência'}</p>
+          <div className="ck-progress">
+            <div className="row between" style={{ gap: 10 }}>
+              <span>Sua rota está <b className="mono">{Math.round(pctTrilha * 100)}%</b> concluída</span>
+              <span className="mono muted">{nFeitas}/{LICOES.length}</span>
             </div>
+            <div className="bar route-bar"><span style={{ width: `${Math.max(2, pctTrilha * 100)}%`, background: 'var(--grad-brand)' }} /></div>
           </div>
-          <div className="row gap-l wrap" style={{ alignItems: 'center' }}>
-            <Ring value={nFeitas / LICOES.length} size={150} stroke={12}>
-              <div>
-                <div className="mono" style={{ fontSize: 30, fontWeight: 700 }}>{Math.round((nFeitas / LICOES.length) * 100)}%</div>
-                <div className="muted" style={{ fontSize: 12 }}>da trilha</div>
+        </div>
+
+        {cont && contU ? (
+          <div className="ck-next">
+            <div className="eyebrow">{contRetomar ? 'Continue de onde parou' : 'Próxima parada'} · Unidade {contU.numero}</div>
+            <div className="row" style={{ gap: 14, alignItems: 'flex-start', marginTop: 10 }}>
+              <UnitIcon unidade={contU} size={46} />
+              <div style={{ minWidth: 0 }}>
+                <div className="ck-title">{cont.titulo}</div>
+                <div className="muted" style={{ fontSize: 13.5, marginTop: 4 }}>{contU.nome} · {cont.tempo} min · {QUESTOES.filter((q) => q.licao === cont.id).length} questões</div>
               </div>
-            </Ring>
+            </div>
+            <a href={`#/licao/${cont.id}`} className="btn btn-primary btn-lg btn-block" style={{ marginTop: 16 }}>
+              {contRetomar ? 'Continuar lição' : nFeitas ? 'Iniciar lição' : 'Começar a trilha'} <ArrowRight />
+            </a>
           </div>
-        </div>
-        <div className="grid g4" style={{ marginTop: 26 }}>
-          <div className="kpi"><b className="mono">{nFeitas}<span className="muted" style={{ fontSize: 15 }}>/{LICOES.length}</span></b><span>lições concluídas</span></div>
-          <div className="kpi"><b className="mono">{tentativas}</b><span>questões respondidas</span></div>
-          <div className="kpi"><b className="mono">{tentativas ? pct(certas / tentativas) : '—'}</b><span>de acerto geral</span></div>
-          <div className="kpi"><b className="mono" style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Flame style={{ width: 22, color: 'var(--warn)' }} />{state.streak.atual}</b><span>dias seguidos (recorde {state.streak.melhor})</span></div>
-        </div>
+        ) : (
+          <div className="ck-next">
+            <div className="eyebrow">Trilha concluída</div>
+            <div className="ck-title" style={{ marginTop: 8 }}>Agora é ritmo de prova</div>
+            <p className="muted" style={{ marginTop: 4, fontSize: 14 }}>Faça simulados completos e limpe o caderno de erros.</p>
+            <a href="#/simulado" className="btn btn-primary btn-lg btn-block" style={{ marginTop: 16 }}>Fazer um simulado <ArrowRight /></a>
+          </div>
+        )}
       </section>
+
+      <div className="kpi-strip">
+        {kpis.map(([v, l, I]) => (
+          <div key={l} className="glass kpi-card">
+            <I className="kpi-ic" />
+            <b className="mono">{v}</b>
+            <span>{l}</span>
+          </div>
+        ))}
+      </div>
 
       {dias <= 21 && dias >= 0 && (
         <div className="reta glass">
           <span className="reta-ic"><Flame /></span>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontWeight: 800, fontFamily: 'var(--font-display)', fontSize: 18 }}>Reta final: {dias === 0 ? 'é hoje!' : `${dias} dia${dias > 1 ? 's' : ''}`}</div>
+            <div style={{ fontWeight: 650, fontFamily: 'var(--font-display)', fontSize: 17 }}>Reta final: {dias === 0 ? 'é hoje!' : `${dias} dia${dias > 1 ? 's' : ''}`}</div>
             <div className="muted" style={{ fontSize: 14 }}>Agora é revisão: assuntos campeões, caderno de erros e um simulado por dia para pegar ritmo de prova.</div>
           </div>
           <div className="row wrap" style={{ gap: 8 }}>
             <a className="btn" href="#/revisao/erros">Meus erros</a>
-            <a className="btn btn-primary" href="#/simulado">Simulado <ArrowRight /></a>
+            <a className="btn" href="#/simulado">Simulado <ArrowRight /></a>
           </div>
         </div>
       )}
 
-      <div className="grid home-split" style={{ marginTop: 18 }}>
-        {cont && contU ? (
-          <a href={`#/licao/${cont.id}`} className="glass card-lg cont-card hover-lift">
-            <div className="eyebrow">{contRetomar ? 'Continue de onde parou' : 'Próxima lição da trilha'}</div>
-            <div className="row" style={{ gap: 16, marginTop: 14, alignItems: 'flex-start' }}>
-              <UnitIcon unidade={contU} size={56} />
-              <div style={{ minWidth: 0 }}>
-                <div className="muted" style={{ fontSize: 13 }}>Unidade {contU.numero} · {contU.nome}</div>
-                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 750, fontSize: 21, lineHeight: 1.2, marginTop: 2 }}>{cont.titulo}</div>
-                <div className="muted" style={{ fontSize: 13.5, marginTop: 6 }}>{cont.tempo} min de leitura · {QUESTOES.filter((q) => q.licao === cont.id).length} questões</div>
-              </div>
-            </div>
-            <div className="row between" style={{ marginTop: 18, gap: 12 }}>
-              <div style={{ flex: 1 }}>
-                <div className="bar" style={{ height: 6 }}><span style={{ width: `${(contU.licoes.filter((x) => feitas[x.id]).length / contU.licoes.length) * 100}%`, background: contU.cor }} /></div>
-                <div className="muted" style={{ fontSize: 12, marginTop: 6 }}>{contU.licoes.filter((x) => feitas[x.id]).length} de {contU.licoes.length} lições da unidade</div>
-              </div>
-              <span className="btn btn-primary">{contRetomar ? 'Continuar' : 'Começar'} <ArrowRight /></span>
-            </div>
-          </a>
-        ) : (
-          <a href="#/simulado" className="glass card-lg cont-card hover-lift">
-            <div className="eyebrow">Trilha concluída</div>
-            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 750, fontSize: 22, marginTop: 10 }}>Agora é ritmo de prova</div>
-            <p className="muted" style={{ marginTop: 6 }}>Faça simulados completos e limpe o caderno de erros.</p>
-          </a>
-        )}
-
+      <div className="grid home-split" style={{ marginTop: 16 }}>
         <section className="glass card-lg">
-          <div className="row between" style={{ gap: 10 }}>
+          <div className="row between" style={{ gap: 10, alignItems: 'flex-end' }}>
             <div>
-              <div className="eyebrow">Sua semana</div>
-              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 26, marginTop: 4 }} className="mono">{horas(minSemana)}</div>
+              <h2 style={{ fontSize: 18 }}>Sua semana</h2>
+              <div className="muted" style={{ fontSize: 13.5, marginTop: 2 }}><b className="mono" style={{ color: 'var(--text)' }}>{horas(minSemana)}</b> de {metaH}h na meta</div>
             </div>
-            <div style={{ textAlign: 'right' }}>
-              <div className="muted" style={{ fontSize: 12.5 }}>Meta semanal</div>
-              <div style={{ fontWeight: 700 }} className="mono">{metaH}h · {Math.min(100, Math.round((minSemana / (metaH * 60)) * 100))}%</div>
-            </div>
+            <span className="chip mono">{Math.min(100, Math.round((minSemana / (metaH * 60)) * 100))}%</span>
           </div>
           <div className="week">
             {semana.map((d) => (
@@ -148,17 +138,16 @@ export default function Home() {
           </div>
           <p className="muted" style={{ fontSize: 12.5 }}>Conta o tempo ativo em lições, questões, revisão e simulados.</p>
         </section>
-      </div>
 
-      <div className="grid g4 quick" style={{ marginTop: 16 }}>
+      <div className="quick-grid">
         {[
-          ['#/questoes', ListChecks, 'Questões', `${QUESTOES.length} no banco`, 'var(--accent-2)'],
-          ['#/revisao', Layers, 'Flashcards', devidos ? `${devidos} para hoje` : 'Nada pendente', 'var(--ok)'],
-          ['#/revisao/erros', NotebookPen, 'Caderno de erros', nErros ? `${nErros} para refazer` : 'Tudo limpo', 'var(--bad)'],
-          ['#/simulado', Timer, 'Simulado', state.simulados.length ? `Último: ${state.simulados.at(-1).acertos}/${state.simulados.at(-1).total}` : 'Teste seu nível', 'var(--accent-text)'],
-        ].map(([href, I, t, sub, c]) => (
+          ['#/questoes', ListChecks, 'Questões', `${QUESTOES.length} no banco`],
+          ['#/revisao', Layers, 'Flashcards', devidos ? `${devidos} para hoje` : 'Nada pendente'],
+          ['#/revisao/erros', NotebookPen, 'Caderno de erros', nErros ? `${nErros} para refazer` : 'Tudo limpo'],
+          ['#/simulado', Timer, 'Simulado', state.simulados.length ? `Último: ${state.simulados.at(-1).acertos}/${state.simulados.at(-1).total}` : 'Teste seu nível'],
+        ].map(([href, I, t, sub]) => (
           <a key={t} href={href} className="glass quick-card hover-lift">
-            <span className="qc-ic" style={{ color: c, background: `color-mix(in srgb, ${c} 14%, transparent)` }}><I /></span>
+            <span className="qc-ic"><I weight="duotone" /></span>
             <span style={{ minWidth: 0 }}>
               <b>{t}</b>
               <span className="muted">{sub}</span>
@@ -166,13 +155,14 @@ export default function Home() {
           </a>
         ))}
       </div>
+      </div>
 
-      <div className="grid g2" style={{ marginTop: 18 }}>
+      <div className="grid g2" style={{ marginTop: 16 }}>
         <section className="glass card-lg">
           <div className="row between" style={{ marginBottom: 16 }}>
             <div>
-              <div className="eyebrow">Raio-x · média das 5 últimas provas</div>
-              <h2 style={{ fontSize: 19, marginTop: 4 }}>O que mais cai</h2>
+              <h2 style={{ fontSize: 18 }}>O que mais cai</h2>
+              <div className="muted" style={{ fontSize: 13, marginTop: 2 }}>Média das 5 últimas provas</div>
             </div>
             <a href="#/provas" className="btn btn-ghost"><ChartColumn /> Ver tudo</a>
           </div>
@@ -191,8 +181,8 @@ export default function Home() {
         </section>
 
         <section className="glass card-lg">
-          <div className="eyebrow">Caiu em várias edições</div>
-          <h2 style={{ fontSize: 19, margin: '4px 0 16px' }}>Assuntos campeões</h2>
+          <h2 style={{ fontSize: 18 }}>Assuntos campeões</h2>
+          <div className="muted" style={{ fontSize: 13, margin: '2px 0 14px' }}>Caíram em várias edições</div>
           <div className="stack" style={{ gap: 8 }}>
             {campeoes.map(({ licao, vezes }) => {
               const u = UNIDADE[licao.unidade]
@@ -210,18 +200,18 @@ export default function Home() {
       </div>
 
       <section className="glass card-lg" style={{ marginTop: 18 }}>
-        <div className="eyebrow">Como é a prova</div>
-        <h2 style={{ fontSize: 19, marginTop: 4 }}>Exame do CFC · banca FGV</h2>
+        <h2 style={{ fontSize: 18 }}>Como é a prova</h2>
+        <div className="muted" style={{ fontSize: 13, marginTop: 2 }}>Exame do CFC · banca FGV</div>
         <div className="notice">
           <Sparkles />
           <p>Estudantes a partir do <strong>5º semestre</strong> já podem prestar o exame.</p>
         </div>
         <div className="facts">
           {[
-            [FileText, 'var(--accent-3)', '50 questões', 'Alternativas A a D'],
-            [Target, 'var(--accent)', '25 acertos', 'Nota para aprovar'],
-            [Clock, 'var(--accent-2)', '4 horas', 'Das 10h às 14h'],
-            [Calculator, 'var(--warn)', 'Calculadora', 'HP 12C ou FX-82'],
+            [FileText, 'var(--text-2)', '50 questões', 'Alternativas A a D'],
+            [Target, 'var(--accent-text)', '25 acertos', 'Nota para aprovar'],
+            [Clock, 'var(--text-2)', '4 horas', 'Das 10h às 14h'],
+            [Calculator, 'var(--text-2)', 'Calculadora', 'HP 12C ou FX-82'],
           ].map(([I, c, t, s]) => (
             <div className="fact" key={t}>
               <span className="fact-ic" style={{ color: c, background: `color-mix(in srgb, ${c} 14%, transparent)` }}><I /></span>

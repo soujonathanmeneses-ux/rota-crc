@@ -1,4 +1,4 @@
-import { Lightbulb, TriangleAlert, Sparkles, Scale } from 'lucide-react'
+import { Lightbulb, TriangleAlert, Sparkles, Scale } from './icons.jsx'
 import { Rich, brl } from '../lib/text.jsx'
 
 function P({ x }) {

@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { CircleCheck, CircleX, ArrowRight } from 'lucide-react'
+import { CircleCheck, CircleX, ArrowRight, Check, X } from './icons.jsx'
+import { useSessao } from './ui.jsx'
 import { LETRAS } from '../lib/text.jsx'
 import { disc } from '../data/index.js'
 
@@ -9,6 +10,7 @@ export default function Question({ q, numero, total, onResposta, onProxima, ulti
   const [conferida, setConferida] = useState(false)
   const d = disc(q.disciplina)
   const certo = sel === q.correta
+  useSessao()
 
   function conferir() {
     if (sel === null) return
@@ -40,7 +42,7 @@ export default function Question({ q, numero, total, onResposta, onProxima, ulti
               role="radio"
               aria-checked={sel === i}
             >
-              <span className="lt">{LETRAS[i]}</span>
+              <span className="lt">{cls === 'right' ? <Check /> : cls === 'wrong' ? <X weight="bold" /> : LETRAS[i]}</span>
               <span>{a}</span>
             </button>
           )
@@ -55,10 +57,10 @@ export default function Question({ q, numero, total, onResposta, onProxima, ulti
           <p>{q.comentario}</p>
         </div>
       )}
-      <div className="row" style={{ justifyContent: 'flex-end', marginTop: 20 }}>
+      <div className="q-actions">
         {!conferida ? (
           <button className="btn btn-primary btn-lg" onClick={conferir} disabled={sel === null}>
-            Conferir resposta
+            {sel === null ? 'Marque uma alternativa' : 'Confirmar resposta'}
           </button>
         ) : (
           <button className="btn btn-primary btn-lg" onClick={onProxima} autoFocus>

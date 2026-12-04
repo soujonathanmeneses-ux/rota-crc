@@ -1,6 +1,5 @@
-import { House, Route, ChartColumn, Timer, Layers, Gauge, CalendarDays, Ellipsis, Flame, Sun, Moon, Zap, ListChecks, Trophy } from 'lucide-react'
-import { Logo, Wordmark } from './ui.jsx'
-import { MARK_PATH, MARK_TRANSFORM } from './brandmark.js'
+import { House, Route, ChartColumn, Timer, Layers, Gauge, CalendarDays, Ellipsis, Flame, Sun, Moon, Zap, ListChecks, Trophy } from './icons.jsx'
+import { Logo, Wordmark, Insignia } from './ui.jsx'
 import { useStore, nivel } from '../lib/store.jsx'
 
 const NAV = [
@@ -21,15 +20,18 @@ function ativo(item, rota) {
   return item.match.includes(rota[0] || '')
 }
 
+const PISTA = 'M 1180 -60 C 1020 180, 1340 360, 1140 620 C 980 820, 1180 920, 1120 1020'
+
+// Fundo: luz ambiente âmbar + pista dupla com faixa central tracejada animada
 export function Backdrop() {
   return (
-    <div className="backdrop" aria-hidden="true">
-      <svg className="wm" viewBox="0 0 512 512"><path transform={MARK_TRANSFORM} d={MARK_PATH} fill="currentColor" /></svg>
-      <svg viewBox="0 0 1100 700" fill="none">
-        <path className="r2" d="M-20 120 C180 90 260 200 460 180 S760 60 1120 110" strokeWidth="1.2" />
-        <path className="r2" d="M-20 260 C200 230 300 330 520 310 S820 200 1120 250" strokeWidth="1.2" />
-        <path className="r2" d="M-20 400 C220 370 340 470 580 440 S860 340 1120 390" strokeWidth="1.2" />
-        <path className="r1" d="M140 640 C260 520 380 560 470 430 S640 250 760 260 S930 150 980 70" strokeWidth="3" />
+    <div className="app-bg" aria-hidden="true">
+      <div className="app-bg-glow" />
+      <svg className="app-bg-route" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMaxYMid slice">
+        <path className="lane" d={PISTA} strokeWidth="56" />
+        <path className="edge" d={PISTA} transform="translate(-28 0)" strokeWidth="1.5" />
+        <path className="edge" d={PISTA} transform="translate(28 0)" strokeWidth="1.5" />
+        <path className="dash" d={PISTA} strokeWidth="2" />
       </svg>
     </div>
   )
@@ -50,7 +52,7 @@ export function Sidebar({ rota }) {
       <nav className="stack gap-s" style={{ gap: 4 }}>
         {NAV.map((n) => (
           <a key={n.to} href={`#${n.to}`} className={`nav-item ${ativo(n, rota) ? 'active' : ''}`}>
-            <n.icon />
+            <n.icon weight={ativo(n, rota) ? 'duotone' : 'regular'} />
             {n.label}
           </a>
         ))}
@@ -58,14 +60,14 @@ export function Sidebar({ rota }) {
       <div className="sidebar-foot">
         <a href="#/conquistas" className="glass card hover-lift" style={{ padding: 16, display: 'block' }}>
           <div className="row" style={{ gap: 10, marginBottom: 10 }}>
-            <span className="lv-badge">{lv.emoji}</span>
+            <span className="lv-badge"><Insignia n={lv.n} size={38} /></span>
             <div style={{ minWidth: 0 }}>
               <div className="eyebrow" style={{ fontSize: 10.5 }}>Nível {lv.n}</div>
               <div style={{ fontWeight: 700, fontSize: 14, lineHeight: 1.2 }}>{lv.nome}</div>
             </div>
           </div>
           <div className="bar">
-            <span style={{ width: `${(lv.resto / lv.precisa) * 100}%`, background: 'var(--accent)' }} />
+            <span style={{ width: `${(lv.resto / lv.precisa) * 100}%`, background: 'var(--grad-brand)' }} />
           </div>
           <div className="mono" style={{ fontSize: 11.5, color: 'var(--muted)', marginTop: 6 }}>
             {lv.prox ? `${lv.precisa - lv.resto} XP para ${lv.prox.nome}` : 'Topo da carreira!'}
@@ -76,7 +78,7 @@ export function Sidebar({ rota }) {
   )
 }
 
-export function Topbar({ titulo }) {
+export function Topbar({ titulo, curto }) {
   const { state, dispatch } = useStore()
   const escuro =
     state.tema === 'dark' || (state.tema === 'system' && !window.matchMedia('(prefers-color-scheme: light)').matches)
@@ -86,7 +88,7 @@ export function Topbar({ titulo }) {
         <a href="#/" className="row mobile-brand" aria-label="Início" style={{ gap: 10 }}>
           <span className="only-mobile"><Logo size={32} /></span>
         </a>
-        <span className="topbar-title">{titulo}</span>
+        <span className="topbar-title">{curto ? <><span className="hide-mobile">{titulo}</span><span className="only-mobile">{curto}</span></> : titulo}</span>
       </div>
       <div className="top-stats">
         <span className="stat-pill" title="Dias seguidos estudando">
@@ -94,7 +96,7 @@ export function Topbar({ titulo }) {
           <span className="mono">{state.streak.atual}</span>
         </span>
         <span className="stat-pill" title="Pontos de experiência">
-          <Zap style={{ color: 'var(--accent)' }} />
+          <Zap style={{ color: 'var(--accent-text)' }} />
           <span className="mono">{state.xp}</span>
         </span>
         <button
@@ -115,7 +117,7 @@ export function BottomNav({ rota }) {
     <nav className="bottom-nav" aria-label="Navegação principal">
       {MOBILE.map((n) => (
         <a key={n.to} href={`#${n.to}`} className={ativo(n, rota) ? 'active' : ''}>
-          <n.icon />
+          <n.icon weight={ativo(n, rota) ? 'duotone' : 'regular'} />
           {n.short || n.label}
         </a>
       ))}

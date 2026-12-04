@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Layers, RotateCcw, CircleCheck, CircleX, Sparkles, NotebookPen, Unlock, ArrowRight } from 'lucide-react'
+import { Layers, RotateCcw, CircleCheck, CircleX, Sparkles, NotebookPen, Unlock, ArrowRight } from '../components/icons.jsx'
 import { useStore, INTERVALOS } from '../lib/store.jsx'
 import { CARDS, QUESTOES, LICAO, DISCIPLINAS, disc } from '../data/index.js'
 import Question from '../components/Question.jsx'

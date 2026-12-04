@@ -1,4 +1,4 @@
-import { ChartColumn, Gauge, CalendarDays, ArrowRight, Timer, Trophy, NotebookPen } from 'lucide-react'
+import { ChartColumn, Gauge, CalendarDays, ArrowRight, Timer, Trophy, NotebookPen } from '../components/icons.jsx'
 import { Logo, Wordmark } from '../components/ui.jsx'
 
 const ITENS = [

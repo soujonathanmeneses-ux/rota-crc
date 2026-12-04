@@ -147,7 +147,7 @@ export function StoreProvider({ children }) {
       const t = state.tema === 'system' ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : state.tema
       root.setAttribute('data-theme', t)
       const meta = document.querySelector('meta[name="theme-color"]')
-      if (meta) meta.setAttribute('content', t === 'light' ? '#f2f4f9' : '#0b1019')
+      if (meta) meta.setAttribute('content', t === 'light' ? '#f6f5f2' : '#090c12')
     }
     aplicar()
     if (state.tema === 'system') {
@@ -178,16 +178,16 @@ export function useStore() {
 
 // Escada de carreira: cada nível é um degrau da profissão até o registro.
 export const NIVEIS = [
-  { xp: 0, nome: 'Calouro', emoji: '🎒' },
-  { xp: 150, nome: 'Estagiário', emoji: '📎' },
-  { xp: 400, nome: 'Auxiliar de escrita', emoji: '🧾' },
-  { xp: 800, nome: 'Assistente fiscal', emoji: '🗂️' },
-  { xp: 1400, nome: 'Analista júnior', emoji: '📊' },
-  { xp: 2200, nome: 'Analista pleno', emoji: '📈' },
-  { xp: 3200, nome: 'Analista sênior', emoji: '🧮' },
-  { xp: 4500, nome: 'Coordenador contábil', emoji: '🧭' },
-  { xp: 6000, nome: 'Controller', emoji: '🏛️' },
-  { xp: 8000, nome: 'Contador registrado', emoji: '🎓' },
+  { xp: 0, nome: 'Calouro' },
+  { xp: 150, nome: 'Estagiário' },
+  { xp: 400, nome: 'Auxiliar de escrita' },
+  { xp: 800, nome: 'Assistente fiscal' },
+  { xp: 1400, nome: 'Analista júnior' },
+  { xp: 2200, nome: 'Analista pleno' },
+  { xp: 3200, nome: 'Analista sênior' },
+  { xp: 4500, nome: 'Coordenador contábil' },
+  { xp: 6000, nome: 'Controller' },
+  { xp: 8000, nome: 'Contador registrado' },
 ]
 
 export function nivel(xp) {
@@ -197,7 +197,7 @@ export function nivel(xp) {
   const prox = NIVEIS[i + 1] || null
   const precisa = prox ? prox.xp - atual.xp : 1
   const resto = prox ? xp - atual.xp : 1
-  return { n: i + 1, nome: atual.nome, emoji: atual.emoji, resto, precisa, prox }
+  return { n: i + 1, nome: atual.nome, resto, precisa, prox }
 }
 
 // Minutos estudados nos últimos n dias (do mais antigo para hoje)

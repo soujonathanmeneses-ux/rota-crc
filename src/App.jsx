@@ -62,6 +62,8 @@ function Pagina({ rota }) {
   }
 }
 
+const CURTOS = { trilha: 'Trilha', questoes: 'Questões', conquistas: 'Conquistas', provas: 'Raio-x', revisao: 'Revisão', plano: 'Plano', desempenho: 'Desempenho', desafio: 'Desafio' }
+
 const ESTUDO = ['licao', 'desafio', 'simulado', 'revisao', 'questoes']
 
 // Conta minutos de estudo ativo: aba visível, numa tela de estudo e com interação nos últimos 3 min.
@@ -94,7 +96,7 @@ export default function App() {
       <div className="app">
         <Sidebar rota={rota} />
         <main className="main">
-          <Topbar titulo={TITULOS[rota[0] || ''] || ''} />
+          <Topbar titulo={TITULOS[rota[0] || ''] || ''} curto={CURTOS[rota[0]]} />
           <div key={chave}>
             <Pagina rota={rota} />
           </div>

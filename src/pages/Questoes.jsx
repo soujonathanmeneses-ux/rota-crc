@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ListChecks, Shuffle, CircleDashed, RotateCcw, ChevronDown, Play, ArrowRight, CircleCheck, X, Search, Target } from 'lucide-react'
+import { ListChecks, Shuffle, CircleDashed, RotateCcw, ChevronDown, Play, ArrowRight, CircleCheck, X, Search, Target } from '../components/icons.jsx'
 import { useStore } from '../lib/store.jsx'
 import { QUESTOES, LICOES, DISCIPLINAS, disc } from '../data/index.js'
 import { mediaPorDisciplina } from '../data/exams.js'

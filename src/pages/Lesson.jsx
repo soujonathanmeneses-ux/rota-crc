@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, ArrowRight, Clock, ListChecks, Flame, Star, RotateCcw, Route, Layers, ExternalLink, NotebookPen, CircleCheck, Circle, Check } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Clock, ListChecks, Flame, Star, RotateCcw, Route, Layers, ExternalLink, NotebookPen, CircleCheck, Circle, Check } from '../components/icons.jsx'
 import { useStore } from '../lib/store.jsx'
 import { LICAO, UNIDADE, QUESTOES, CARDS, licaoSeguinte } from '../data/index.js'
 import { frequenciaLicao, PROVAS } from '../data/exams.js'

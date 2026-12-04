@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { CalendarDays, Download, Upload, Trash2, Sun, Moon, Monitor, CircleCheck, BookOpen, Timer, Layers, Flag } from 'lucide-react'
+import { CalendarDays, Download, Upload, Trash2, Sun, Moon, Monitor, CircleCheck, BookOpen, Timer, Layers, Flag } from '../components/icons.jsx'
 import { useStore, STORAGE_KEY } from '../lib/store.jsx'
 import { LICOES, UNIDADE } from '../data/index.js'
 import { diasAte } from '../lib/text.jsx'

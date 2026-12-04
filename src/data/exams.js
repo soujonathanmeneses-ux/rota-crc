@@ -3,19 +3,19 @@
 // As descrições são resumos próprios do assunto cobrado (não reproduzem os enunciados).
 
 export const DISCIPLINAS = [
-  { id: 'geral', nome: 'Contabilidade Geral', curto: 'Geral', cor: '#5f8ce8' },
-  { id: 'teoria', nome: 'Teoria da Contabilidade', curto: 'Teoria', cor: '#9583e0' },
-  { id: 'nbc', nome: 'Princípios e NBC', curto: 'NBC', cor: '#b98ad6' },
-  { id: 'custos', nome: 'Contabilidade de Custos', curto: 'Custos', cor: '#e58a5e' },
-  { id: 'gerencial', nome: 'Contabilidade Gerencial', curto: 'Gerencial', cor: '#d9a441' },
-  { id: 'publica', nome: 'Contabilidade Aplicada ao Setor Público', curto: 'Setor Público', cor: '#3aaf9f' },
-  { id: 'direito', nome: 'Noções de Direito e Legislação', curto: 'Direito', cor: '#d8667f' },
-  { id: 'etica', nome: 'Legislação e Ética Profissional', curto: 'Ética', cor: '#c47bb5' },
-  { id: 'auditoria', nome: 'Auditoria Contábil', curto: 'Auditoria', cor: '#4aa6b5' },
-  { id: 'pericia', nome: 'Perícia Contábil', curto: 'Perícia', cor: '#6ea7d6' },
-  { id: 'controladoria', nome: 'Controladoria', curto: 'Controladoria', cor: '#8cb54f' },
-  { id: 'matfin', nome: 'Matemática Financeira e Estatística', curto: 'Mat. Fin.', cor: '#c9ad3f' },
-  { id: 'portugues', nome: 'Língua Portuguesa Aplicada', curto: 'Português', cor: '#df7b6c' },
+  { id: 'geral', nome: 'Contabilidade Geral', curto: 'Geral', cor: 'var(--disc-geral)' },
+  { id: 'teoria', nome: 'Teoria da Contabilidade', curto: 'Teoria', cor: 'var(--disc-teoria)' },
+  { id: 'nbc', nome: 'Princípios e NBC', curto: 'NBC', cor: 'var(--disc-nbc)' },
+  { id: 'custos', nome: 'Contabilidade de Custos', curto: 'Custos', cor: 'var(--disc-custos)' },
+  { id: 'gerencial', nome: 'Contabilidade Gerencial', curto: 'Gerencial', cor: 'var(--disc-gerencial)' },
+  { id: 'publica', nome: 'Contabilidade Aplicada ao Setor Público', curto: 'Setor Público', cor: 'var(--disc-publico)' },
+  { id: 'direito', nome: 'Noções de Direito e Legislação', curto: 'Direito', cor: 'var(--disc-direito)' },
+  { id: 'etica', nome: 'Legislação e Ética Profissional', curto: 'Ética', cor: 'var(--disc-etica)' },
+  { id: 'auditoria', nome: 'Auditoria Contábil', curto: 'Auditoria', cor: 'var(--disc-auditoria)' },
+  { id: 'pericia', nome: 'Perícia Contábil', curto: 'Perícia', cor: 'var(--disc-pericia)' },
+  { id: 'controladoria', nome: 'Controladoria', curto: 'Controladoria', cor: 'var(--disc-controladoria)' },
+  { id: 'matfin', nome: 'Matemática Financeira e Estatística', curto: 'Mat. Fin.', cor: 'var(--disc-matfin)' },
+  { id: 'portugues', nome: 'Língua Portuguesa Aplicada', curto: 'Português', cor: 'var(--disc-portugues)' },
 ]
 
 export const disc = (id) => DISCIPLINAS.find((d) => d.id === id)

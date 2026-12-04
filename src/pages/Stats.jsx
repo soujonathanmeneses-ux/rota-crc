@@ -1,4 +1,4 @@
-import { Target, ArrowRight, Gauge } from 'lucide-react'
+import { Target, ArrowRight, Gauge } from '../components/icons.jsx'
 import { useStore, hoje } from '../lib/store.jsx'
 import { QUESTAO, QUESTOES, LICOES, UNIDADES } from '../data/index.js'
 import { mediaPorDisciplina } from '../data/exams.js'

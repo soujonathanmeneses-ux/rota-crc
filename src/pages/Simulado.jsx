@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Timer, Zap, Gauge, Trophy, Flag, ArrowLeft, ArrowRight, CircleCheck, CircleX, RotateCcw, Play, ChevronDown, BookOpen } from 'lucide-react'
+import { Timer, Zap, Gauge, Trophy, Flag, ArrowLeft, ArrowRight, CircleCheck, CircleX, RotateCcw, Play, ChevronDown, BookOpen } from '../components/icons.jsx'
 import { useStore } from '../lib/store.jsx'
 import { QUESTOES, QUESTAO, DISCIPLINAS, disc } from '../data/index.js'
-import { Ring, Bar, Confetti } from '../components/ui.jsx'
+import { useSessao, Ring, Bar, Confetti } from '../components/ui.jsx'
 import { LETRAS, embaralhar, pct } from '../lib/text.jsx'
 
 const SIM_KEY = 'rotacrc:sim'
@@ -172,6 +172,7 @@ export default function Simulado() {
 }
 
 function Prova({ sim, setSim, finalizar, sair }) {
+  useSessao()
   const [agora, setAgora] = useState(Date.now())
   useEffect(() => {
     // retoma a contagem a partir de agora (o tempo fora do simulado não conta)
@@ -220,7 +221,7 @@ function Prova({ sim, setSim, finalizar, sair }) {
       </div>
 
       <div className="grid" style={{ gridTemplateColumns: 'minmax(0,1fr) 300px', alignItems: 'start' }} data-sim-layout>
-        <div className="q-card glass">
+        <div className="q-card glass" key={q.id}>
           <div className="q-meta">
             <span className="chip mono">Questão {sim.i + 1}</span>
             <span className="chip"><span className="dot" style={{ background: d.cor }} />{d.curto}</span>
@@ -234,11 +235,11 @@ function Prova({ sim, setSim, finalizar, sair }) {
               </button>
             ))}
           </div>
-          <div className="row between wrap" style={{ marginTop: 20, gap: 10 }}>
-            <button className={`btn ${sim.flags[q.id] ? '' : 'btn-ghost'}`} onClick={() => set({ flags: { ...sim.flags, [q.id]: !sim.flags[q.id] } })} style={sim.flags[q.id] ? { color: 'var(--warn)' } : null}>
-              <Flag /> {sim.flags[q.id] ? 'Marcada para revisar' : 'Marcar para revisar'}
+          <div className="q-actions sim-actions">
+            <button className={`btn ${sim.flags[q.id] ? '' : 'btn-ghost'}`} onClick={() => set({ flags: { ...sim.flags, [q.id]: !sim.flags[q.id] } })} style={sim.flags[q.id] ? { color: 'var(--warn)' } : null} aria-label="Marcar para revisar">
+              <Flag weight={sim.flags[q.id] ? 'fill' : 'regular'} /> <span className="hide-mobile">{sim.flags[q.id] ? 'Marcada para revisar' : 'Marcar para revisar'}</span>
             </button>
-            <div className="row" style={{ gap: 8 }}>
+            <div className="row sim-nav" style={{ gap: 8 }}>
               <button className="btn" disabled={sim.i === 0} onClick={() => set({ i: sim.i - 1 })}><ArrowLeft /></button>
               {sim.i < sim.ids.length - 1 ? (
                 <button className="btn btn-primary" onClick={() => { set({ i: sim.i + 1 }); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>Próxima <ArrowRight /></button>

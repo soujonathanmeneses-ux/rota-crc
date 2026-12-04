@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowLeft, ArrowRight, ExternalLink, FileText, CircleCheck, Info, CalendarDays, Share2, Target } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ExternalLink, FileText, CircleCheck, Info, CalendarDays, Share2, Target } from '../components/icons.jsx'
 import { proximasEdicoes } from '../data/edicoes.js'
 import { diasAte } from '../lib/text.jsx'
 import { PROVAS, DISCIPLINAS, contagemPorDisciplina, mediaPorDisciplina, disc, INFO_EXAME } from '../data/exams.js'

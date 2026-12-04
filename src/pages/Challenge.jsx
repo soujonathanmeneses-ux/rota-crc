@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ArrowLeft, Trophy, RotateCcw, Route } from 'lucide-react'
+import { ArrowLeft, Trophy, RotateCcw, Route } from '../components/icons.jsx'
 import { useStore } from '../lib/store.jsx'
 import { UNIDADE, QUESTOES } from '../data/index.js'
 import Question from '../components/Question.jsx'

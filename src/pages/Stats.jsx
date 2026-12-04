@@ -2,7 +2,7 @@ import { Target, ArrowRight, Gauge } from '../components/icons.jsx'
 import { useStore, hoje } from '../lib/store.jsx'
 import { QUESTAO, QUESTOES, LICOES, UNIDADES } from '../data/index.js'
 import { mediaPorDisciplina } from '../data/exams.js'
-import { Bar, Ring } from '../components/ui.jsx'
+import { Bar, Ring, HeroSeal } from '../components/ui.jsx'
 import { pct } from '../lib/text.jsx'
 
 export default function Stats() {
@@ -33,6 +33,7 @@ export default function Stats() {
   return (
     <div className="page">
       <section className="hero glass">
+        <HeroSeal />
         <div className="row between wrap gap-l">
           <div style={{ flex: '1 1 380px' }}>
             <span className="eyebrow">Desempenho</span>

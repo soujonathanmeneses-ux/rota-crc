@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { HeroSeal } from '../components/ui.jsx'
 import { ArrowLeft, ArrowRight, ExternalLink, FileText, CircleCheck, Info, CalendarDays, Share2, Target } from '../components/icons.jsx'
 import { proximasEdicoes } from '../data/edicoes.js'
 import { diasAte } from '../lib/text.jsx'
@@ -16,6 +17,7 @@ export function Exams() {
   return (
     <div className="page">
       <section className="hero glass">
+        <HeroSeal />
         <span className="eyebrow">Raio-x das provas</span>
         <h1 style={{ marginTop: 8 }}>As 5 últimas provas da FGV, questão por questão</h1>
         <p className="muted" style={{ marginTop: 10, maxWidth: 720 }}>
@@ -167,6 +169,7 @@ export function ExamDetail({ id }) {
     <div className="page">
       <a href="#/provas" className="btn btn-ghost" style={{ marginBottom: 14 }}><ArrowLeft /> Raio-x</a>
       <section className="hero glass">
+        <HeroSeal />
         <div className="row between wrap" style={{ gap: 16 }}>
           <div>
             <span className="eyebrow">{p.titulo} · aplicada em {p.data}</span>

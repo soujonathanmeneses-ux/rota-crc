@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { HeroSeal } from '../components/ui.jsx'
 import { Layers, RotateCcw, CircleCheck, CircleX, Sparkles, NotebookPen, Unlock, ArrowRight } from '../components/icons.jsx'
 import { useStore, INTERVALOS } from '../lib/store.jsx'
 import { CARDS, QUESTOES, LICAO, DISCIPLINAS, disc } from '../data/index.js'
@@ -10,6 +11,7 @@ export default function Review({ aba: inicial }) {
   return (
     <div className="page narrow">
       <section className="hero glass">
+        <HeroSeal />
         <span className="eyebrow">Revisão</span>
         <h1 style={{ marginTop: 6 }}>Lembrar é treinar</h1>
         <p className="muted" style={{ marginTop: 8 }}>

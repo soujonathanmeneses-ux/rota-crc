@@ -5,7 +5,7 @@ import { QUESTOES, LICOES, DISCIPLINAS, disc } from '../data/index.js'
 import { mediaPorDisciplina } from '../data/exams.js'
 import Question from '../components/Question.jsx'
 import { embaralhar, pct } from '../lib/text.jsx'
-import { Ring } from '../components/ui.jsx'
+import { Ring, HeroSeal } from '../components/ui.jsx'
 
 const TAM = 10
 
@@ -68,6 +68,7 @@ export default function Questoes() {
   return (
     <div className="page">
       <section className="hero glass">
+        <HeroSeal />
         <span className="eyebrow">Banco de questões</span>
         <h1 style={{ marginTop: 8 }}>Treine por assunto, no seu ritmo</h1>
         <p className="muted" style={{ marginTop: 10, maxWidth: 640 }}>

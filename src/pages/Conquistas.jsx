@@ -1,5 +1,5 @@
 import { Lock, Check, Barbell, BookOpen, Books, Brain, CalendarCheck, CalendarDays, CircleCheck, Clock, Crosshair, FlagCheckered, Flame, Footprints, Hourglass, Layers, MapTrifold, Medal, Package, PencilSimple, Question, Repeat, RoadHorizon, SealCheck, Timer, Trophy, Wall } from '../components/icons.jsx'
-import { Insignia } from '../components/ui.jsx'
+import { Insignia, HeroSeal } from '../components/ui.jsx'
 import { useStore, nivel, NIVEIS } from '../lib/store.jsx'
 import { LICOES, UNIDADES } from '../data/index.js'
 
@@ -75,6 +75,7 @@ export default function Conquistas() {
   return (
     <div className="page">
       <section className="hero glass">
+        <HeroSeal />
         <div className="row wrap" style={{ gap: 22, alignItems: 'center' }}>
           <div className="lv-big"><Insignia n={lv.n} size={88} /></div>
           <div style={{ flex: '1 1 280px', minWidth: 0 }}>

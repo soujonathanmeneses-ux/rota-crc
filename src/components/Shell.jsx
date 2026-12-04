@@ -22,16 +22,55 @@ function ativo(item, rota) {
 
 const PISTA = 'M 1180 -60 C 1020 180, 1340 360, 1140 620 C 980 820, 1180 920, 1120 1020'
 
-// Fundo: luz ambiente âmbar + pista dupla com faixa central tracejada animada
+// Fundo: luz ambiente âmbar + estrada parada com veículos passando nas duas mãos
+const VEICULOS = [
+  { faixa: 14, dur: 17, ini: -3, sobe: false },
+  { faixa: 14, dur: 23, ini: -14, sobe: false },
+  { faixa: -14, dur: 20, ini: -8, sobe: true },
+  { faixa: -14, dur: 29, ini: -21, sobe: true },
+]
+
+function Veiculo({ faixa, dur, ini, sobe }) {
+  return (
+    <g transform={`translate(${faixa} 0)`}>
+      <g className="car">
+        <path className="beam" d="M10 -3 L74 -20 L74 20 L10 3 Z" fill="url(#farol)" />
+        <rect className="body" x="-12" y="-6" width="24" height="12" rx="4" />
+        <rect className="glass-c" x="1" y="-4.4" width="5.5" height="8.8" rx="1.6" />
+        <circle className="head" cx="11.2" cy="-3.6" r="1.5" />
+        <circle className="head" cx="11.2" cy="3.6" r="1.5" />
+        <rect className="tail" x="-12.6" y="-5" width="1.8" height="2.6" rx=".8" />
+        <rect className="tail" x="-12.6" y="2.4" width="1.8" height="2.6" rx=".8" />
+        <animateMotion
+          dur={`${dur}s`}
+          begin={`${ini}s`}
+          repeatCount="indefinite"
+          rotate="auto"
+          path={PISTA}
+          {...(sobe ? { keyPoints: '1;0', keyTimes: '0;1', calcMode: 'linear' } : {})}
+        />
+      </g>
+    </g>
+  )
+}
+
 export function Backdrop() {
+  const parado = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   return (
     <div className="app-bg" aria-hidden="true">
       <div className="app-bg-glow" />
       <svg className="app-bg-route" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMaxYMid slice">
-        <path className="lane" d={PISTA} strokeWidth="56" />
-        <path className="edge" d={PISTA} transform="translate(-28 0)" strokeWidth="1.5" />
-        <path className="edge" d={PISTA} transform="translate(28 0)" strokeWidth="1.5" />
+        <defs>
+          <linearGradient id="farol" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="var(--car-beam)" stopOpacity="0.55" />
+            <stop offset="1" stopColor="var(--car-beam)" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path className="lane" d={PISTA} strokeWidth="60" />
+        <path className="edge" d={PISTA} transform="translate(-30 0)" strokeWidth="1.5" />
+        <path className="edge" d={PISTA} transform="translate(30 0)" strokeWidth="1.5" />
         <path className="dash" d={PISTA} strokeWidth="2" />
+        {!parado && VEICULOS.map((v, i) => <Veiculo key={i} {...v} />)}
       </svg>
     </div>
   )

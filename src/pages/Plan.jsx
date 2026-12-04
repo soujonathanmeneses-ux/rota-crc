@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { HeroSeal } from '../components/ui.jsx'
 import { CalendarDays, Download, Upload, Trash2, Sun, Moon, Monitor, CircleCheck, BookOpen, Timer, Layers, Flag } from '../components/icons.jsx'
 import { useStore, STORAGE_KEY } from '../lib/store.jsx'
 import { LICOES, UNIDADE } from '../data/index.js'
@@ -67,6 +68,7 @@ export default function Plan() {
   return (
     <div className="page">
       <section className="hero glass">
+        <HeroSeal />
         <span className="eyebrow">Plano de estudos</span>
         <h1 style={{ marginTop: 6 }}>Seu cronograma até a prova</h1>
         <p className="muted" style={{ marginTop: 8, maxWidth: 640 }}>

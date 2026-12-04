@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Timer, Zap, Gauge, Trophy, Flag, ArrowLeft, ArrowRight, CircleCheck, CircleX, RotateCcw, Play, ChevronDown, BookOpen } from '../components/icons.jsx'
 import { useStore } from '../lib/store.jsx'
 import { QUESTOES, QUESTAO, DISCIPLINAS, disc } from '../data/index.js'
-import { useSessao, Ring, Bar, Confetti } from '../components/ui.jsx'
+import { useSessao, Ring, Bar, Confetti, HeroSeal } from '../components/ui.jsx'
 import { LETRAS, embaralhar, pct } from '../lib/text.jsx'
 
 const SIM_KEY = 'rotacrc:sim'
@@ -104,6 +104,7 @@ export default function Simulado() {
   return (
     <div className="page narrow">
       <section className="hero glass">
+        <HeroSeal />
         <span className="eyebrow">Simulado estilo FGV</span>
         <h1 style={{ marginTop: 6 }}>Treine como no dia da prova</h1>
         <p className="muted" style={{ marginTop: 8 }}>

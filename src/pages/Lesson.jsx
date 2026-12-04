@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, ArrowRight, Clock, ListChecks, Flame, Star, RotateCcw, Route, Layers, ExternalLink, NotebookPen, CircleCheck, Circle, Check } from '../components/icons.jsx'
+import { ArrowLeft, ArrowRight, Clock, ListChecks, Flame, Star, RotateCcw, Route, Layers, ExternalLink, NotebookPen, CircleCheck, Circle, Check, Lock } from '../components/icons.jsx'
 import { useStore } from '../lib/store.jsx'
 import { LICAO, UNIDADE, QUESTOES, CARDS, licaoSeguinte } from '../data/index.js'
 import { frequenciaLicao, PROVAS } from '../data/exams.js'
 import Blocks from '../components/Blocks.jsx'
 import Question from '../components/Question.jsx'
 import { UnitIcon, Confetti } from '../components/ui.jsx'
+import { NOTA_MINIMA, licaoLiberada } from '../lib/trava.js'
 
 export function estrelasDe(acertos, total) {
   if (!total) return 3
@@ -52,7 +53,8 @@ export default function Lesson({ id }) {
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } else {
       const est = estrelasDe(acertos, questoes.length)
-      dispatch({ type: 'licao', id, estrelas: est, acertos, total: questoes.length, cardIds: cards.map((c) => c.id) })
+      // abaixo da nota mínima a lição não conta como concluída: precisa refazer
+      if (acertos / questoes.length >= NOTA_MINIMA) dispatch({ type: 'licao', id, estrelas: est, acertos, total: questoes.length, cardIds: cards.map((c) => c.id) })
       setFase('resultado')
       window.scrollTo({ top: 0, behavior: 'smooth' })
     }
@@ -65,6 +67,8 @@ export default function Lesson({ id }) {
   }
 
   const passo = fase === 'conteudo' ? 0 : fase === 'pratica' ? 1 : 2
+  const trava = licaoLiberada(state, id)
+  if (!trava.ok) return <Bloqueado titulo={l.titulo} unidade={u} motivo={trava.motivo} alvo={trava.alvo} />
 
   return (
     <div className="page narrow">
@@ -236,8 +240,44 @@ function Anotacoes({ id }) {
   )
 }
 
+export function Bloqueado({ titulo, unidade, motivo, alvo }) {
+  return (
+    <div className="page narrow">
+      <div className="result glass locked-screen">
+        <span className="lock-badge"><Lock weight="duotone" /></span>
+        {unidade && <div className="eyebrow" style={{ marginTop: 14 }}>Unidade {unidade.numero} · {unidade.nome}</div>}
+        <h2 style={{ fontSize: 24, marginTop: 6 }}>{titulo}</h2>
+        <p className="muted" style={{ marginTop: 8, maxWidth: 460, marginInline: 'auto' }}>{motivo}</p>
+        <p className="muted" style={{ marginTop: 6, fontSize: 13.5 }}>A trilha só avança quando o assunto anterior foi aprendido de verdade, sem chute.</p>
+        <div className="row wrap" style={{ justifyContent: 'center', gap: 10, marginTop: 22 }}>
+          <a href={alvo} className="btn btn-primary btn-lg">Ir para o que falta <ArrowRight /></a>
+          <a href="#/trilha" className="btn btn-lg"><Route /> Trilha</a>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function Resultado({ acertos, total, seguinte, unidade, onRefazer, voltarConteudo }) {
   const est = estrelasDe(acertos, total)
+  const passou = !total || acertos / total >= NOTA_MINIMA
+  if (!passou) {
+    return (
+      <div className="result glass">
+        <span className="lock-badge bad"><Lock weight="duotone" /></span>
+        <div className="eyebrow" style={{ marginTop: 14 }}>Ainda não foi dessa vez</div>
+        <h2 style={{ fontSize: 26, marginTop: 6 }}>Você acertou {acertos} de {total}</h2>
+        <p className="muted" style={{ marginTop: 8, maxWidth: 460, marginInline: 'auto' }}>
+          Para concluir a lição e liberar a próxima, é preciso acertar pelo menos {Math.round(NOTA_MINIMA * 100)}%. Releia o conteúdo com calma e tente de novo: as questões erradas já foram para o caderno de erros.
+        </p>
+        <div className="row wrap" style={{ justifyContent: 'center', gap: 10, marginTop: 24 }}>
+          <button className="btn btn-primary btn-lg" onClick={voltarConteudo}>Reler conteúdo</button>
+          <button className="btn btn-lg" onClick={onRefazer}><RotateCcw /> Refazer o quiz</button>
+          <a href="#/trilha" className="btn btn-ghost btn-lg"><Route /> Trilha</a>
+        </div>
+      </div>
+    )
+  }
   const frases = {
     3: 'Perfeito! Esse assunto já é seu.',
     2: 'Muito bom! Uma revisada rápida e fica redondo.',
@@ -260,13 +300,10 @@ function Resultado({ acertos, total, seguinte, unidade, onRefazer, voltarConteud
         </p>
       )}
       <div className="row wrap" style={{ justifyContent: 'center', gap: 10, marginTop: 26 }}>
-        {seguinte && (
-          <a href={`#/licao/${seguinte.id}`} className="btn btn-primary btn-lg">
-            {mesmaUnidade ? 'Próxima lição' : 'Começar próxima unidade'} <ArrowRight />
-          </a>
-        )}
-        {!mesmaUnidade && (
-          <a href={`#/desafio/${unidade.id}`} className="btn btn-lg">Fazer o desafio da unidade</a>
+        {mesmaUnidade ? (
+          <a href={`#/licao/${seguinte.id}`} className="btn btn-primary btn-lg">Próxima lição <ArrowRight /></a>
+        ) : (
+          <a href={`#/desafio/${unidade.id}`} className="btn btn-primary btn-lg">Fazer o desafio da unidade <ArrowRight /></a>
         )}
         {est < 3 && (
           <>

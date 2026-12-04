@@ -29,6 +29,8 @@ const inicial = {
   tempo: {}, // YYYY-MM-DD -> minutos de estudo
   notas: {}, // licaoId -> texto
   treino: null, // sessão de questões em andamento
+  desafios: {}, // unidadeId -> { melhor, ultima, data }
+  zerado: 0, // quando o progresso foi apagado ou importado (vale para todos os aparelhos)
 }
 
 function carregar() {
@@ -77,10 +79,12 @@ function reducer(s, a) {
       ;(a.cardIds || []).forEach((cid) => {
         if (!cards[cid]) cards[cid] = { caixa: 0, proxima: Date.now() }
       })
+      const taxa = a.total ? a.acertos / a.total : 1
+      const melhor = Math.max(taxa, ant ? (typeof ant.melhor === 'number' ? ant.melhor : ant.total ? ant.acertos / ant.total : 1) : 0)
       return marcarDia({
         ...s,
         cards,
-        licoes: { ...s.licoes, [a.id]: { estrelas, acertos: a.acertos, total: a.total, data: Date.now() } },
+        licoes: { ...s.licoes, [a.id]: { estrelas, acertos: a.acertos, total: a.total, melhor, data: Date.now() } },
         xp: s.xp + bonus,
         ultimaLicao: a.id,
       })
@@ -114,12 +118,16 @@ function reducer(s, a) {
     }
     case 'simulado':
       return marcarDia({ ...s, simulados: [...s.simulados, a.dados].slice(-60), xp: s.xp + a.dados.acertos * 4 })
+    case 'desafio': {
+      const ant = s.desafios?.[a.id]
+      return marcarDia({ ...s, desafios: { ...(s.desafios || {}), [a.id]: { melhor: Math.max(a.taxa, ant?.melhor ?? 0), ultima: a.taxa, data: Date.now() } } })
+    }
     case 'importar':
-      return { ...inicial, ...a.estado }
+      return { ...inicial, ...a.estado, zerado: Date.now() }
     case 'sincronizado':
       return { ...inicial, ...a.estado }
     case 'resetar':
-      return { ...inicial, tema: s.tema }
+      return { ...inicial, tema: s.tema, nome: s.nome, zerado: Date.now() }
     default:
       return s
   }

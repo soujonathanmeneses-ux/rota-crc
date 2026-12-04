@@ -18,7 +18,7 @@ export function edicaoLabel(meta) {
 }
 
 export default function Plan({ codigoLink }) {
-  const { state, dispatch, avisar } = useStore()
+  const { state, dispatch, avisar, sync } = useStore()
   const arquivo = useRef(null)
   const dias = diasAte(state.meta.data)
   const semanas = Math.max(1, Math.floor(dias / 7))
@@ -181,7 +181,7 @@ export default function Plan({ codigoLink }) {
           <button className="btn" onClick={exportar}><Download /> Exportar progresso</button>
           <button className="btn" onClick={() => arquivo.current?.click()}><Upload /> Importar progresso</button>
           <input ref={arquivo} type="file" accept="application/json" hidden onChange={importar} />
-          <button className="btn btn-ghost" style={{ color: 'var(--bad)' }} onClick={() => { if (window.confirm('Apagar todo o progresso? Isso não pode ser desfeito.')) { dispatch({ type: 'resetar' }); avisar('Progresso apagado') } }}><Trash2 /> Apagar progresso</button>
+          <button className="btn btn-ghost" style={{ color: 'var(--bad)' }} onClick={() => { if (window.confirm(sync.codigo ? 'Apagar todo o progresso? Isso zera também os outros aparelhos sincronizados e não pode ser desfeito.' : 'Apagar todo o progresso? Isso não pode ser desfeito.')) { dispatch({ type: 'resetar' }); try { localStorage.removeItem('rotacrc:sim') } catch { /* ok */ } avisar('Progresso apagado') } }}><Trash2 /> Apagar progresso</button>
         </div>
         <p className="muted" style={{ fontSize: 13, marginTop: 12 }}>
           Seu progresso fica salvo neste navegador. O arquivo exportado serve de cópia de segurança.

@@ -1,6 +1,7 @@
 import { ArrowRight, Layers, Timer, Flame, Target, CircleCheck, Clock, Calculator, FileText, ChartColumn, Sparkles, ListChecks, NotebookPen } from '../components/icons.jsx'
 import { useStore, hoje, ultimosDias } from '../lib/store.jsx'
-import { LICOES, LICAO, UNIDADE, QUESTOES, CARDS, proximaLicao } from '../data/index.js'
+import { LICOES, LICAO, UNIDADE, QUESTOES, CARDS } from '../data/index.js'
+import { proximoPasso, licaoLiberada, licaoAprovada } from '../lib/trava.js'
 import { PROVAS, mediaPorDisciplina } from '../data/exams.js'
 import { HeroSeal, UnitIcon } from '../components/ui.jsx'
 import { saudacao, diasAte, pct } from '../lib/text.jsx'
@@ -22,7 +23,8 @@ export default function Home() {
   const { state } = useStore()
   const feitas = state.licoes
   const nFeitas = Object.keys(feitas).length
-  const prox = proximaLicao(feitas)
+  const passo = proximoPasso(state)
+  const prox = passo?.tipo === 'licao' ? passo.licao : null
   const unid = prox ? UNIDADE[prox.unidade] : null
   const resp = Object.values(state.respostas)
   const certas = resp.reduce((s, r) => s + r.certas, 0)
@@ -31,7 +33,7 @@ export default function Home() {
   const devidos = CARDS.filter((c) => state.cards[c.id] && state.cards[c.id].proxima <= agora).length
   const dias = diasAte(state.meta.data)
   const ult = state.ultimaLicao && LICAO[state.ultimaLicao]
-  const contRetomar = !!(ult && !feitas[ult.id])
+  const contRetomar = !!(ult && !feitas[ult.id] && licaoLiberada(state, ult.id).ok)
   const cont = contRetomar ? ult : prox
   const contU = cont ? UNIDADE[cont.unidade] : null
   const semana = ultimosDias(state.tempo, 7)
@@ -82,8 +84,20 @@ export default function Home() {
               </div>
             </div>
             <a href={`#/licao/${cont.id}`} className="btn btn-primary btn-lg btn-block" style={{ marginTop: 16 }}>
-              {contRetomar ? 'Continuar lição' : nFeitas ? 'Iniciar lição' : 'Começar a trilha'} <ArrowRight />
+              {contRetomar ? 'Continuar lição' : feitas[cont.id] && !licaoAprovada(state, cont.id) ? 'Refazer o quiz' : nFeitas ? 'Iniciar lição' : 'Começar a trilha'} <ArrowRight />
             </a>
+          </div>
+        ) : passo?.tipo === 'desafio' ? (
+          <div className="ck-next">
+            <div className="eyebrow">Fim da unidade {passo.unidade.numero} · desafio liberado</div>
+            <div className="row" style={{ gap: 14, alignItems: 'flex-start', marginTop: 10 }}>
+              <UnitIcon unidade={passo.unidade} size={46} />
+              <div style={{ minWidth: 0 }}>
+                <div className="ck-title">Desafio: {passo.unidade.nome}</div>
+                <div className="muted" style={{ fontSize: 13.5, marginTop: 4 }}>Passe com 50% ou mais para abrir a próxima unidade</div>
+              </div>
+            </div>
+            <a href={`#/desafio/${passo.unidade.id}`} className="btn btn-primary btn-lg btn-block" style={{ marginTop: 16 }}>Fazer o desafio <ArrowRight /></a>
           </div>
         ) : (
           <div className="ck-next">

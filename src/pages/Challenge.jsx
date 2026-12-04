@@ -1,14 +1,16 @@
 import { useMemo, useState } from 'react'
-import { ArrowLeft, Trophy, RotateCcw, Route } from '../components/icons.jsx'
+import { ArrowLeft, ArrowRight, Trophy, RotateCcw, Route } from '../components/icons.jsx'
 import { useStore } from '../lib/store.jsx'
-import { UNIDADE, QUESTOES } from '../data/index.js'
+import { UNIDADE, UNIDADES, QUESTOES } from '../data/index.js'
+import { NOTA_MINIMA, desafioLiberado } from '../lib/trava.js'
+import { Bloqueado } from './Lesson.jsx'
 import Question from '../components/Question.jsx'
 import { UnitIcon, Confetti, Ring } from '../components/ui.jsx'
 import { embaralhar } from '../lib/text.jsx'
 
 export default function Challenge({ id }) {
   const u = UNIDADE[id]
-  const { dispatch } = useStore()
+  const { state, dispatch } = useStore()
   const [rodada, setRodada] = useState(0)
   const questoes = useMemo(() => (u ? embaralhar(QUESTOES.filter((q) => u.licoes.some((l) => l.id === q.licao))) : []), [id, rodada]) // eslint-disable-line react-hooks/exhaustive-deps
   const [i, setI] = useState(0)
@@ -25,7 +27,11 @@ export default function Challenge({ id }) {
     if (i < questoes.length - 1) {
       setI(i + 1)
       window.scrollTo({ top: 0, behavior: 'smooth' })
-    } else setFim(true)
+    } else {
+      const t = questoes.length ? (acertos) / questoes.length : 0
+      dispatch({ type: 'desafio', id, taxa: t })
+      setFim(true)
+    }
   }
   function recomecar() {
     setRodada((r) => r + 1)
@@ -35,6 +41,10 @@ export default function Challenge({ id }) {
   }
 
   const taxa = questoes.length ? acertos / questoes.length : 0
+  const trava = desafioLiberado(state, id)
+  if (!trava.ok) return <Bloqueado titulo={`Desafio da unidade ${u.numero}`} unidade={u} motivo={trava.motivo} alvo={trava.alvo} />
+  const passou = taxa >= NOTA_MINIMA
+  const prox = UNIDADES[UNIDADES.findIndex((x) => x.id === id) + 1]
 
   return (
     <div className="page narrow">
@@ -68,10 +78,11 @@ export default function Challenge({ id }) {
               <div className="mono" style={{ fontSize: 28, fontWeight: 700 }}>{Math.round(taxa * 100)}%</div>
             </Ring>
           </div>
-          <h2 style={{ fontSize: 24 }}>{taxa >= 0.7 ? 'Unidade dominada!' : taxa >= 0.5 ? 'Na média de aprovação — dá para subir.' : 'Vale revisar as lições desta unidade.'}</h2>
-          <p className="muted" style={{ marginTop: 6 }}>Acertos: <strong className="mono">{acertos}/{questoes.length}</strong>. Na prova, 50% já aprova.</p>
+          <h2 style={{ fontSize: 24 }}>{taxa >= 0.7 ? 'Unidade dominada!' : passou ? 'Aprovado: a próxima unidade está liberada.' : 'Ainda não: a próxima unidade continua fechada.'}</h2>
+          <p className="muted" style={{ marginTop: 6 }}>Acertos: <strong className="mono">{acertos}/{questoes.length}</strong>. {passou ? 'Na prova, 50% já aprova.' : `Para abrir a próxima unidade é preciso pelo menos ${Math.round(NOTA_MINIMA * 100)}%. Revise as lições e refaça.`}</p>
           <div className="row wrap" style={{ justifyContent: 'center', gap: 10, marginTop: 24 }}>
-            <button className="btn btn-primary btn-lg" onClick={recomecar}><RotateCcw /> Refazer embaralhado</button>
+            {passou && prox && <a className="btn btn-primary btn-lg" href={`#/licao/${prox.licoes[0].id}`}>Começar a unidade {prox.numero} <ArrowRight /></a>}
+            <button className={`btn btn-lg ${passou ? '' : 'btn-primary'}`} onClick={recomecar}><RotateCcw /> Refazer embaralhado</button>
             <a className="btn btn-lg" href="#/trilha"><Route /> Voltar à trilha</a>
           </div>
         </div>

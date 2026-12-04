@@ -63,6 +63,11 @@ export function enviarAoSair(codigo, dados) {
 export function mesclar(local, remoto) {
   if (!remoto || typeof remoto !== 'object') return local
   if (!local) return remoto
+  // se um aparelho apagou (ou importou) o progresso, o lado que ainda não viu isso é descartado
+  const zl = local.zerado || 0
+  const zr = remoto.zerado || 0
+  if (zr > zl) return { ...remoto, tema: local.tema }
+  if (zl > zr) return local
   const novo = (local.atualizado || 0) >= (remoto.atualizado || 0) ? local : remoto
   const outro = novo === local ? remoto : local
   const por = (a = {}, b = {}, melhor) => {
@@ -84,6 +89,7 @@ export function mesclar(local, remoto) {
     respostas: por(novo.respostas, outro.respostas, (a, b) => (b.certas + b.erradas > a.certas + a.erradas ? b : a)),
     cards: por(novo.cards, outro.cards, (a, b) => ((b.proxima || 0) > (a.proxima || 0) ? b : a)),
     notas: { ...(outro.notas || {}), ...(novo.notas || {}) },
+    desafios: por(novo.desafios, outro.desafios, (a, b) => ((b.melhor || 0) > (a.melhor || 0) ? b : a)),
     tempo,
     dias: [...new Set([...(outro.dias || []), ...(novo.dias || [])])].sort().slice(-400),
     simulados: [...sims.values()].sort((a, b) => (a.data || 0) - (b.data || 0)).slice(-60),

@@ -1,6 +1,7 @@
-import { Check, Star, Trophy, BookOpen, Flame, Play } from '../components/icons.jsx'
+import { Check, Star, Trophy, BookOpen, Flame, Play, Lock, RotateCcw } from '../components/icons.jsx'
 import { useStore } from '../lib/store.jsx'
-import { UNIDADES, LICOES, proximaLicao } from '../data/index.js'
+import { UNIDADES, LICOES } from '../data/index.js'
+import { licaoLiberada, licaoAprovada, desafioLiberado, desafioAprovado, proximoPasso, NOTA_MINIMA } from '../lib/trava.js'
 import { frequenciaLicao } from '../data/exams.js'
 import { UnitIcon, Bar } from '../components/ui.jsx'
 
@@ -9,7 +10,8 @@ const OFFSETS = [0, 70, 105, 70, 0, -70, -105, -70]
 export default function Trail() {
   const { state } = useStore()
   const feitas = state.licoes
-  const prox = proximaLicao(feitas)
+  const passo = proximoPasso(state)
+  const prox = passo?.tipo === 'licao' ? passo.licao : null
   const total = LICOES.length
   const nFeitas = Object.keys(feitas).length
   let idx = 0
@@ -22,7 +24,7 @@ export default function Trail() {
             <div className="eyebrow">Sua trilha completa</div>
             <h1 style={{ fontSize: 28, marginTop: 6 }}>Do zero ao CRC</h1>
             <p className="muted" style={{ marginTop: 6, maxWidth: 480 }}>
-              {UNIDADES.length} unidades e {total} lições cobrindo todo o edital. Todas estão liberadas — o anel pulsante mostra a ordem recomendada.
+              {UNIDADES.length} unidades e {total} lições cobrindo todo o edital. Cada lição abre quando a anterior tem pelo menos {Math.round(NOTA_MINIMA * 100)}% de acerto, e cada unidade abre quando você passa no desafio da anterior.
             </p>
           </div>
           <div style={{ minWidth: 200, flex: '0 1 240px' }}>
@@ -68,19 +70,21 @@ export default function Trail() {
                 idx++
                 const feito = feitas[l.id]
                 const ehProx = prox && prox.id === l.id
+                const aberta = licaoLiberada(state, l.id).ok
+                const fraca = feito && !licaoAprovada(state, l.id)
                 const lado = off > 0 || (off === 0 && idx % 2 === 0) ? 'left' : 'right'
                 const freq = frequenciaLicao(l.id)
                 return (
                   <div className="node-row" key={l.id}>
                     <div className="node-wrap" style={{ transform: `translateX(calc(${off}px * var(--k, 1)))` }}>
-                      {ehProx && <span className="start-bubble">{Object.keys(feitas).length ? 'CONTINUE' : 'COMECE AQUI'}</span>}
+                      {ehProx && <span className="start-bubble">{fraca ? 'REFAZER' : Object.keys(feitas).length ? 'CONTINUE' : 'COMECE AQUI'}</span>}
                       <a
                         href={`#/licao/${l.id}`}
-                        className={`node ${feito ? 'done' : ehProx ? 'next' : 'idle'}`}
+                        className={`node ${fraca ? `weak ${ehProx ? 'next' : ''}` : feito ? 'done' : ehProx ? 'next' : aberta ? 'idle' : 'idle locked'}`}
                         style={{ '--node-c': u.cor }}
-                        aria-label={`${l.titulo}${feito ? ' (concluída)' : ''}`}
+                        aria-label={`${l.titulo}${feito ? ' (concluída)' : aberta ? '' : ' (bloqueada)'}`}
                       >
-                        {feito ? <Check strokeWidth={3} /> : ehProx ? <Play fill="currentColor" /> : <BookOpen />}
+                        {fraca ? <RotateCcw weight="bold" /> : feito ? <Check strokeWidth={3} /> : ehProx ? <Play fill="currentColor" /> : aberta ? <BookOpen /> : <Lock />}
                       </a>
                       {feito && (
                         <div className="stars" aria-label={`${feito.estrelas} estrelas`}>
@@ -107,13 +111,26 @@ export default function Trail() {
               })}
               <div className="node-row" style={{ height: 130 }}>
                 <div className="node-wrap" style={{ transform: 'translateX(0)' }}>
-                  <a href={`#/desafio/${u.id}`} className="node boss" style={{ '--node-c': feitasU === u.licoes.length ? 'var(--warn)' : u.cor }} aria-label={`Desafio da unidade ${u.nome}`}>
-                    <Trophy />
-                  </a>
-                  <div className="node-label right" style={{ top: 22 }}>
-                    Desafio da unidade
-                    <small><span>Todas as questões de {u.nome}</span></small>
-                  </div>
+                  {(() => {
+                    const ok = desafioAprovado(state, u.id)
+                    const livre = desafioLiberado(state, u.id).ok
+                    const atual = passo?.tipo === 'desafio' && passo.unidade.id === u.id
+                    const melhor = state.desafios?.[u.id]?.melhor
+                    return (
+                      <>
+                        {atual && <span className="start-bubble">DESAFIO</span>}
+                        <a href={`#/desafio/${u.id}`} className={`node boss ${ok ? 'done' : atual ? 'next' : livre ? '' : 'idle locked'}`} style={{ '--node-c': ok ? 'var(--warn)' : u.cor }} aria-label={`Desafio da unidade ${u.nome}${livre ? '' : ' (bloqueado)'}`}>
+                          {livre ? <Trophy /> : <Lock />}
+                        </a>
+                        <div className="node-label right" style={{ top: 22 }}>
+                          Desafio da unidade
+                          <small>
+                            <span>{ok ? `Aprovado · melhor ${Math.round(melhor * 100)}%` : typeof melhor === 'number' ? `Melhor ${Math.round(melhor * 100)}% · precisa de ${Math.round(NOTA_MINIMA * 100)}%` : livre ? `Passe com ${Math.round(NOTA_MINIMA * 100)}% para abrir a próxima unidade` : 'Abre ao concluir todas as lições'}</span>
+                          </small>
+                        </div>
+                      </>
+                    )
+                  })()}
                 </div>
               </div>
             </div>

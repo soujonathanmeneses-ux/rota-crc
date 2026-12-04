@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect, useMemo, useReducer, useState, useCallback } from 'react'
+import { createContext, useContext, useEffect, useMemo, useReducer, useState, useCallback, useRef } from 'react'
+import { SYNC_URL, lerCfg, salvarCfg, novoCodigo, puxar, enviar, enviarAoSair, mesclar } from './sync.js'
 
 import { edicaoPadrao } from '../data/edicoes.js'
 
@@ -115,6 +116,8 @@ function reducer(s, a) {
       return marcarDia({ ...s, simulados: [...s.simulados, a.dados].slice(-60), xp: s.xp + a.dados.acertos * 4 })
     case 'importar':
       return { ...inicial, ...a.estado }
+    case 'sincronizado':
+      return { ...inicial, ...a.estado }
     case 'resetar':
       return { ...inicial, tema: s.tema }
     default:
@@ -122,10 +125,17 @@ function reducer(s, a) {
   }
 }
 
+// toda mudança de progresso ganha a hora em que aconteceu (usada na sincronização)
+function reducerComData(s, a) {
+  const n = reducer(s, a)
+  if (n === s || a.type === 'sincronizado') return n
+  return { ...n, atualizado: Date.now() }
+}
+
 const Ctx = createContext(null)
 
 export function StoreProvider({ children }) {
-  const [state, dispatch] = useReducer(reducer, undefined, carregar)
+  const [state, dispatch] = useReducer(reducerComData, undefined, carregar)
   const [toast, setToast] = useState(null)
 
   // pede ao navegador para não apagar o progresso sozinho (Safari limpa dados de sites pouco visitados)
@@ -163,7 +173,83 @@ export function StoreProvider({ children }) {
     avisar._t = window.setTimeout(() => setToast(null), 2600)
   }, [])
 
-  const value = useMemo(() => ({ state, dispatch, avisar }), [state, avisar])
+  // ---------- sincronização entre aparelhos ----------
+  const [cfg, setCfgState] = useState(lerCfg)
+  const [sync, setSync] = useState({ status: 'parado', quando: null, erro: null })
+  const ref = useRef({ state, cfg, rodando: false })
+  ref.current.state = state
+  ref.current.cfg = cfg
+  const setCfg = useCallback((c) => { salvarCfg(c); setCfgState(c); ref.current.cfg = c }, [])
+
+  const sincronizar = useCallback(async (codigoForcado) => {
+    const c = codigoForcado ? { codigo: codigoForcado } : ref.current.cfg
+    if (!SYNC_URL || !c?.codigo || ref.current.rodando) return
+    ref.current.rodando = true
+    setSync((x) => ({ ...x, status: 'sincronizando' }))
+    try {
+      const remoto = await puxar(c.codigo)
+      const local = ref.current.state
+      const junto = mesclar(local, remoto)
+      if (JSON.stringify(junto) !== JSON.stringify(local)) dispatch({ type: 'sincronizado', estado: junto })
+      if (!remoto || JSON.stringify(junto) !== JSON.stringify({ ...remoto, tema: junto.tema })) await enviar(c.codigo, junto)
+      setCfg({ ...c, enviado: junto.atualizado || Date.now() })
+      setSync({ status: 'ok', quando: Date.now(), erro: null })
+      return true
+    } catch (e) {
+      setSync((x) => ({ ...x, status: 'erro', erro: navigator.onLine ? 'Não foi possível falar com a planilha.' : 'Sem internet agora.' }))
+      return false
+    } finally {
+      ref.current.rodando = false
+    }
+  }, [setCfg])
+
+  // ao abrir o app, ao voltar para ele e ao reconectar
+  useEffect(() => {
+    if (!cfg?.codigo) return
+    sincronizar()
+    const vis = () => {
+      const c = ref.current.cfg
+      if (document.visibilityState === 'visible') sincronizar()
+      else if (c?.codigo && (ref.current.state.atualizado || 0) > (c.enviado || 0)) enviarAoSair(c.codigo, ref.current.state)
+    }
+    document.addEventListener('visibilitychange', vis)
+    window.addEventListener('online', vis)
+    return () => { document.removeEventListener('visibilitychange', vis); window.removeEventListener('online', vis) }
+  }, [cfg?.codigo, sincronizar])
+
+  // depois de estudar, envia alguns segundos após a última mudança
+  useEffect(() => {
+    if (!cfg?.codigo || (state.atualizado || 0) <= (cfg.enviado || 0)) return
+    const t = window.setTimeout(() => sincronizar(), 5000)
+    return () => window.clearTimeout(t)
+  }, [state.atualizado, cfg?.codigo, cfg?.enviado, sincronizar])
+
+  const syncApi = useMemo(() => ({
+    disponivel: !!SYNC_URL,
+    codigo: cfg?.codigo || null,
+    ...sync,
+    async ativar() {
+      const codigo = novoCodigo()
+      setCfg({ codigo, enviado: 0 })
+      const ok = await sincronizar(codigo)
+      if (!ok) setCfg(null)
+      return ok
+    },
+    async conectar(codigo) {
+      try {
+        const remoto = await puxar(codigo)
+        if (!remoto) return 'nao-encontrado'
+      } catch {
+        return 'erro'
+      }
+      setCfg({ codigo, enviado: 0 })
+      return (await sincronizar(codigo)) ? 'ok' : 'erro'
+    },
+    agora: () => sincronizar(),
+    desativar() { setCfg(null); setSync({ status: 'parado', quando: null, erro: null }) },
+  }), [cfg?.codigo, sync, sincronizar, setCfg])
+
+  const value = useMemo(() => ({ state, dispatch, avisar, sync: syncApi }), [state, avisar, syncApi])
   return (
     <Ctx.Provider value={value}>
       {children}

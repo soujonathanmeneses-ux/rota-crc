@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { HeroSeal } from '../components/ui.jsx'
+import SyncCard from '../components/SyncCard.jsx'
 import { CalendarDays, Download, Upload, Trash2, Sun, Moon, Monitor, CircleCheck, BookOpen, Timer, Layers, Flag } from '../components/icons.jsx'
 import { useStore, STORAGE_KEY } from '../lib/store.jsx'
 import { LICOES, UNIDADE } from '../data/index.js'
@@ -16,7 +17,7 @@ export function edicaoLabel(meta) {
   return `${e.label} (${dt}${e.oficial ? '' : ', data estimada'})`
 }
 
-export default function Plan() {
+export default function Plan({ codigoLink }) {
   const { state, dispatch, avisar } = useStore()
   const arquivo = useRef(null)
   const dias = diasAte(state.meta.data)
@@ -158,6 +159,8 @@ export default function Plan() {
         )}
       </section>
 
+      <SyncCard codigoLink={codigoLink} />
+
       <section className="glass card-lg" style={{ marginTop: 18 }}>
         <div className="eyebrow" style={{ marginBottom: 14 }}>Ajustes</div>
         <div className="grid g2">
@@ -181,7 +184,7 @@ export default function Plan() {
           <button className="btn btn-ghost" style={{ color: 'var(--bad)' }} onClick={() => { if (window.confirm('Apagar todo o progresso? Isso não pode ser desfeito.')) { dispatch({ type: 'resetar' }); avisar('Progresso apagado') } }}><Trash2 /> Apagar progresso</button>
         </div>
         <p className="muted" style={{ fontSize: 13, marginTop: 12 }}>
-          Seu progresso fica salvo neste navegador. Para continuar em outro aparelho, exporte aqui e importe lá.
+          Seu progresso fica salvo neste navegador. O arquivo exportado serve de cópia de segurança.
         </p>
       </section>
     </div>

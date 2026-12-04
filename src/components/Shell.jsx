@@ -12,10 +12,10 @@ const NAV = [
   { to: '/provas', label: 'Raio-x das provas', short: 'Provas', icon: ChartColumn, match: ['provas'] },
   { to: '/desempenho', label: 'Desempenho', icon: Gauge, match: ['desempenho'] },
   { to: '/conquistas', label: 'Níveis e conquistas', short: 'Conquistas', icon: Trophy, match: ['conquistas'] },
-  { to: '/plano', label: 'Plano de estudos', icon: CalendarDays, match: ['plano'] },
+  { to: '/plano', label: 'Plano de estudos', icon: CalendarDays, match: ['plano', 'sync'] },
 ]
 
-const MOBILE = [NAV[0], NAV[1], NAV[2], NAV[4], { to: '/mais', label: 'Mais', icon: Ellipsis, match: ['mais', 'provas', 'desempenho', 'plano', 'simulado', 'conquistas'] }]
+const MOBILE = [NAV[0], NAV[1], NAV[2], NAV[4], { to: '/mais', label: 'Mais', icon: Ellipsis, match: ['mais', 'provas', 'desempenho', 'plano', 'simulado', 'conquistas', 'sync'] }]
 
 function ativo(item, rota) {
   return item.match.includes(rota[0] || '')

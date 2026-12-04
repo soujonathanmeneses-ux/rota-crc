@@ -25,6 +25,7 @@ const TITULOS = {
   revisao: 'Revisão e erros',
   desempenho: 'Desempenho',
   plano: 'Plano de estudos',
+  sync: 'Sincronizar aparelhos',
   mais: 'Mais',
   questoes: 'Banco de questões',
   conquistas: 'Níveis e conquistas',
@@ -51,6 +52,8 @@ function Pagina({ rota }) {
       return <Stats />
     case 'plano':
       return <Plan />
+    case 'sync':
+      return <Plan codigoLink={b} />
     case 'mais':
       return <More />
     case 'questoes':

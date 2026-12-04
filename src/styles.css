@@ -75,9 +75,15 @@
   --car-glass: rgba(150, 180, 220, 0.35);
   --car-beam: #ffe7a8;
   --car-op: 0.85;
-  --topo: rgba(255, 255, 255, 0.035);
-  --shoulder: rgba(255, 255, 255, 0.018);
-  --grain-op: 0.12;
+  --sc-ground: rgba(150, 115, 70, 0.04);
+  --sc-op: 0.9;
+  --sc-bush: #253421;
+  --sc-bush-hi: #34482c;
+  --sc-shadow: rgba(0, 0, 0, 0.35);
+  --sc-rock: #262a33;
+  --sc-rock-hi: #343a45;
+  --sc-grass: #36452b;
+  --sc-ripple: rgba(200, 160, 100, 0.08);
   --route-edge: rgba(255, 255, 255, 0.1);
   --route-dash: rgba(255, 197, 61, 0.28);
   /* insígnias */
@@ -144,9 +150,15 @@
   --car-glass: rgba(200, 215, 235, 0.7);
   --car-beam: #ffc53d;
   --car-op: 0.55;
-  --topo: rgba(120, 85, 20, 0.07);
-  --shoulder: rgba(120, 85, 20, 0.04);
-  --grain-op: 0.1;
+  --sc-ground: rgba(214, 170, 100, 0.1);
+  --sc-op: 0.7;
+  --sc-bush: #b2c091;
+  --sc-bush-hi: #ccd8ab;
+  --sc-shadow: rgba(90, 70, 30, 0.1);
+  --sc-rock: #d8cdbb;
+  --sc-rock-hi: #e9e1d2;
+  --sc-grass: #b9bc8c;
+  --sc-ripple: rgba(170, 120, 50, 0.16);
   --route-edge: rgba(28, 20, 5, 0.1);
   --route-dash: rgba(184, 122, 0, 0.38);
   --ins-bronze: #9a6229;
@@ -208,13 +220,16 @@ strong { font-weight: 650; color: var(--text); }
 .app-bg-route { position: absolute; inset: 0; width: 100%; height: 100%; }
 .app-bg-route .lane { stroke: var(--route-lane); }
 .app-bg-route .edge { stroke: var(--route-edge); }
-.app-bg-route .topo path { stroke: var(--topo); stroke-width: 1; }
-.app-bg-route .shoulder { stroke: var(--shoulder); }
+.app-bg-route .ground { stroke: var(--sc-ground); stroke-linecap: round; }
+.app-bg-route .cenario { opacity: var(--sc-op); }
+.sc-bush { fill: var(--sc-bush); }
+.sc-bush-hi { fill: var(--sc-bush-hi); }
+.sc-shadow { fill: var(--sc-shadow); }
+.sc-rock { fill: var(--sc-rock); }
+.sc-rock-hi { fill: var(--sc-rock-hi); }
+.sc-grass { stroke: var(--sc-grass); stroke-width: 1.4; stroke-linecap: round; fill: none; }
+.sc-ripple { stroke: var(--sc-ripple); stroke-width: 1.2; stroke-linecap: round; fill: none; }
 .app-bg-route .stud { stroke: var(--route-dash); stroke-dasharray: 0 26; stroke-linecap: round; opacity: 0.7; }
-.app-bg-grain {
-  position: absolute; inset: 0; opacity: var(--grain-op); mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
 .app-bg-route .dash { stroke: var(--route-dash); stroke-dasharray: 14 14; stroke-linecap: round; }
 .app-bg-route .car .body { fill: var(--car-body); stroke: var(--car-edge); stroke-width: 1; }
 .app-bg-route .car .glass-c { fill: var(--car-glass); }

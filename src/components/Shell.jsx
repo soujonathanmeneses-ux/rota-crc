@@ -1,6 +1,6 @@
 import { House, Route, ChartColumn, Timer, Layers, Gauge, CalendarDays, Ellipsis, Flame, Sun, Moon, Zap, ListChecks, Trophy } from './icons.jsx'
 import { Logo, Wordmark, Insignia } from './ui.jsx'
-import { TOPO } from './topo.js'
+import { CENARIO } from './cenario.js'
 import { useStore, nivel } from '../lib/store.jsx'
 
 const NAV = [
@@ -57,12 +57,48 @@ function Veiculo({ faixa, dur, ini, sobe }) {
   )
 }
 
+const PECAS = {
+  ripple: <path className="sc-ripple" d="M-30 0 Q0 -8 30 0 M-20 8 Q0 1 20 8" />,
+  tuft: <path className="sc-grass" d="M0 0 L-6 -7 M0 0 L-1.5 -10 M0 0 L4 -9 M0 0 L8 -4 M0 0 L-8 -2" />,
+  rock: (
+    <>
+      <path className="sc-shadow" d="M-6 0 L-1 -5 L8 -4 L13 2 L10 9 L0 11 L-6 6Z" />
+      <path className="sc-rock" d="M-9 -3 L-4 -8 L5 -7 L10 -1 L7 6 L-3 8 L-9 3Z" />
+      <path className="sc-rock-hi" d="M-4 -8 L5 -7 L2 -2 L-6 -3Z" />
+    </>
+  ),
+  bush: (
+    <>
+      <circle className="sc-shadow" cx="4" cy="4" r="12" />
+      <circle className="sc-bush" cx="-4" cy="-2" r="8" />
+      <circle className="sc-bush" cx="5" cy="-3" r="7" />
+      <circle className="sc-bush" cx="1" cy="5" r="7.5" />
+      <circle className="sc-bush-hi" cx="-4" cy="-4" r="3.5" />
+      <circle className="sc-bush-hi" cx="5" cy="-5" r="2.5" />
+    </>
+  ),
+}
+
+// Beira de estrada vista de cima: areia, pedras, arbustos e tufos de capim
+function Cenario() {
+  return (
+    <g className="cenario">
+      {['ripple', 'tuft', 'rock', 'bush'].map((tipo) =>
+        CENARIO[tipo].map(([x, y, e, r], i) => (
+          <g key={tipo + i} transform={`translate(${x} ${y}) rotate(${tipo === 'rock' || tipo === 'bush' ? r : r % 40 - 20}) scale(${e})`}>
+            {PECAS[tipo]}
+          </g>
+        )),
+      )}
+    </g>
+  )
+}
+
 export function Backdrop() {
   const parado = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   return (
     <div className="app-bg" aria-hidden="true">
       <div className="app-bg-glow" />
-      <div className="app-bg-grain" />
       <svg className="app-bg-route" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMaxYMid slice">
         <defs>
           <linearGradient id="farol" x1="0" y1="0" x2="1" y2="0">
@@ -70,8 +106,9 @@ export function Backdrop() {
             <stop offset="1" stopColor="var(--car-beam)" stopOpacity="0" />
           </linearGradient>
         </defs>
-        <g className="topo">{TOPO.map((d, i) => <path key={i} d={d} />)}</g>
-        <path className="shoulder" d={PISTA} strokeWidth="96" />
+        <path className="ground" d={PISTA} strokeWidth="560" />
+        <path className="ground" d={PISTA} strokeWidth="300" />
+        <Cenario />
         <path className="lane" d={PISTA} strokeWidth="60" />
         <path className="stud" d={PISTA} transform="translate(-38 0)" strokeWidth="3" />
         <path className="stud" d={PISTA} transform="translate(38 0)" strokeWidth="3" />

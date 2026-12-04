@@ -4,7 +4,7 @@
 // Lições que a pessoa já tinha feito antes da trava continuam abertas.
 import { UNIDADES, LICOES, UNIDADE } from '../data/index.js'
 
-export const NOTA_MINIMA = 0.5
+export const NOTA_MINIMA = 0.6 // 3 de 5 no quiz da lição
 
 export function taxaLicao(reg) {
   if (!reg) return null

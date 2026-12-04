@@ -94,7 +94,7 @@ export default function Home() {
               <UnitIcon unidade={passo.unidade} size={46} />
               <div style={{ minWidth: 0 }}>
                 <div className="ck-title">Desafio: {passo.unidade.nome}</div>
-                <div className="muted" style={{ fontSize: 13.5, marginTop: 4 }}>Passe com 50% ou mais para abrir a próxima unidade</div>
+                <div className="muted" style={{ fontSize: 13.5, marginTop: 4 }}>Uma questão de cada lição · passe com 60% ou mais para abrir a próxima unidade</div>
               </div>
             </div>
             <a href={`#/desafio/${passo.unidade.id}`} className="btn btn-primary btn-lg btn-block" style={{ marginTop: 16 }}>Fazer o desafio <ArrowRight /></a>

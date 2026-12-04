@@ -12,7 +12,11 @@ export default function Challenge({ id }) {
   const u = UNIDADE[id]
   const { state, dispatch } = useStore()
   const [rodada, setRodada] = useState(0)
-  const questoes = useMemo(() => (u ? embaralhar(QUESTOES.filter((q) => u.licoes.some((l) => l.id === q.licao))) : []), [id, rodada]) // eslint-disable-line react-hooks/exhaustive-deps
+  // uma questão sorteada de cada lição da unidade (muda a cada tentativa)
+  const questoes = useMemo(
+    () => (u ? embaralhar(u.licoes.map((l) => embaralhar(QUESTOES.filter((q) => q.licao === l.id))[0]).filter(Boolean)) : []),
+    [id, rodada], // eslint-disable-line react-hooks/exhaustive-deps
+  )
   const [i, setI] = useState(0)
   const [acertos, setAcertos] = useState(0)
   const [fim, setFim] = useState(false)

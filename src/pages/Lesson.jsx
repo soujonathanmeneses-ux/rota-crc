@@ -11,7 +11,8 @@ import { NOTA_MINIMA, licaoLiberada } from '../lib/trava.js'
 export function estrelasDe(acertos, total) {
   if (!total) return 3
   const r = acertos / total
-  return r === 1 ? 3 : r >= 0.5 ? 2 : 1
+  // 5/5 → 3 estrelas · 3 ou 4 → 2 estrelas · 2 ou menos → 1 estrela (e a próxima lição fica travada)
+  return r === 1 ? 3 : r >= 0.6 ? 2 : 1
 }
 
 export default function Lesson({ id }) {

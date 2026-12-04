@@ -8,6 +8,7 @@ import { etica, direito } from './units/etica.js'
 import { publica, controladoria } from './units/publica.js'
 import { auditoria, pericia } from './units/auditoria.js'
 import { DISCIPLINAS, disc } from './exams.js'
+import EXTRAS from './extras/index.js'
 
 // Ordem da trilha: alterna conteúdos pesados com leves, começando pela base.
 const BRUTO = [
@@ -35,7 +36,8 @@ export const UNIDADES = BRUTO.map((u, i) => {
     numero: i + 1,
     cor: d.cor,
     disciplinaNome: d.nome,
-    licoes: u.licoes.map((l, j) => ({ ...l, unidade: u.id, disciplina: u.disciplina, ordem: j })),
+    // cada lição fecha com 5 questões: as originais + as extras (as originais mantêm o id)
+    licoes: u.licoes.map((l, j) => ({ ...l, questoes: [...(l.questoes || []), ...(EXTRAS[l.id] || [])], unidade: u.id, disciplina: u.disciplina, ordem: j })),
   }
 })
 

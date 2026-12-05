@@ -21,13 +21,25 @@ export default function Plan({ codigoLink }) {
   const { state, dispatch, avisar, sync } = useStore()
   const arquivo = useRef(null)
   const dias = diasAte(state.meta.data)
-  const semanas = Math.max(1, Math.floor(dias / 7))
+  // semanas que faltam (fracionadas, para não perder dias), mínimo de 1
+  const semanas = Math.max(1, dias / 7)
   const restantes = LICOES.filter((l) => !state.licoes[l.id])
-  // 60% do tempo para a trilha; o resto para revisão, desafios e simulados
-  const semanasTrilha = Math.max(1, Math.floor(semanas * 0.6))
-  const porSemana = Math.max(1, Math.ceil(restantes.length / semanasTrilha))
-  const minutosSemana = restantes.slice(0, porSemana).reduce((s, l) => s + l.tempo + 8, 0)
-  const porDia = Math.ceil(minutosSemana / state.meta.diasSemana)
+  // com tempo sobrando, 60% das semanas vão para a trilha e o resto para revisão e simulados;
+  // com menos de 4 semanas, a trilha usa o tempo todo
+  const semanasTrilha = semanas >= 4 ? semanas * 0.6 : semanas
+  const porSemana = restantes.length ? Math.max(1, Math.ceil(restantes.length / semanasTrilha)) : 0
+  // cada lição: tempo de leitura + ~10 min para as 5 questões
+  const minLicao = restantes.length ? restantes.reduce((s, l) => s + l.tempo + 10, 0) / restantes.length : 0
+  const minLicoesSemana = Math.round(porSemana * minLicao)
+  const diasSem = state.meta.diasSemana || 5
+  const metaMin = (state.meta.horasSemana || 6) * 60
+  // o tempo por dia vem da meta de horas; as lições ocupam uma parte, o resto é revisão e questões
+  const porDia = Math.round(metaMin / diasSem)
+  const licoesDia = Math.round(minLicoesSemana / diasSem)
+  const revisaoDia = Math.max(0, porDia - licoesDia)
+  const faltaTempo = minLicoesSemana > metaMin
+  const horasNecessarias = Math.ceil(minLicoesSemana / 60)
+  const fmtMin = (m) => (m >= 60 ? `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}` : `${m} min`)
 
   const blocos = []
   for (let w = 0; w < Math.min(8, Math.ceil(restantes.length / porSemana)); w++) {
@@ -110,13 +122,25 @@ export default function Plan({ codigoLink }) {
         <div className="glass card kpi"><b className="mono">{dias}</b><span>dias até a prova</span></div>
         <div className="glass card kpi"><b className="mono">{restantes.length}</b><span>lições restantes</span></div>
         <div className="glass card kpi"><b className="mono">{porSemana}</b><span>lições por semana</span></div>
-        <div className="glass card kpi"><b className="mono">~{porDia} min</b><span>por dia de estudo</span></div>
+        <div className="glass card kpi"><b className="mono">~{fmtMin(porDia)}</b><span>por dia de estudo ({state.meta.horasSemana || 6}h em {diasSem} dias)</span></div>
+      </div>
+
+      <div className={`glass card plan-split ${faltaTempo ? 'warn' : ''}`} style={{ marginTop: 12 }}>
+        {faltaTempo ? (
+          <p>
+            <b>Sua meta não cabe na trilha.</b> Para fazer {porSemana} lições por semana são necessárias cerca de <b>{horasNecessarias}h semanais</b>, e a sua meta é de {state.meta.horasSemana || 6}h. Aumente a meta de horas, estude mais dias ou escolha uma edição posterior.
+          </p>
+        ) : (
+          <p>
+            Em cada dia de estudo: <b>~{fmtMin(licoesDia)}</b> para as lições da trilha ({porSemana} por semana, ~{Math.round(minLicao)} min cada, contando as 5 questões) e <b>~{fmtMin(revisaoDia)}</b> para flashcards, caderno de erros, banco de questões e simulados.
+          </p>
+        )}
       </div>
 
       <section className="glass card-lg" style={{ marginTop: 18 }}>
         <div className="eyebrow" style={{ marginBottom: 16 }}>As três fases</div>
         <div className="timeline" style={{ gridAutoColumns: 'minmax(200px,1fr)' }}>
-          <div className="tl-item" style={{ '--uc': 'var(--accent-3)' }}><b><BookOpen style={{ width: 15, verticalAlign: -2 }} /> Base — até {fase1.toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' })}</b><span>Toda a trilha, na ordem recomendada. Uma lição por dia de estudo + revisão dos cartões.</span></div>
+          <div className="tl-item" style={{ '--uc': 'var(--accent-3)' }}><b><BookOpen style={{ width: 15, verticalAlign: -2 }} /> Base — até {fase1.toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' })}</b><span>Toda a trilha, na ordem recomendada: {porSemana} {porSemana === 1 ? 'lição' : 'lições'} por semana + revisão dos cartões.</span></div>
           <div className="tl-item" style={{ '--uc': 'var(--accent-2)' }}><b><Layers style={{ width: 15, verticalAlign: -2 }} /> Consolidação</b><span>Desafios de unidade, caderno de erros e um simulado de 25 questões a cada 15 dias.</span></div>
           <div className="tl-item" style={{ '--uc': 'var(--accent)' }}><b><Timer style={{ width: 15, verticalAlign: -2 }} /> Reta final — desde {fase3.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' })}</b><span>Um simulado completo de 4h por semana, revisão das pegadinhas e foco nas disciplinas mais fracas.</span></div>
           <div className="tl-item" style={{ '--uc': 'var(--warn)' }}><b><Flag style={{ width: 15, verticalAlign: -2 }} /> Dia da prova</b><span>{edicaoLabel(state.meta)}. Leve HP 12C ou Casio FX-82 e documento original com foto.</span></div>

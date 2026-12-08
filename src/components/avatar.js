@@ -129,12 +129,22 @@ export function caminhanteSVG(av = AVATAR_PADRAO, { x = 0, y = 0, s = 1, animar 
 }
 
 // visto de cima, para o mapa da Trilha (cabeça, ombros e mochila)
+// cabeça vista de cima sem chapéu: o cabelo cobre quase tudo, só a testa aparece na frente (+x)
+function cabecaCima(cabelo, c, pele) {
+  const testa = `<ellipse cx="2.2" rx="4.4" ry="4.2" fill="${pele}"/>`
+  if (cabelo === 'black') return `${testa}<circle cx="-1" r="6.6" fill="${c}"/>${[[-4, -3], [-3.5, 3], [1.5, -4.5], [1.5, 4.5], [-6, 0]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="#000" opacity=".12"/>`).join('')}`
+  if (cabelo === 'coque') return `${testa}<circle cx="-0.6" r="5" fill="${c}"/><circle cx="-4.6" r="2.8" fill="${c}"/><circle cx="-4.6" r="2.8" fill="#000" opacity=".15"/>`
+  if (cabelo === 'curto') return `${testa}<circle cx="-0.4" r="4.9" fill="${c}"/><path d="M-4 -2 L2 -2 M-4 1 L2 1" stroke="#000" stroke-opacity=".15" stroke-width=".8"/>`
+  // dreads, tranças, rabo e longo: base cheia, os fios saem por trás
+  return `${testa}<circle cx="-0.6" r="5.1" fill="${c}"/><path d="M-4.5 -2.5 C -1 -1.5, 1 -1.5, 3.5 -2.6 M-4.5 2.5 C -1 1.5, 1 1.5, 3.5 2.6" fill="none" stroke="#000" stroke-opacity=".14" stroke-width=".8"/>`
+}
+
 export function caminhanteCimaSVG(av = AVATAR_PADRAO, { x = 0, y = 0, ang = 0, s = 1 } = {}) {
   const a = { ...AVATAR_PADRAO, ...av }
   const pele = ach(PELES, a.pele), h = ach(CORES_CABELO, a.corCabelo), j = ach(JAQUETAS, a.jaqueta)
   const topo = a.chapeu === 'bone' ? `<circle r="5" fill="#ffc53d"/><path d="M3.5 -3.6 C 8 -2.5, 8 2.5, 3.5 3.6Z" fill="#d4960f"/>`
     : a.chapeu === 'gorro' ? `<circle r="5" fill="#c0392b"/><circle r="1.8" fill="#e8e1d5"/>`
-    : `<circle r="${a.cabelo === 'black' ? 6.6 : 5}" fill="${h.c}"/><circle cx="2.6" r="2.6" fill="${pele.c}"/>`
+    : cabecaCima(a.cabelo, h.c, pele.c)
   const solto = a.cabelo === 'dreads' || a.cabelo === 'trancas' ? [-2, 0, 2].map((dy) => `<path d="M-3 ${dy} L -9 ${dy * 1.6}" stroke="${h.c}" stroke-width="1.8" stroke-linecap="round"/>`).join('')
     : a.cabelo === 'rabo' || a.cabelo === 'longo' ? `<path d="M-3 0 C -7 -1, -10 1, -11 3" stroke="${h.c}" stroke-width="2.6" stroke-linecap="round" fill="none"/>` : ''
   const pe = (dy, d) => `<ellipse cx="2" cy="${dy}" rx="3" ry="1.8" fill="#5b3a20"><animate attributeName="cx" values="${d ? '-1;5;-1' : '5;-1;5'}" dur="1s" repeatCount="indefinite"/></ellipse>`

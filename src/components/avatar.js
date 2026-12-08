@@ -13,6 +13,7 @@ export const CABELOS = [
   { id: 'dreads', nome: 'Dreads' },
   { id: 'curto', nome: 'Curto' },
   { id: 'black', nome: 'Black power' },
+  { id: 'cacheado', nome: 'Cacheado' },
   { id: 'rabo', nome: 'Rabo de cavalo' },
   { id: 'coque', nome: 'Coque' },
   { id: 'longo', nome: 'Liso longo' },
@@ -56,8 +57,10 @@ function cabeloTras(tipo, h) {
       return balanca([[-1.5, -1, -74, 2.6], [-3, -2, -71, 2.8], [-4.5, -3, -68, 2.8], [-6, -4, -70, 2.7], [-7, -6, -73, 2.5]].map(([x, dx, y, w]) => fio(x, dx, y, w, h.c)).join('') + fio(-3, -2, -69, .8, h.l) + fio(-6, -4, -68, .8, h.l))
     case 'trancas':
       return balanca([[-2, -1, -66, 2], [-4, -2, -64, 2], [-6, -3, -65, 2], [-7.5, -5, -67, 1.9]].map(([x, dx, y, w]) => fio(x, dx, y, w, h.c)).join('') + [-66, -64].map((y, i) => `<circle cx="${-3.5 - i * 2.5}" cy="${y}" r="1.4" fill="#ffc53d"/>`).join(''))
-    case 'black':
-      return `<circle cx="-1" cy="-87" r="10.5" fill="${h.c}"/><circle cx="-4" cy="-90" r="3" fill="${h.l}" opacity=".35"/>`
+    case 'black': // atrás do boné/gorro: o volume aparece em volta
+      return `<path d="${nuvem(-3, -87, 11, -60, -250, 9, 'L -1 -80')}" fill="${h.c}"/>`
+    case 'cacheado': // cachos descendo até os ombros, balançando
+      return balanca(`<path d="${nuvem(-3.5, -80, 9.5, -80, -260, 10, 'L 0 -78')}" fill="${h.c}"/>${[[-9.5, -77, 3.3], [-7, -72, 3.1], [-3, -73, 2.8], [-9, -68, 2.7], [-5, -67, 2.4]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${h.c}"/>`).join('')}${textura([[-8, -80, 1.6], [-5, -73, 1.4]], h.l)}`, 3)
     case 'rabo':
       return `<path d="M-6 -88 C -2 -92, 6 -92, 7 -87 L -6 -83Z" fill="${h.c}"/>` + balanca(`<path d="M-6 -86 C -12 -85, -15 -80, -14 -72 C -12 -76, -10 -80, -5 -82Z" fill="${h.c}"/>`, 8)
     case 'coque':
@@ -69,9 +72,24 @@ function cabeloTras(tipo, h) {
   }
 }
 
+// contorno fofo (black power / cachos): arco de bolinhas em volta da cabeça, deixando o rosto livre
+function nuvem(cx, cy, r, a0, a1, n, fecho) {
+  const pt = (a, rr = r) => [cx + Math.cos((a * Math.PI) / 180) * rr, cy + Math.sin((a * Math.PI) / 180) * rr]
+  let [x, y] = pt(a0)
+  let d = `M${x.toFixed(1)} ${y.toFixed(1)}`
+  for (let i = 1; i <= n; i++) {
+    const a = a0 + ((a1 - a0) * i) / n, am = a0 + ((a1 - a0) * (i - 0.5)) / n
+    const [qx, qy] = pt(am, r * 1.17), [px, py] = pt(a)
+    d += ` Q${qx.toFixed(1)} ${qy.toFixed(1)} ${px.toFixed(1)} ${py.toFixed(1)}`
+  }
+  return d + ' ' + fecho + 'Z'
+}
+const textura = (pts, cor) => pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${cor}" opacity=".28"/>`).join('')
+
 // topo do cabelo quando não há chapéu
 function cabeloTopo(tipo, h) {
-  if (tipo === 'black') return `<path d="M-9 -88 C -9 -98, 9 -99, 9 -89 C 6 -93, -5 -94, -9 -88Z" fill="${h.c}"/>`
+  if (tipo === 'black') return `<path d="${nuvem(-2.6, -90.5, 12, 3, -250, 14, 'L -3 -80 L -0.6 -86.4 C 2.6 -88.6, 6 -89, 9.2 -89.4')}" fill="${h.c}"/>${textura([[-6, -95, 2.4], [1, -97, 2.2], [-10, -87, 2], [-7, -81, 1.8]], h.l)}`
+  if (tipo === 'cacheado') return `<path d="${nuvem(-0.8, -88.6, 8.2, -14, -200, 10, 'L -4.6 -84 L -0.6 -86.2 C 2 -88, 5 -88.6, 7.8 -89.4')}" fill="${h.c}"/>${textura([[-4, -93, 1.8], [2, -94.5, 1.6], [-7, -85, 1.6]], h.l)}`
   return `<path d="M-6 -85 C -6.5 -93, 7 -94, 8 -86.5 C 5 -89, 0 -89.5, -2.5 -87.5 C -4 -86.5, -5 -85.5, -6 -85Z" fill="${h.c}"/>`
 }
 
@@ -88,19 +106,22 @@ export function caminhanteSVG(av = AVATAR_PADRAO, { x = 0, y = 0, s = 1, animar 
   const pele = ach(PELES, a.pele), h = ach(CORES_CABELO, a.corCabelo), j = ach(JAQUETAS, a.jaqueta)
   const C = { pants: '#3a3d48', pantsD: '#2b2e37', boot: '#5b3a20', bootL: '#7a5130', pack: '#ffc53d', packD: '#d4960f', roll: '#6f7d5a', pole: '#9aa3b2' }
   const rot = (vals, begin = 0) => (animar ? `<animateTransform attributeName="transform" type="rotate" additive="sum" values="${vals}" keyTimes="0;.5;.75;1" dur="1s" begin="${begin}s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1"/>` : '')
+  // ela: legging mais justa, coxa que afina até o joelho
+  const coxa = fem ? 'M-4.4 0 L4.4 0 C 4.2 7, 3.4 13, 2.9 19 L-2.6 19 C -3.4 12, -4.2 6, -4.4 0Z' : 'M-4.2 0 L4.2 0 L3.6 19 L-3.2 19Z'
+  const canela = fem ? 'M-2.7 0 L2.9 0 C 3 6, 2.4 12, 2.3 17 L-2 17 C -2.4 11, -2.8 6, -2.7 0Z' : 'M-3.2 0 L3.4 0 L2.8 17 L-2.6 17Z'
   const perna = (tom, begin, fixo) => `<g transform="translate(0 -38) rotate(${animar ? 0 : fixo})">${rot('-26;22;0;-26', begin)}
-      <path d="M-4.2 0 L4.2 0 L3.6 19 L-3.2 19Z" fill="${tom}"/>
+      <path d="${coxa}" fill="${tom}"/>
       <g transform="translate(0.2 18) rotate(${animar ? 0 : 6})">${rot('4;12;48;4', begin)}
-        <path d="M-3.2 0 L3.4 0 L2.8 17 L-2.6 17Z" fill="${C.pantsD}"/>
+        <path d="${canela}" fill="${C.pantsD}"/>
         <path d="M-3.4 15.5 L3.4 15.5 C 6 15.5, 9.5 17, 9.5 20 L -3.6 20Z" fill="${C.boot}"/>
         <path d="M-3.6 19 L9.5 19 L9.5 20.4 L-3.6 20.4Z" fill="${C.bootL}"/>
       </g></g>`
   const braco = (tom, begin, bastao, fixo) => `<g transform="translate(1 -62) rotate(${animar ? 0 : fixo})">${rot('18;-22;0;18', begin)}
-      <rect x="-2.8" y="0" width="5.6" height="15" rx="2.8" fill="${tom}"/>
-      <g transform="translate(0 13.5)"><g transform="rotate(-28)"><rect x="-2.4" y="0" width="4.8" height="13" rx="2.4" fill="${tom}"/><circle cx="0" cy="13.5" r="2.6" fill="${pele.c}"/>
+      <rect x="${fem ? -2.4 : -2.8}" y="0" width="${fem ? 4.8 : 5.6}" height="15" rx="2.5" fill="${tom}"/>
+      <g transform="translate(0 13.5)"><g transform="rotate(-28)"><rect x="${fem ? -2 : -2.4}" y="0" width="${fem ? 4 : 4.8}" height="13" rx="2.1" fill="${tom}"/><circle cx="0" cy="13.5" r="2.6" fill="${pele.c}"/>
         ${bastao ? `<line x1="0" y1="10" x2="0" y2="40" stroke="${C.pole}" stroke-width="1.6" stroke-linecap="round" transform="rotate(28 0 13)"/>` : ''}</g></g></g>`
   const tronco = fem
-    ? `M-6.5 -70 C -1 -73, 6.5 -72, 8.5 -66 C 10.5 -60, 8 -54, 7.5 -50 C 8.5 -46, 10 -41, 9 -37 L -7 -36 C -8 -46, -7 -60, -6.5 -70Z`
+    ? `M-5.6 -70 C -1 -72.6, 5.2 -72, 7.2 -67.4 C 9.6 -63.4, 9.8 -58.8, 7.4 -55.6 C 6 -52.6, 5.8 -49.6, 7 -46 C 8.8 -42.4, 9.6 -39, 9 -36 L -8.2 -35.6 C -8.8 -39.4, -7.6 -43.4, -5.2 -48.2 C -5.8 -56, -6.2 -63, -5.6 -70Z`
     : `M-7 -70 C -1 -73, 7 -72, 9 -66 C 11 -58, 10 -46, 8 -37 L -7 -36 C -8 -48, -8 -60, -7 -70Z`
   const balanco = animar ? `<animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0;0 -2;0 0" dur="1s" repeatCount="indefinite"/>` : ''
   return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="2" cy="1" rx="17" ry="2.8" fill="#000" opacity=".22"/>
@@ -113,16 +134,26 @@ export function caminhanteSVG(av = AVATAR_PADRAO, { x = 0, y = 0, s = 1, animar 
       <rect x="-21" y="-78" width="15" height="8" rx="4" fill="${C.roll}"/>
       ${perna(C.pants, 0, -20)}
       <path d="${tronco}" fill="${j.c}"/>
-      <path d="M2 -70 C 7 -70, 10 -64, 9 -54 L 6 -54 C 6 -62, 5 -67, 2 -70Z" fill="${j.l}"/>
+      ${fem
+        ? `<path d="M2 -70 C 6.4 -70, 9 -65.6, 8.6 -59.4 L 6.2 -58.6 C 6 -63.6, 5 -67.4, 2 -70Z" fill="${j.l}"/>
+      <path d="M-5.3 -49 L 6.4 -48.4 L 6.3 -45.8 L -5.8 -46.4Z" fill="${j.d}"/><rect x="0" y="-49.2" width="3" height="3.8" rx=".6" fill="none" stroke="#d4960f" stroke-width=".8"/>
+      <path d="M-8.2 -38.4 L 9.2 -38.2 L 9 -36 L -8.2 -35.6Z" fill="${j.d}"/>
+      <path d="M-5 -68 L -2.6 -66 L -2.6 -50 L -5 -50Z" fill="${C.packD}"/>`
+        : `<path d="M2 -70 C 7 -70, 10 -64, 9 -54 L 6 -54 C 6 -62, 5 -67, 2 -70Z" fill="${j.l}"/>
       <path d="M-7 -40 L 8 -40 L 8 -37 L -7 -36Z" fill="${j.d}"/>
-      <path d="M-6 -68 L -3 -66 L -3 -44 L -6 -44Z" fill="${C.packD}"/>
+      <path d="M-6 -68 L -3 -66 L -3 -44 L -6 -44Z" fill="${C.packD}"/>`}
       ${cabeloTras(a.cabelo, h)}
-      <rect x="-1.5" y="-75" width="5" height="5" fill="${pele.d}"/>
-      <path d="M-5 -86 C -5 -92, 6 -93, 8 -86 L 10.5 -82.5 L 8.2 -81.8 C 8 -78, 5 -75.5, 1 -75.5 C -3 -75.5, -5.5 -79, -5 -86Z" fill="${pele.c}"/>
+      <rect x="${fem ? -0.8 : -1.5}" y="-75" width="${fem ? 3.8 : 5}" height="5" fill="${pele.d}"/>
+      <path d="${fem ? 'M-4.8 -86 C -4.8 -92, 6 -93, 7.8 -86.4 L 9.8 -83 L 7.9 -82.2 C 7.8 -79, 5.6 -76.4, 2 -76.2 C -2.6 -76.2, -5.2 -79.4, -4.8 -86Z' : 'M-5 -86 C -5 -92, 6 -93, 8 -86 L 10.5 -82.5 L 8.2 -81.8 C 8 -78, 5 -75.5, 1 -75.5 C -3 -75.5, -5.5 -79, -5 -86Z'}" fill="${pele.c}"/>
       ${a.cabelo === 'curto' || a.cabelo === 'rabo' || a.cabelo === 'coque' ? cabeloTras('curto', h) : ''}
       <circle cx="-0.5" cy="-82.5" r="1.6" fill="${pele.d}"/>
       <circle cx="5.6" cy="-84.6" r=".8" fill="#17100b"/>
-      ${fem ? `<path d="M5 -85.6 L 7.4 -86.6 M5.6 -85.2 L 7.8 -85.6" stroke="#17100b" stroke-width=".55" stroke-linecap="round"/><path d="M7.4 -79.2 C 8.2 -79.4, 8.8 -79.2, 9.2 -79.6" stroke="#8a3b3b" stroke-width="1" stroke-linecap="round" fill="none"/><circle cx="-0.6" cy="-79.6" r="1.1" fill="#ffc53d"/>` : ''}
+      ${fem
+        ? `<path d="M4.2 -87.6 Q 5.9 -88.8 7.6 -87.8" stroke="${h.c}" stroke-width=".75" stroke-linecap="round" fill="none"/>
+      <path d="M5.1 -85.3 L 7.2 -86.7 M5.7 -84.9 L 7.8 -85.9 M6.2 -84.6 L 8 -84.9" stroke="#17100b" stroke-width=".5" stroke-linecap="round"/>
+      <path d="M7.6 -80.2 C 8.4 -80.6, 9.2 -80.4, 9.3 -79.8 C 9.2 -79, 8.4 -78.6, 7.7 -78.9 C 7.9 -79.3, 7.9 -79.8, 7.6 -80.2Z" fill="${['p5', 'p6', 'p4'].includes(a.pele) ? '#7a3434' : '#b05555'}"/>
+      <path d="M-1.4 -80.8 a 1.9 1.9 0 1 0 0.1 0" fill="none" stroke="#ffc53d" stroke-width=".8" transform="translate(0 1.6)"/>`
+        : `<path d="M4 -87.3 L 7.6 -87.6" stroke="${h.c}" stroke-width="1" stroke-linecap="round"/>`}
       ${a.chapeu === 'nenhum' ? cabeloTopo(a.cabelo, h) : chapeu(a.chapeu)}
       ${braco(j.c, 0, true, 14)}
     </g></g>`
@@ -133,6 +164,7 @@ export function caminhanteSVG(av = AVATAR_PADRAO, { x = 0, y = 0, s = 1, animar 
 function cabecaCima(cabelo, c, pele) {
   const testa = `<ellipse cx="2.2" rx="4.4" ry="4.2" fill="${pele}"/>`
   if (cabelo === 'black') return `${testa}<circle cx="-1" r="6.6" fill="${c}"/>${[[-4, -3], [-3.5, 3], [1.5, -4.5], [1.5, 4.5], [-6, 0]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="#000" opacity=".12"/>`).join('')}`
+  if (cabelo === 'cacheado') return `${testa}<circle cx="-1.4" r="5.8" fill="${c}"/><circle cx="-6" cy="-3" r="2.6" fill="${c}"/><circle cx="-6" cy="3" r="2.6" fill="${c}"/>${[[-3, -3.6], [-3, 3.6], [0, 0]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.5" fill="#000" opacity=".13"/>`).join('')}`
   if (cabelo === 'coque') return `${testa}<circle cx="-0.6" r="5" fill="${c}"/><circle cx="-4.6" r="2.8" fill="${c}"/><circle cx="-4.6" r="2.8" fill="#000" opacity=".15"/>`
   if (cabelo === 'curto') return `${testa}<circle cx="-0.4" r="4.9" fill="${c}"/><path d="M-4 -2 L2 -2 M-4 1 L2 1" stroke="#000" stroke-opacity=".15" stroke-width=".8"/>`
   // dreads, tranças, rabo e longo: base cheia, os fios saem por trás
@@ -151,7 +183,7 @@ export function caminhanteCimaSVG(av = AVATAR_PADRAO, { x = 0, y = 0, ang = 0, s
   return `<g transform="translate(${x} ${y}) rotate(${ang}) scale(${s})">
     <ellipse cx="1" cy="1.5" rx="12" ry="9" fill="#000" opacity=".18"/>
     ${pe(-3.2, true)}${pe(3.2, false)}
-    <ellipse cx="0" cy="0" rx="6" ry="9" fill="${j.c}"/>
+    <ellipse cx="0" cy="0" rx="${a.genero === 'fem' ? 5.4 : 6}" ry="${a.genero === 'fem' ? 7.6 : 9}" fill="${j.c}"/>
     <rect x="-11" y="-6.5" width="7" height="13" rx="2.5" fill="#ffc53d"/><rect x="-12.5" y="-6" width="3" height="12" rx="1.5" fill="#6f7d5a"/>
     ${solto}
     <g transform="translate(1.5 0)">${topo}</g>

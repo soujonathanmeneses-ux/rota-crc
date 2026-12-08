@@ -68,7 +68,7 @@ function cabeloTras(tipo, h) {
     case 'longo':
       return balanca(`<path d="M-6 -89 C -1 -93, 7 -92, 7.5 -87 L 4 -84 C 1 -86, -2 -84, -3 -80 C -3.5 -76, -4 -72, -3 -68 L -9 -68 C -10 -74, -9 -84, -6 -89Z" fill="${h.c}"/>`, 3)
     default: // curto
-      return `<path d="M-6 -86 C -6.5 -82, -5 -79, -3 -78.5 C -3.5 -82, -2.5 -85, -1 -86Z" fill="${h.c}"/>`
+      return `<path d="M-6.2 -86 C -6.6 -82, -5.4 -78.6, -3 -77.6 C -3.6 -81.4, -3 -84.6, -1.4 -86Z" fill="${h.c}"/>`
   }
 }
 
@@ -90,13 +90,35 @@ const textura = (pts, cor) => pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}
 function cabeloTopo(tipo, h) {
   if (tipo === 'black') return `<path d="${nuvem(-2.6, -90.5, 12, 3, -250, 14, 'L -3 -80 L -0.6 -86.4 C 2.6 -88.6, 6 -89, 9.2 -89.4')}" fill="${h.c}"/>${textura([[-6, -95, 2.4], [1, -97, 2.2], [-10, -87, 2], [-7, -81, 1.8]], h.l)}`
   if (tipo === 'cacheado') return `<path d="${nuvem(-0.8, -88.6, 8.2, -14, -200, 10, 'L -4.6 -84 L -0.6 -86.2 C 2 -88, 5 -88.6, 7.8 -89.4')}" fill="${h.c}"/>${textura([[-4, -93, 1.8], [2, -94.5, 1.6], [-7, -85, 1.6]], h.l)}`
-  return `<path d="M-6 -85 C -6.5 -93, 7 -94, 8 -86.5 C 5 -89, 0 -89.5, -2.5 -87.5 C -4 -86.5, -5 -85.5, -6 -85Z" fill="${h.c}"/>`
+  return `<path d="M-6.4 -83.5 C -7.4 -93, -1 -95.6, 3 -95 C 6.6 -94.4, 8.4 -91.6, 8.1 -88.4 C 6.4 -90.2, 3.4 -90.6, 0.6 -89.8 C -1.6 -89, -2.6 -87.4, -3 -85.4 C -4.2 -84.6, -5.4 -84, -6.4 -83.5Z" fill="${h.c}"/>`
 }
 
 function chapeu(tipo) {
   if (tipo === 'gorro') return `<path d="M-7 -85 C -7.5 -96, 8 -97, 8.5 -86Z" fill="#c0392b"/><rect x="-7.5" y="-87.5" width="16.5" height="3.6" rx="1.6" fill="#962d22"/><circle cx="0.5" cy="-96.5" r="2.4" fill="#e8e1d5"/>`
   if (tipo === 'bone') return `<path d="M-6.5 -86 C -6.5 -94, 7 -95, 7.5 -86.5 L 13 -86 C 13.5 -85, 12 -84.6, 10 -84.8 L -6.5 -85Z" fill="#ffc53d"/><path d="M-6.5 -86 L 7.5 -86.5 L 7.5 -85.2 L -6.5 -84.8Z" fill="#d4960f"/>`
   return ''
+}
+
+// rosto de perfil (olhando para +x): testa, nariz, boca, queixo e mandíbula de verdade
+function rosto(fem, pele, h, a) {
+  const escura = ['p4', 'p5', 'p6'].includes(a.pele)
+  const pescoco = fem ? 'M-1.4 -76 L 3 -76.4 L 3.4 -69 L -1.8 -69Z' : 'M-2.2 -76 L 3.6 -76.6 L 4 -69 L -2.6 -69Z'
+  const cabeca = fem
+    ? 'M-1.6 -75.4 C -4.6 -77.2, -5.6 -80.6, -5.4 -85 C -5.2 -91, -1.4 -93.6, 2.4 -93.4 C 5.8 -93, 7.4 -90.6, 7.4 -87.8 L 7.2 -86.6 C 8 -85.4, 9 -83.9, 9.6 -82.9 C 9.7 -82.4, 9.2 -82.1, 8.3 -82 L 8.5 -81.1 C 9.3 -80.8, 9.4 -80.1, 8.7 -79.7 C 9.3 -79.2, 9.1 -78.5, 8.3 -78.2 C 8.5 -77.4, 8.2 -76.4, 7.2 -75.8 C 5.8 -75, 4 -75.4, 2.8 -75.6 C 1.4 -75.2, -0.2 -75, -1.6 -75.4Z'
+    : 'M-2.2 -75.2 C -5.2 -77, -6.1 -80.6, -5.9 -85.2 C -5.7 -91.2, -1.6 -94, 2.6 -93.8 C 6.2 -93.4, 7.9 -90.8, 7.8 -87.8 L 7.5 -86.4 C 8.5 -85.1, 9.7 -83.7, 10.5 -82.6 C 10.6 -82, 9.8 -81.6, 8.6 -81.5 L 8.8 -80.4 C 8.6 -79.9, 8.4 -79.6, 8.6 -79.2 C 9 -78.9, 8.9 -78.4, 8.4 -78.1 C 8.9 -77.3, 9 -76, 8.1 -75.1 C 6.6 -74, 4.2 -74.4, 3 -74.6 C 1.6 -74.4, -0.4 -74.6, -2.2 -75.2Z'
+  const orelha = `<ellipse cx="-0.8" cy="-83" rx="${fem ? 1.4 : 1.6}" ry="${fem ? 2 : 2.3}" fill="${pele.d}"/><path d="M-0.4 -84.4 C -1.4 -84, -1.4 -82, -0.4 -81.6" stroke="${pele.c}" stroke-width=".5" fill="none"/>`
+  const olho = `<ellipse cx="5.8" cy="-85.3" rx=".95" ry="${fem ? 1.15 : 1}" fill="#17100b"/><circle cx="6.1" cy="-85.7" r=".3" fill="#fff" opacity=".8"/>`
+  const sombraQueixo = `<path d="M2.8 -75.6 C 4.6 -75.2, 6.6 -75.2, 7.6 -76.2" stroke="${pele.d}" stroke-width=".7" fill="none" stroke-linecap="round" opacity=".7"/>`
+  const narina = `<path d="M8.3 -82.6 C 8.8 -82.4, 9 -82.1, 8.8 -81.8" stroke="${pele.d}" stroke-width=".55" fill="none" stroke-linecap="round"/>`
+  const detalhes = fem
+    ? `<path d="M4.2 -88 Q 5.9 -89.2 7.5 -88.2" stroke="${h.c}" stroke-width=".8" stroke-linecap="round" fill="none"/>
+      <path d="M6.5 -85.9 L 7.9 -86.9 M6.8 -85.3 L 8.3 -85.9" stroke="#17100b" stroke-width=".5" stroke-linecap="round"/>
+      <path d="M7.9 -80.9 C 8.9 -81, 9.4 -80.4, 8.7 -79.7 C 9.3 -79.2, 9.1 -78.5, 8.3 -78.2 C 7.8 -78.5, 7.7 -79.4, 7.9 -80.9Z" fill="${escura ? '#6e2e2e' : '#b85656'}"/>
+      <circle cx="4.6" cy="-81.4" r="1.8" fill="#e07a7a" opacity="${escura ? .18 : .28}"/>
+      <circle cx="-0.8" cy="-79.4" r="1.7" fill="none" stroke="#ffc53d" stroke-width=".75"/>`
+    : `<path d="M4.1 -88 L 7.6 -88.3" stroke="${h.c}" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M8.6 -79.3 L 7.3 -79" stroke="${pele.d}" stroke-width=".6" stroke-linecap="round"/>`
+  return `<path d="${pescoco}" fill="${pele.d}"/><path d="${cabeca}" fill="${pele.c}"/>${sombraQueixo}${narina}${olho}${orelha}${detalhes}`
 }
 
 // x, y: posição dos pés; s: escala; animar: false deixa parado (prévia estática)
@@ -142,19 +164,10 @@ export function caminhanteSVG(av = AVATAR_PADRAO, { x = 0, y = 0, s = 1, animar 
         : `<path d="M2 -70 C 7 -70, 10 -64, 9 -54 L 6 -54 C 6 -62, 5 -67, 2 -70Z" fill="${j.l}"/>
       <path d="M-7 -40 L 8 -40 L 8 -37 L -7 -36Z" fill="${j.d}"/>
       <path d="M-6 -68 L -3 -66 L -3 -44 L -6 -44Z" fill="${C.packD}"/>`}
-      ${cabeloTras(a.cabelo, h)}
-      <rect x="${fem ? -0.8 : -1.5}" y="-75" width="${fem ? 3.8 : 5}" height="5" fill="${pele.d}"/>
-      <path d="${fem ? 'M-4.8 -86 C -4.8 -92, 6 -93, 7.8 -86.4 L 9.8 -83 L 7.9 -82.2 C 7.8 -79, 5.6 -76.4, 2 -76.2 C -2.6 -76.2, -5.2 -79.4, -4.8 -86Z' : 'M-5 -86 C -5 -92, 6 -93, 8 -86 L 10.5 -82.5 L 8.2 -81.8 C 8 -78, 5 -75.5, 1 -75.5 C -3 -75.5, -5.5 -79, -5 -86Z'}" fill="${pele.c}"/>
+      <g transform="translate(0.4 2.2)">${cabeloTras(a.cabelo, h)}
+      ${rosto(fem, pele, h, a)}
       ${a.cabelo === 'curto' || a.cabelo === 'rabo' || a.cabelo === 'coque' ? cabeloTras('curto', h) : ''}
-      <circle cx="-0.5" cy="-82.5" r="1.6" fill="${pele.d}"/>
-      <circle cx="5.6" cy="-84.6" r=".8" fill="#17100b"/>
-      ${fem
-        ? `<path d="M4.2 -87.6 Q 5.9 -88.8 7.6 -87.8" stroke="${h.c}" stroke-width=".75" stroke-linecap="round" fill="none"/>
-      <path d="M5.1 -85.3 L 7.2 -86.7 M5.7 -84.9 L 7.8 -85.9 M6.2 -84.6 L 8 -84.9" stroke="#17100b" stroke-width=".5" stroke-linecap="round"/>
-      <path d="M7.6 -80.2 C 8.4 -80.6, 9.2 -80.4, 9.3 -79.8 C 9.2 -79, 8.4 -78.6, 7.7 -78.9 C 7.9 -79.3, 7.9 -79.8, 7.6 -80.2Z" fill="${['p5', 'p6', 'p4'].includes(a.pele) ? '#7a3434' : '#b05555'}"/>
-      <path d="M-1.4 -80.8 a 1.9 1.9 0 1 0 0.1 0" fill="none" stroke="#ffc53d" stroke-width=".8" transform="translate(0 1.6)"/>`
-        : `<path d="M4 -87.3 L 7.6 -87.6" stroke="${h.c}" stroke-width="1" stroke-linecap="round"/>`}
-      ${a.chapeu === 'nenhum' ? cabeloTopo(a.cabelo, h) : chapeu(a.chapeu)}
+      ${a.chapeu === 'nenhum' ? cabeloTopo(a.cabelo, h) : chapeu(a.chapeu)}</g>
       ${braco(j.c, 0, true, 14)}
     </g></g>`
 }
@@ -179,13 +192,35 @@ export function caminhanteCimaSVG(av = AVATAR_PADRAO, { x = 0, y = 0, ang = 0, s
     : cabecaCima(a.cabelo, h.c, pele.c)
   const solto = a.cabelo === 'dreads' || a.cabelo === 'trancas' ? [-2, 0, 2].map((dy) => `<path d="M-3 ${dy} L -9 ${dy * 1.6}" stroke="${h.c}" stroke-width="1.8" stroke-linecap="round"/>`).join('')
     : a.cabelo === 'rabo' || a.cabelo === 'longo' ? `<path d="M-3 0 C -7 -1, -10 1, -11 3" stroke="${h.c}" stroke-width="2.6" stroke-linecap="round" fill="none"/>` : ''
-  const pe = (dy, d) => `<ellipse cx="2" cy="${dy}" rx="3" ry="1.8" fill="#5b3a20"><animate attributeName="cx" values="${d ? '-1;5;-1' : '5;-1;5'}" dur="1s" repeatCount="indefinite"/></ellipse>`
+  // ciclo de passada: pé e perna vão à frente, o braço do mesmo lado vai para trás, o tronco gira um pouco
+  const fem = a.genero === 'fem'
+  const T = '.9s', K = 'keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"'
+  const an = (attr, vals) => `<animate attributeName="${attr}" values="${vals}" dur="${T}" ${K} repeatCount="indefinite"/>`
+  const lado = (dy, frente) => {
+    const pv = frente ? '-4;8;-4' : '8;-4;8'
+    return `<line x1="0" y1="${dy * 0.8}" x2="2" y2="${dy}" stroke="#2b2e37" stroke-width="${fem ? 2.8 : 3.2}" stroke-linecap="round">${an('x2', pv)}</line>
+      <ellipse cx="2" cy="${dy}" rx="3.2" ry="1.9" fill="#5b3a20">${an('cx', pv)}${an('rx', '3.2;3.8;3.2')}</ellipse>`
+  }
+  const braco = (dy, frente) => {
+    const hv = frente ? '6;-4;6' : '-4;6;-4'
+    const ox = fem ? 5.8 : 7.6
+    return `<line x1="0.5" y1="${dy * ox}" x2="1" y2="${dy * (ox + 1.6)}" stroke="${j.d}" stroke-width="${fem ? 2.6 : 3}" stroke-linecap="round">${an('x2', hv)}</line>
+      <circle cx="1" cy="${dy * (ox + 1.6)}" r="1.6" fill="${pele.c}">${an('cx', hv)}</circle>`
+  }
   return `<g transform="translate(${x} ${y}) rotate(${ang}) scale(${s})">
     <ellipse cx="1" cy="1.5" rx="12" ry="9" fill="#000" opacity=".18"/>
-    ${pe(-3.2, true)}${pe(3.2, false)}
-    <ellipse cx="0" cy="0" rx="${a.genero === 'fem' ? 5.4 : 6}" ry="${a.genero === 'fem' ? 7.6 : 9}" fill="${j.c}"/>
-    <rect x="-11" y="-6.5" width="7" height="13" rx="2.5" fill="#ffc53d"/><rect x="-12.5" y="-6" width="3" height="12" rx="1.5" fill="#6f7d5a"/>
-    ${solto}
-    <g transform="translate(1.5 0)">${topo}</g>
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="1;1.035;1;1.035;1" dur="1.8s" repeatCount="indefinite"/>
+      ${lado(-3.4, true)}${lado(3.4, false)}
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="-7;7;-7" dur="${T}" ${K} repeatCount="indefinite"/>
+        ${braco(-1, false)}${braco(1, true)}
+        <ellipse cx="0" cy="0" rx="${fem ? 5.4 : 6}" ry="${fem ? 7.4 : 8.8}" fill="${j.c}"/>
+        <ellipse cx="1.6" cy="0" rx="2.4" ry="${fem ? 5.6 : 6.6}" fill="${j.l}" opacity=".55"/>
+        <rect x="-11" y="-6.5" width="7" height="13" rx="2.5" fill="#ffc53d"/><rect x="-12.5" y="-6" width="3" height="12" rx="1.5" fill="#6f7d5a"/>
+      </g>
+      <g><animateTransform attributeName="transform" type="rotate" values="-9 -3 0;9 -3 0;-9 -3 0" dur="${T}" ${K} repeatCount="indefinite"/>${solto}</g>
+      <g transform="translate(1.5 0)">${topo}</g>
+    </g>
   </g>`
 }

@@ -29,7 +29,7 @@ export default function Personagem() {
   const { state, dispatch } = useStore()
   const av = { ...AVATAR_PADRAO, ...(state.avatar || {}) }
   const set = (k) => (v) => dispatch({ type: 'avatar', avatar: { ...av, [k]: v } })
-  const svg = `<svg viewBox="-60 -110 120 120" aria-hidden="true">${caminhanteSVG(av, { x: 0, y: 0, s: 1 })}</svg>`
+  const svg = `<svg viewBox="-42 -106 84 110" aria-hidden="true">${caminhanteSVG(av, { x: 0, y: 0, s: 1 })}</svg>`
   return (
     <div className="page narrow">
       <section className="hero glass av-hero">

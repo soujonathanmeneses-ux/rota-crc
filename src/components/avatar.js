@@ -38,12 +38,12 @@ export const JAQUETAS = [
   { id: 'grafite', nome: 'Grafite', c: '#3a3f4b', d: '#2b2f38', l: '#4b5160' },
   { id: 'terracota', nome: 'Terracota', c: '#a4532f', d: '#843f22', l: '#bd6a43' },
 ]
-export const CORPOS = [
-  { id: 'reto', nome: 'Reto' },
-  { id: 'curvas', nome: 'Com curvas' },
+export const GENEROS = [
+  { id: 'masc', nome: 'Masculino' },
+  { id: 'fem', nome: 'Feminino' },
 ]
 
-export const AVATAR_PADRAO = { pele: 'p5', cabelo: 'dreads', corCabelo: 'preto', chapeu: 'bone', jaqueta: 'petroleo', corpo: 'reto' }
+export const AVATAR_PADRAO = { pele: 'p5', cabelo: 'dreads', corCabelo: 'preto', chapeu: 'bone', jaqueta: 'petroleo', genero: 'masc' }
 
 const ach = (lista, id) => lista.find((x) => x.id === id) || lista[0]
 
@@ -84,6 +84,7 @@ function chapeu(tipo) {
 // x, y: posição dos pés; s: escala; animar: false deixa parado (prévia estática)
 export function caminhanteSVG(av = AVATAR_PADRAO, { x = 0, y = 0, s = 1, animar = true } = {}) {
   const a = { ...AVATAR_PADRAO, ...av }
+  const fem = a.genero === 'fem' || (!av?.genero && av?.corpo === 'curvas')
   const pele = ach(PELES, a.pele), h = ach(CORES_CABELO, a.corCabelo), j = ach(JAQUETAS, a.jaqueta)
   const C = { pants: '#3a3d48', pantsD: '#2b2e37', boot: '#5b3a20', bootL: '#7a5130', pack: '#ffc53d', packD: '#d4960f', roll: '#6f7d5a', pole: '#9aa3b2' }
   const rot = (vals, begin = 0) => (animar ? `<animateTransform attributeName="transform" type="rotate" additive="sum" values="${vals}" keyTimes="0;.5;.75;1" dur="1s" begin="${begin}s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1"/>` : '')
@@ -98,7 +99,7 @@ export function caminhanteSVG(av = AVATAR_PADRAO, { x = 0, y = 0, s = 1, animar 
       <rect x="-2.8" y="0" width="5.6" height="15" rx="2.8" fill="${tom}"/>
       <g transform="translate(0 13.5)"><g transform="rotate(-28)"><rect x="-2.4" y="0" width="4.8" height="13" rx="2.4" fill="${tom}"/><circle cx="0" cy="13.5" r="2.6" fill="${pele.c}"/>
         ${bastao ? `<line x1="0" y1="10" x2="0" y2="40" stroke="${C.pole}" stroke-width="1.6" stroke-linecap="round" transform="rotate(28 0 13)"/>` : ''}</g></g></g>`
-  const tronco = a.corpo === 'curvas'
+  const tronco = fem
     ? `M-6.5 -70 C -1 -73, 6.5 -72, 8.5 -66 C 10.5 -60, 8 -54, 7.5 -50 C 8.5 -46, 10 -41, 9 -37 L -7 -36 C -8 -46, -7 -60, -6.5 -70Z`
     : `M-7 -70 C -1 -73, 7 -72, 9 -66 C 11 -58, 10 -46, 8 -37 L -7 -36 C -8 -48, -8 -60, -7 -70Z`
   const balanco = animar ? `<animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0;0 -2;0 0" dur="1s" repeatCount="indefinite"/>` : ''
@@ -121,7 +122,28 @@ export function caminhanteSVG(av = AVATAR_PADRAO, { x = 0, y = 0, s = 1, animar 
       ${a.cabelo === 'curto' || a.cabelo === 'rabo' || a.cabelo === 'coque' ? cabeloTras('curto', h) : ''}
       <circle cx="-0.5" cy="-82.5" r="1.6" fill="${pele.d}"/>
       <circle cx="5.6" cy="-84.6" r=".8" fill="#17100b"/>
+      ${fem ? `<path d="M5 -85.6 L 7.4 -86.6 M5.6 -85.2 L 7.8 -85.6" stroke="#17100b" stroke-width=".55" stroke-linecap="round"/><path d="M7.4 -79.2 C 8.2 -79.4, 8.8 -79.2, 9.2 -79.6" stroke="#8a3b3b" stroke-width="1" stroke-linecap="round" fill="none"/><circle cx="-0.6" cy="-79.6" r="1.1" fill="#ffc53d"/>` : ''}
       ${a.chapeu === 'nenhum' ? cabeloTopo(a.cabelo, h) : chapeu(a.chapeu)}
       ${braco(j.c, 0, true, 14)}
     </g></g>`
+}
+
+// visto de cima, para o mapa da Trilha (cabeça, ombros e mochila)
+export function caminhanteCimaSVG(av = AVATAR_PADRAO, { x = 0, y = 0, ang = 0, s = 1 } = {}) {
+  const a = { ...AVATAR_PADRAO, ...av }
+  const pele = ach(PELES, a.pele), h = ach(CORES_CABELO, a.corCabelo), j = ach(JAQUETAS, a.jaqueta)
+  const topo = a.chapeu === 'bone' ? `<circle r="5" fill="#ffc53d"/><path d="M3.5 -3.6 C 8 -2.5, 8 2.5, 3.5 3.6Z" fill="#d4960f"/>`
+    : a.chapeu === 'gorro' ? `<circle r="5" fill="#c0392b"/><circle r="1.8" fill="#e8e1d5"/>`
+    : `<circle r="${a.cabelo === 'black' ? 6.6 : 5}" fill="${h.c}"/><circle cx="2.6" r="2.6" fill="${pele.c}"/>`
+  const solto = a.cabelo === 'dreads' || a.cabelo === 'trancas' ? [-2, 0, 2].map((dy) => `<path d="M-3 ${dy} L -9 ${dy * 1.6}" stroke="${h.c}" stroke-width="1.8" stroke-linecap="round"/>`).join('')
+    : a.cabelo === 'rabo' || a.cabelo === 'longo' ? `<path d="M-3 0 C -7 -1, -10 1, -11 3" stroke="${h.c}" stroke-width="2.6" stroke-linecap="round" fill="none"/>` : ''
+  const pe = (dy, d) => `<ellipse cx="2" cy="${dy}" rx="3" ry="1.8" fill="#5b3a20"><animate attributeName="cx" values="${d ? '-1;5;-1' : '5;-1;5'}" dur="1s" repeatCount="indefinite"/></ellipse>`
+  return `<g transform="translate(${x} ${y}) rotate(${ang}) scale(${s})">
+    <ellipse cx="1" cy="1.5" rx="12" ry="9" fill="#000" opacity=".18"/>
+    ${pe(-3.2, true)}${pe(3.2, false)}
+    <ellipse cx="0" cy="0" rx="6" ry="9" fill="${j.c}"/>
+    <rect x="-11" y="-6.5" width="7" height="13" rx="2.5" fill="#ffc53d"/><rect x="-12.5" y="-6" width="3" height="12" rx="1.5" fill="#6f7d5a"/>
+    ${solto}
+    <g transform="translate(1.5 0)">${topo}</g>
+  </g>`
 }

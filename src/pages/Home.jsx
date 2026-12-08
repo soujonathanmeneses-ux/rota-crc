@@ -55,197 +55,63 @@ export default function Home() {
     [`${nFeitas}/${LICOES.length}`, 'lições concluídas', CircleCheck],
   ]
 
+  const novidade = NOVIDADES[0] && (state.vistoNovidades || '') < NOVIDADES[0].data
+  const faltam = LICOES.length - nFeitas
+  const ctaTxt = contRetomar ? 'Continuar lição' : cont && feitas[cont.id] && !licaoAprovada(state, cont.id) ? 'Refazer o quiz' : nFeitas ? 'Iniciar lição' : 'Começar a trilha'
+
+  // Início enxuto: o resto mora nos menus. A parte de baixo da tela fica livre para o fundo,
+  // onde o seu personagem caminha rumo ao CRC.
   return (
-    <div className="page">
-      <section className="hero glass cockpit">
-        <HeroSeal />
-        <div className="ck-main">
-          <span className="eyebrow">{saudacao()}{nome ? `, ${nome}` : ''}</span>
-          <h1>
-            {dias > 0 ? <>Prova em <span className="countdown grad-text">{dias}</span> dia{dias > 1 ? 's' : ''}</> : dias === 0 ? <>A prova é <span className="grad-text">hoje</span></> : <>Defina sua <span className="grad-text">prova-alvo</span></>}
-          </h1>
-          <p className="muted ck-sub">{edicaoLabel(state.meta)} · {estudouHoje ? 'presença de hoje marcada' : 'uma lição mantém a sequência'}</p>
-          <div className="ck-progress">
-            <div className="row between" style={{ gap: 10 }}>
-              <span>Sua rota está <b className="mono">{Math.round(pctTrilha * 100)}%</b> concluída</span>
-              <span className="mono muted">{nFeitas}/{LICOES.length}</span>
-            </div>
-            <div className="bar route-bar"><span style={{ width: `${Math.max(2, pctTrilha * 100)}%`, background: 'var(--grad-brand)' }} /></div>
-          </div>
+    <div className="page home-clean">
+      <header className="hc-topo">
+        <span className="hc-oi">{saudacao()}{nome ? `, ${nome}` : ''}</span>
+        <h1>
+          {dias > 0 ? <>Prova em <span className="grad-text">{dias}</span> dia{dias > 1 ? 's' : ''}</> : dias === 0 ? <>A prova é <span className="grad-text">hoje</span></> : <>Defina sua prova-alvo</>}
+        </h1>
+        <div className="hc-meta">
+          <span><b className="mono">{nFeitas}</b> de {LICOES.length} lições</span>
+          <span><Flame /> <b className="mono">{state.streak.atual}</b> dias seguidos</span>
+          {tentativas > 0 && <span><Target /> <b className="mono">{pct(certas / tentativas)}</b> de acerto</span>}
         </div>
+        <div className="bar route-bar hc-bar"><span style={{ width: `${Math.max(2, pctTrilha * 100)}%`, background: 'var(--grad-brand)' }} /></div>
+      </header>
 
-        {cont && contU ? (
-          <div className="ck-next">
-            <div className="eyebrow">{contRetomar ? 'Continue de onde parou' : 'Próxima parada'} · Unidade {contU.numero}</div>
-            <div className="row" style={{ gap: 14, alignItems: 'flex-start', marginTop: 10 }}>
-              <UnitIcon unidade={contU} size={46} />
-              <div style={{ minWidth: 0 }}>
-                <div className="ck-title">{cont.titulo}</div>
-                <div className="muted" style={{ fontSize: 13.5, marginTop: 4 }}>{contU.nome} · {cont.tempo} min · {QUESTOES.filter((q) => q.licao === cont.id).length} questões</div>
-              </div>
-            </div>
-            <a href={`#/licao/${cont.id}`} className="btn btn-primary btn-lg btn-block" style={{ marginTop: 16 }}>
-              {contRetomar ? 'Continuar lição' : feitas[cont.id] && !licaoAprovada(state, cont.id) ? 'Refazer o quiz' : nFeitas ? 'Iniciar lição' : 'Começar a trilha'} <ArrowRight />
-            </a>
-          </div>
-        ) : passo?.tipo === 'desafio' ? (
-          <div className="ck-next">
-            <div className="eyebrow">Fim da unidade {passo.unidade.numero} · desafio liberado</div>
-            <div className="row" style={{ gap: 14, alignItems: 'flex-start', marginTop: 10 }}>
-              <UnitIcon unidade={passo.unidade} size={46} />
-              <div style={{ minWidth: 0 }}>
-                <div className="ck-title">Desafio: {passo.unidade.nome}</div>
-                <div className="muted" style={{ fontSize: 13.5, marginTop: 4 }}>10 questões ou mais, de todas as lições · passe com 60% para abrir a próxima unidade</div>
-              </div>
-            </div>
-            <a href={`#/desafio/${passo.unidade.id}`} className="btn btn-primary btn-lg btn-block" style={{ marginTop: 16 }}>Fazer o desafio <ArrowRight /></a>
-          </div>
-        ) : (
-          <div className="ck-next">
-            <div className="eyebrow">Trilha concluída</div>
-            <div className="ck-title" style={{ marginTop: 8 }}>Agora é ritmo de prova</div>
-            <p className="muted" style={{ marginTop: 4, fontSize: 14 }}>Faça simulados completos e limpe o caderno de erros.</p>
-            <a href="#/simulado" className="btn btn-primary btn-lg btn-block" style={{ marginTop: 16 }}>Fazer um simulado <ArrowRight /></a>
-          </div>
-        )}
-      </section>
-
-      <div className="kpi-strip">
-        {kpis.map(([v, l, I]) => (
-          <div key={l} className="glass kpi-card">
-            <I className="kpi-ic" />
-            <b className="mono">{v}</b>
-            <span>{l}</span>
-          </div>
-        ))}
-      </div>
-
-      {NOVIDADES[0] && (state.vistoNovidades || '') < NOVIDADES[0].data && (
-        <a href="#/novidades" className="glass nov-banner hover-lift">
-          <span className="nov-ic"><Megaphone weight="duotone" /></span>
+      {cont && contU ? (
+        <a href={`#/licao/${cont.id}`} className="glass hc-next hover-lift">
+          <UnitIcon unidade={contU} size={44} />
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div className="eyebrow" style={{ color: 'var(--accent-text)' }}>Atualização do conteúdo</div>
-            <b style={{ display: 'block', marginTop: 2 }}>{NOVIDADES[0].titulo}</b>
+            <div className="eyebrow">{contRetomar ? 'Continue de onde parou' : 'Próxima parada'} · Unidade {contU.numero}</div>
+            <div className="hc-titulo">{cont.titulo}</div>
           </div>
-          <ArrowRight style={{ width: 18, color: 'var(--muted)', flex: 'none' }} />
+          <span className="btn btn-primary hc-cta">{ctaTxt} <ArrowRight /></span>
+        </a>
+      ) : passo?.tipo === 'desafio' ? (
+        <a href={`#/desafio/${passo.unidade.id}`} className="glass hc-next hover-lift">
+          <UnitIcon unidade={passo.unidade} size={44} />
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div className="eyebrow">Fim da unidade {passo.unidade.numero}</div>
+            <div className="hc-titulo">Desafio: {passo.unidade.nome}</div>
+          </div>
+          <span className="btn btn-primary hc-cta">Fazer o desafio <ArrowRight /></span>
+        </a>
+      ) : (
+        <a href="#/simulado" className="glass hc-next hover-lift">
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div className="eyebrow">Trilha concluída</div>
+            <div className="hc-titulo">Agora é ritmo de prova</div>
+          </div>
+          <span className="btn btn-primary hc-cta">Fazer um simulado <ArrowRight /></span>
         </a>
       )}
 
-      {dias <= 21 && dias >= 0 && (
-        <div className="reta glass">
-          <span className="reta-ic"><Flame /></span>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontWeight: 650, fontFamily: 'var(--font-display)', fontSize: 17 }}>Reta final: {dias === 0 ? 'é hoje!' : `${dias} dia${dias > 1 ? 's' : ''}`}</div>
-            <div className="muted" style={{ fontSize: 14 }}>Agora é revisão: assuntos campeões, caderno de erros e um simulado por dia para pegar ritmo de prova.</div>
-          </div>
-          <div className="row wrap" style={{ gap: 8 }}>
-            <a className="btn" href="#/revisao/erros">Meus erros</a>
-            <a className="btn" href="#/simulado">Simulado <ArrowRight /></a>
-          </div>
-        </div>
-      )}
-
-      <div className="grid home-split" style={{ marginTop: 16 }}>
-        <section className="glass card-lg">
-          <div className="row between" style={{ gap: 10, alignItems: 'flex-end' }}>
-            <div>
-              <h2 style={{ fontSize: 18 }}>Sua semana</h2>
-              <div className="muted" style={{ fontSize: 13.5, marginTop: 2 }}><b className="mono" style={{ color: 'var(--text)' }}>{horas(minSemana)}</b> de {metaH}h na meta</div>
-            </div>
-            <span className="chip mono">{Math.min(100, Math.round((minSemana / (metaH * 60)) * 100))}%</span>
-          </div>
-          <div className="week">
-            {semana.map((d) => (
-              <div key={d.key} className={`wk ${d.key === hoje() ? 'today' : ''}`}>
-                <span className="wk-bar"><span style={{ height: `${Math.min(100, (d.min / maxDia) * 100)}%` }} /></span>
-                <span className="wk-l">{DIAS[d.dia.getDay()]}</span>
-              </div>
-            ))}
-          </div>
-          <p className="muted" style={{ fontSize: 12.5 }}>Conta o tempo ativo em lições, questões, revisão e simulados.</p>
-        </section>
-
-      <div className="quick-grid">
-        {[
-          ['#/questoes', ListChecks, 'Questões', `${QUESTOES.length} no banco`],
-          ['#/revisao', Layers, 'Flashcards', devidos ? `${devidos} para hoje` : 'Nada pendente'],
-          ['#/revisao/erros', NotebookPen, 'Caderno de erros', nErros ? `${nErros} para refazer` : 'Tudo limpo'],
-          ['#/simulado', Timer, 'Simulado', state.simulados.length ? `Último: ${state.simulados.at(-1).acertos}/${state.simulados.at(-1).total}` : 'Teste seu nível'],
-        ].map(([href, I, t, sub]) => (
-          <a key={t} href={href} className="glass quick-card hover-lift">
-            <span className="qc-ic"><I weight="duotone" /></span>
-            <span style={{ minWidth: 0 }}>
-              <b>{t}</b>
-              <span className="muted">{sub}</span>
-            </span>
-          </a>
-        ))}
-      </div>
+      <div className="hc-atalhos">
+        {devidos > 0 && <a href="#/revisao" className="hc-chip"><Layers /> {devidos} cartões para hoje</a>}
+        {nErros > 0 && <a href="#/revisao/erros" className="hc-chip"><NotebookPen /> {nErros} erros para refazer</a>}
+        {dias <= 21 && dias >= 0 && <a href="#/simulado" className="hc-chip"><Timer /> Reta final: simulado</a>}
+        {novidade && <a href="#/novidades" className="hc-chip novo"><Megaphone /> Novidade no conteúdo</a>}
       </div>
 
-      <div className="grid g2" style={{ marginTop: 16 }}>
-        <section className="glass card-lg">
-          <div className="row between" style={{ marginBottom: 16 }}>
-            <div>
-              <h2 style={{ fontSize: 18 }}>O que mais cai</h2>
-              <div className="muted" style={{ fontSize: 13, marginTop: 2 }}>Média das 5 últimas provas</div>
-            </div>
-            <a href="#/provas" className="btn btn-ghost"><ChartColumn /> Ver tudo</a>
-          </div>
-          <div className="stack" style={{ gap: 10 }}>
-            {media.slice(0, 8).map((d) => (
-              <div className="hbar" key={d.id}>
-                <span style={{ color: 'var(--text-2)' }}>{d.curto}</span>
-                <div className="track"><span style={{ width: `${(d.media / 17.2) * 100}%`, background: d.cor }} /></div>
-                <span className="mono" style={{ textAlign: 'right', fontWeight: 650 }}>{d.media.toFixed(1)}</span>
-              </div>
-            ))}
-          </div>
-          <p className="muted" style={{ fontSize: 13, marginTop: 14 }}>
-            Questões por prova (de 50). Contabilidade Geral sozinha vale cerca de um terço da nota.
-          </p>
-        </section>
-
-        <section className="glass card-lg">
-          <h2 style={{ fontSize: 18 }}>Assuntos campeões</h2>
-          <div className="muted" style={{ fontSize: 13, margin: '2px 0 14px' }}>Caíram em várias edições</div>
-          <div className="stack" style={{ gap: 8 }}>
-            {campeoes.map(({ licao, vezes }) => {
-              const u = UNIDADE[licao.unidade]
-              const ok = feitas[licao.id]
-              return (
-                <a key={licao.id} href={`#/licao/${licao.id}`} className="q-row" style={{ padding: '10px 12px' }}>
-                  <span className="n" style={{ background: `color-mix(in srgb, ${u.cor} 18%, transparent)`, color: u.cor }}>{vezes}×</span>
-                  <span style={{ fontWeight: 560, fontSize: 14.5 }}>{licao.titulo}</span>
-                  {ok ? <CircleCheck style={{ width: 18, color: 'var(--ok)' }} /> : <ArrowRight style={{ width: 16, color: 'var(--muted)' }} />}
-                </a>
-              )
-            })}
-          </div>
-        </section>
-      </div>
-
-      <section className="glass card-lg" style={{ marginTop: 18 }}>
-        <h2 style={{ fontSize: 18 }}>Como é a prova</h2>
-        <div className="muted" style={{ fontSize: 13, marginTop: 2 }}>Exame do CFC · banca FGV</div>
-        <div className="notice">
-          <Sparkles />
-          <p>Estudantes a partir do <strong>5º semestre</strong> já podem prestar o exame.</p>
-        </div>
-        <div className="facts">
-          {[
-            [FileText, 'var(--text-2)', '50 questões', 'Alternativas A a D'],
-            [Target, 'var(--accent-text)', '25 acertos', 'Nota para aprovar'],
-            [Clock, 'var(--text-2)', '4 horas', 'Das 10h às 14h'],
-            [Calculator, 'var(--text-2)', 'Calculadora', 'HP 12C ou FX-82'],
-          ].map(([I, c, t, s]) => (
-            <div className="fact" key={t}>
-              <span className="fact-ic" style={{ color: c, background: `color-mix(in srgb, ${c} 14%, transparent)` }}><I /></span>
-              <div><strong>{t}</strong><span>{s}</span></div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <div className="hc-palco" aria-label={`Faltam ${faltam} lições até o CRC`} />
     </div>
   )
 }

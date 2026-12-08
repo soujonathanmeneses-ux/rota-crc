@@ -27,7 +27,7 @@ export default function TrilhaFundo() {
   const completa = !rota[0]
   const faltam = LICOES.length - Object.keys(state.licoes).length
   // no computador o caminhante fica no canto esquerdo, longe da coluna de conteúdo
-  const svg = useMemo(() => cenaTrilha(PAL[tema], 'bg', faltam, largo ? 70 : 300, { avatar: state.avatar, completa }), [tema, faltam, largo, state.avatar, completa])
+  const svg = useMemo(() => cenaTrilha(PAL[tema], 'bg', faltam, largo ? 230 : 300, { avatar: state.avatar, completa }), [tema, faltam, largo, state.avatar, completa])
   return (
     <div className="app-bg" aria-hidden="true">
       <div className="trilha-ceu" />

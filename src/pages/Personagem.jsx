@@ -1,5 +1,5 @@
 import { useStore } from '../lib/store.jsx'
-import { caminhanteSVG, AVATAR_PADRAO, PELES, CABELOS, CORES_CABELO, CHAPEUS, JAQUETAS, CORPOS } from '../components/avatar.js'
+import { caminhanteSVG, AVATAR_PADRAO, PELES, CABELOS, CORES_CABELO, CHAPEUS, JAQUETAS, GENEROS } from '../components/avatar.js'
 import { RotateCcw } from '../components/icons.jsx'
 
 function Grupo({ titulo, lista, valor, onPick, cor }) {
@@ -40,17 +40,17 @@ export default function Personagem() {
         <div>
           <span className="eyebrow">Quem faz a trilha</span>
           <h1 style={{ marginTop: 6 }}>Seu personagem</h1>
-          <p className="muted" style={{ marginTop: 8 }}>É ele que caminha no fundo do Início, rumo ao CRC. Deixe com a sua cara.</p>
+          <p className="muted" style={{ marginTop: 8 }}>É quem caminha no Início e aparece no mapa da Trilha, rumo ao CRC. Deixe com a sua cara.</p>
           <button className="btn btn-ghost" style={{ marginTop: 12 }} onClick={() => dispatch({ type: 'avatar', avatar: AVATAR_PADRAO })}><RotateCcw /> Voltar ao padrão</button>
         </div>
       </section>
       <section className="glass card-lg" style={{ marginTop: 18 }}>
+        <Grupo titulo="Personagem" lista={GENEROS} valor={av.genero || (av.corpo === 'curvas' ? 'fem' : 'masc')} onPick={set('genero')} />
         <Grupo titulo="Tom de pele" lista={PELES} valor={av.pele} onPick={set('pele')} cor />
         <Grupo titulo="Cabelo" lista={CABELOS} valor={av.cabelo} onPick={set('cabelo')} />
         <Grupo titulo="Cor do cabelo" lista={CORES_CABELO} valor={av.corCabelo} onPick={set('corCabelo')} cor />
         <Grupo titulo="Na cabeça" lista={CHAPEUS} valor={av.chapeu} onPick={set('chapeu')} />
         <Grupo titulo="Jaqueta" lista={JAQUETAS} valor={av.jaqueta} onPick={set('jaqueta')} cor />
-        <Grupo titulo="Corpo" lista={CORPOS} valor={av.corpo} onPick={set('corpo')} />
       </section>
     </div>
   )

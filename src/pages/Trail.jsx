@@ -1,6 +1,7 @@
 import { Check, Star, Trophy, BookOpen, Flame, Play, Lock, RotateCcw } from '../components/icons.jsx'
 import { useStore } from '../lib/store.jsx'
 import { UNIDADES, LICOES } from '../data/index.js'
+import TerrenoTrilha from '../components/TerrenoTrilha.jsx'
 import { licaoLiberada, licaoAprovada, desafioLiberado, desafioAprovado, proximoPasso, NOTA_MINIMA } from '../lib/trava.js'
 import { frequenciaLicao } from '../data/exams.js'
 import { UnitIcon, Bar } from '../components/ui.jsx'
@@ -37,7 +38,7 @@ export default function Trail() {
         </div>
       </div>
 
-      {UNIDADES.map((u) => {
+      {UNIDADES.map((u, k) => {
         const feitasU = u.licoes.filter((l) => feitas[l.id]).length
         return (
           <section key={u.id} id={`u-${u.id}`}>
@@ -64,7 +65,8 @@ export default function Trail() {
               </div>
             </div>
 
-            <div className="path">
+            <div className="path mapa">
+              <TerrenoTrilha indice={k} total={UNIDADES.length} avatar={state.avatar} atualId={prox?.id} />
               {u.licoes.map((l) => {
                 const off = OFFSETS[idx % OFFSETS.length]
                 idx++
@@ -80,6 +82,7 @@ export default function Trail() {
                       {ehProx && <span className="start-bubble">{fraca ? 'REFAZER' : Object.keys(feitas).length ? 'CONTINUE' : 'COMECE AQUI'}</span>}
                       <a
                         href={`#/licao/${l.id}`}
+                        data-id={l.id}
                         className={`node ${fraca ? `weak ${ehProx ? 'next' : ''}` : feito ? 'done' : ehProx ? 'next' : aberta ? 'idle' : 'idle locked'}`}
                         style={{ '--node-c': u.cor }}
                         aria-label={`${l.titulo}${feito ? ' (concluída)' : aberta ? '' : ' (bloqueada)'}`}
@@ -137,6 +140,11 @@ export default function Trail() {
           </section>
         )
       })}
+
+      <section className="cume glass">
+        <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M0 80 L44 22 L58 38 L72 14 L120 80Z" fill="var(--bg-2)"/><path d="M60 35 L72 14 L84 31 L77 28 L71 34 L65 29Z" fill="#fff" opacity=".85"/><line x1="72" y1="14" x2="72" y2="-2" stroke="var(--text)" stroke-width="1.6"/><path d="M72 -2 L92 3 L72 8Z" fill="#ffc53d"/></svg>
+        <div><b>Cume: CRC</b><p className="muted">O fim da trilha é a aprovação no Exame de Suficiência e o seu registro.</p></div>
+      </section>
     </div>
   )
 }

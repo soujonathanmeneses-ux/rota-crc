@@ -6,7 +6,6 @@ import { licaoLiberada, licaoAprovada, desafioLiberado, desafioAprovado, proximo
 import { frequenciaLicao } from '../data/exams.js'
 import { UnitIcon, Bar } from '../components/ui.jsx'
 
-const OFFSETS = [0, 70, 105, 70, 0, -70, -105, -70]
 
 export default function Trail() {
   const { state } = useStore()
@@ -16,6 +15,8 @@ export default function Trail() {
   const total = LICOES.length
   const nFeitas = Object.keys(feitas).length
   let idx = 0
+  const atualId = prox ? prox.id : passo?.tipo === 'desafio' ? `boss-${passo.unidade.id}` : null
+  const kAtual = prox ? UNIDADES.findIndex((u) => u.licoes.some((l) => l.id === prox.id)) : passo?.tipo === 'desafio' ? UNIDADES.findIndex((u) => u.id === passo.unidade.id) : UNIDADES.length
 
   return (
     <div className="page narrow">
@@ -38,108 +39,91 @@ export default function Trail() {
         </div>
       </div>
 
+      <div className="mapa-geral">
       {UNIDADES.map((u, k) => {
         const feitasU = u.licoes.filter((l) => feitas[l.id]).length
+        const temAtual = u.licoes.some((l) => l.id === atualId) || atualId === `boss-${u.id}`
+        const estado = temAtual ? 'atual' : k < kAtual ? 'feito' : 'futuro'
         return (
-          <section key={u.id} id={`u-${u.id}`}>
-            <div
-              className="unit-banner"
-              style={{
-                background: `color-mix(in srgb, ${u.cor} 11%, var(--glass))`,
-                color: 'var(--text)',
-                border: `1px solid color-mix(in srgb, ${u.cor} 30%, var(--line))`,
-                borderLeft: `5px solid ${u.cor}`,
-              }}
-            >
-              <div className="row" style={{ gap: 16, position: 'relative' }}>
-                <UnitIcon unidade={u} size={54} />
-                <div>
-                  <div className="unit-num">Unidade {u.numero} · {u.disciplinaNome}{u.novidade && <span className="chip ok" style={{ marginLeft: 8, padding: '1px 8px', fontSize: 11 }}>Novo no edital</span>}</div>
-                  <h2>{u.nome}</h2>
-                  <p style={{ opacity: 0.85, fontSize: 14, marginTop: 2 }}>{u.descricao}</p>
-                </div>
+          <section key={u.id} id={`u-${u.id}`} className="trecho">
+            <TerrenoTrilha indice={k} total={UNIDADES.length} avatar={state.avatar} atualId={temAtual ? atualId : null} estado={estado} />
+            <i className="trilho-eixo" aria-hidden="true" />
+            <header className="trecho-placa" style={{ '--uc': u.cor }}>
+              <UnitIcon unidade={u} size={42} />
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div className="unit-num">Unidade {u.numero} · {u.disciplinaNome}{u.novidade && <span className="chip ok" style={{ marginLeft: 8, padding: '1px 8px', fontSize: 11 }}>Novo</span>}</div>
+                <h2>{u.nome}</h2>
+                <div className="placa-prog"><span style={{ width: `${(feitasU / u.licoes.length) * 100}%` }} /></div>
               </div>
-              <div style={{ position: 'relative', textAlign: 'right', flex: 'none' }}>
-                <div className="mono" style={{ fontSize: 22, fontWeight: 700 }}>{feitasU}/{u.licoes.length}</div>
-                <div style={{ fontSize: 12, opacity: 0.8 }}>lições</div>
-              </div>
-            </div>
+              <b className="mono placa-n">{feitasU}/{u.licoes.length}</b>
+            </header>
 
-            <div className="path mapa">
-              <TerrenoTrilha indice={k} total={UNIDADES.length} avatar={state.avatar} atualId={prox?.id} />
-              {u.licoes.map((l) => {
-                const off = OFFSETS[idx % OFFSETS.length]
-                idx++
-                const feito = feitas[l.id]
-                const ehProx = prox && prox.id === l.id
-                const aberta = licaoLiberada(state, l.id).ok
-                const fraca = feito && !licaoAprovada(state, l.id)
-                const lado = off > 0 || (off === 0 && idx % 2 === 0) ? 'left' : 'right'
-                const freq = frequenciaLicao(l.id)
-                return (
-                  <div className="node-row" key={l.id}>
-                    <div className="node-wrap" style={{ transform: `translateX(calc(${off}px * var(--k, 1)))` }}>
-                      {ehProx && <span className="start-bubble">{fraca ? 'REFAZER' : Object.keys(feitas).length ? 'CONTINUE' : 'COMECE AQUI'}</span>}
-                      <a
-                        href={`#/licao/${l.id}`}
-                        data-id={l.id}
-                        className={`node ${fraca ? `weak ${ehProx ? 'next' : ''}` : feito ? 'done' : ehProx ? 'next' : aberta ? 'idle' : 'idle locked'}`}
-                        style={{ '--node-c': u.cor }}
-                        aria-label={`${l.titulo}${feito ? ' (concluída)' : aberta ? '' : ' (bloqueada)'}`}
-                      >
-                        {fraca ? <RotateCcw weight="bold" /> : feito ? <Check strokeWidth={3} /> : ehProx ? <Play fill="currentColor" /> : aberta ? <BookOpen /> : <Lock />}
-                      </a>
+            {u.licoes.map((l) => {
+              const off = Math.round(Math.sin(idx * 0.9) * 40)
+              idx++
+              const feito = feitas[l.id]
+              const ehProx = prox && prox.id === l.id
+              const aberta = licaoLiberada(state, l.id).ok
+              const fraca = feito && !licaoAprovada(state, l.id)
+              const freq = frequenciaLicao(l.id)
+              return (
+                <div className={`node-row ${ehProx ? 'eh-atual' : ''}`} key={l.id} style={{ '--off': off }}>
+                  <a
+                    href={`#/licao/${l.id}`}
+                    data-id={l.id}
+                    className={`node ${fraca ? `weak ${ehProx ? 'next' : ''}` : feito ? 'done' : ehProx ? 'next' : aberta ? 'idle' : 'idle locked'}`}
+                    style={{ '--node-c': u.cor }}
+                    aria-label={`${l.titulo}${feito ? ' (concluída)' : aberta ? '' : ' (bloqueada)'}`}
+                  >
+                    {fraca ? <RotateCcw weight="bold" /> : feito ? <Check strokeWidth={3} /> : ehProx ? <Play fill="currentColor" /> : aberta ? <BookOpen /> : <Lock />}
+                  </a>
+                  <a href={`#/licao/${l.id}`} className={`node-label ${aberta || feito ? '' : 'trancada'}`} tabIndex={-1}>
+                    {ehProx && <span className="etapa">{fraca ? 'Refazer' : nFeitas ? 'Você está aqui' : 'Comece aqui'}</span>}
+                    <span className="nl-titulo">{l.titulo}</span>
+                    <small>
                       {feito && (
-                        <div className="stars" aria-label={`${feito.estrelas} estrelas`}>
-                          {[1, 2, 3].map((s) => (
-                            <Star key={s} fill={s <= feito.estrelas ? 'var(--warn)' : 'none'} style={{ color: s <= feito.estrelas ? 'var(--warn)' : 'var(--line-strong)' }} />
+                        <span className="stars" aria-label={`${feito.estrelas} estrelas`}>
+                          {[1, 2, 3].map((st) => (
+                            <Star key={st} fill={st <= feito.estrelas ? 'var(--warn)' : 'none'} style={{ color: st <= feito.estrelas ? 'var(--warn)' : 'var(--line-strong)' }} />
                           ))}
-                        </div>
+                        </span>
                       )}
-                      <div className={`node-label ${lado}`}>
-                        {l.titulo}
-                        <small>
-                          <span>{l.tempo} min</span>
-                          {freq.vezes > 0 && (
-                            <span style={{ color: 'var(--warn)', display: 'inline-flex', alignItems: 'center', gap: 3 }}>
-                              <Flame style={{ width: 12, height: 12 }} />
-                              {freq.vezes}× nas provas
-                            </span>
-                          )}
-                        </small>
-                      </div>
-                    </div>
-                  </div>
-                )
-              })}
-              <div className="node-row" style={{ height: 130 }}>
-                <div className="node-wrap" style={{ transform: 'translateX(0)' }}>
-                  {(() => {
-                    const ok = desafioAprovado(state, u.id)
-                    const livre = desafioLiberado(state, u.id).ok
-                    const atual = passo?.tipo === 'desafio' && passo.unidade.id === u.id
-                    const melhor = state.desafios?.[u.id]?.melhor
-                    return (
-                      <>
-                        {atual && <span className="start-bubble">DESAFIO</span>}
-                        <a href={`#/desafio/${u.id}`} className={`node boss ${ok ? 'done' : atual ? 'next' : livre ? '' : 'idle locked'}`} style={{ '--node-c': ok ? 'var(--warn)' : u.cor }} aria-label={`Desafio da unidade ${u.nome}${livre ? '' : ' (bloqueado)'}`}>
-                          {livre ? <Trophy /> : <Lock />}
-                        </a>
-                        <div className="node-label right" style={{ top: 22 }}>
-                          Desafio da unidade
-                          <small>
-                            <span>{ok ? `Aprovado · melhor ${Math.round(melhor * 100)}%` : typeof melhor === 'number' ? `Melhor ${Math.round(melhor * 100)}% · precisa de ${Math.round(NOTA_MINIMA * 100)}%` : livre ? `Passe com ${Math.round(NOTA_MINIMA * 100)}% para abrir a próxima unidade` : 'Abre ao concluir todas as lições'}</span>
-                          </small>
-                        </div>
-                      </>
-                    )
-                  })()}
+                      <span>{l.tempo} min</span>
+                      {freq.vezes > 0 && (
+                        <span style={{ color: 'var(--warn)', display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+                          <Flame style={{ width: 12, height: 12 }} />
+                          {freq.vezes}× nas provas
+                        </span>
+                      )}
+                    </small>
+                  </a>
                 </div>
-              </div>
-            </div>
+              )
+            })}
+            {(() => {
+              const off = Math.round(Math.sin(idx * 0.9) * 40)
+              idx++
+              const ok = desafioAprovado(state, u.id)
+              const livre = desafioLiberado(state, u.id).ok
+              const atual = passo?.tipo === 'desafio' && passo.unidade.id === u.id
+              const melhor = state.desafios?.[u.id]?.melhor
+              return (
+                <div className={`node-row boss-row ${atual ? 'eh-atual' : ''}`} style={{ '--off': off }}>
+                  <a href={`#/desafio/${u.id}`} data-id={`boss-${u.id}`} className={`node boss ${ok ? 'done' : atual ? 'next' : livre ? '' : 'idle locked'}`} style={{ '--node-c': ok ? 'var(--warn)' : u.cor }} aria-label={`Desafio da unidade ${u.nome}${livre ? '' : ' (bloqueado)'}`}>
+                    {livre ? <Trophy /> : <Lock />}
+                  </a>
+                  <a href={`#/desafio/${u.id}`} className={`node-label ${livre ? '' : 'trancada'}`} tabIndex={-1}>
+                    {atual && <span className="etapa">Você está aqui</span>}
+                    <span className="nl-titulo">Desafio da unidade</span>
+                    <small><span>{ok ? `Aprovado · melhor ${Math.round(melhor * 100)}%` : typeof melhor === 'number' ? `Melhor ${Math.round(melhor * 100)}% · precisa de ${Math.round(NOTA_MINIMA * 100)}%` : livre ? `Passe com ${Math.round(NOTA_MINIMA * 100)}% para abrir a próxima unidade` : 'Abre ao concluir todas as lições'}</span></small>
+                  </a>
+                </div>
+              )
+            })()}
           </section>
         )
       })}
+      </div>
 
       <section className="cume glass">
         <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M0 80 L44 22 L58 38 L72 14 L120 80Z" fill="var(--bg-2)"/><path d="M60 35 L72 14 L84 31 L77 28 L71 34 L65 29Z" fill="#fff" opacity=".85"/><line x1="72" y1="14" x2="72" y2="-2" stroke="var(--text)" stroke-width="1.6"/><path d="M72 -2 L92 3 L72 8Z" fill="#ffc53d"/></svg>

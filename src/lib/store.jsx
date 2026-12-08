@@ -64,6 +64,8 @@ function reducer(s, a) {
       return { ...s, tema: a.tema }
     case 'meta':
       return { ...s, meta: { ...s.meta, ...a.meta } }
+    case 'avatar':
+      return { ...s, avatar: a.avatar }
     case 'nome':
       return { ...s, nome: a.nome }
     case 'resposta': {

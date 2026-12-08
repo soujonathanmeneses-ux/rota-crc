@@ -1,0 +1,127 @@
+// Personagem do Rota CRC: o caminhante da trilha, editável pelo aluno.
+// Gera só SVG (string), leve o bastante para animar no celular.
+
+export const PELES = [
+  { id: 'p1', nome: 'Clara', c: '#f1c9a5', d: '#d6a985' },
+  { id: 'p2', nome: 'Média clara', c: '#d9a27a', d: '#bb835c' },
+  { id: 'p3', nome: 'Média', c: '#b97a50', d: '#995e38' },
+  { id: 'p4', nome: 'Morena', c: '#8a5534', d: '#6b3f24' },
+  { id: 'p5', nome: 'Escura', c: '#5b3520', d: '#3f2413' },
+  { id: 'p6', nome: 'Retinta', c: '#3b2214', d: '#28160c' },
+]
+export const CABELOS = [
+  { id: 'dreads', nome: 'Dreads' },
+  { id: 'curto', nome: 'Curto' },
+  { id: 'black', nome: 'Black power' },
+  { id: 'rabo', nome: 'Rabo de cavalo' },
+  { id: 'coque', nome: 'Coque' },
+  { id: 'longo', nome: 'Liso longo' },
+  { id: 'trancas', nome: 'Tranças' },
+]
+export const CORES_CABELO = [
+  { id: 'preto', nome: 'Preto', c: '#17100b', l: '#2c1f15' },
+  { id: 'castanho', nome: 'Castanho', c: '#4a2c18', l: '#6b4328' },
+  { id: 'ruivo', nome: 'Ruivo', c: '#8a3b1a', l: '#a9542c' },
+  { id: 'loiro', nome: 'Loiro', c: '#c99a4a', l: '#e0b868' },
+  { id: 'grisalho', nome: 'Grisalho', c: '#8d8d8d', l: '#b3b3b3' },
+]
+export const CHAPEUS = [
+  { id: 'bone', nome: 'Boné' },
+  { id: 'gorro', nome: 'Gorro' },
+  { id: 'nenhum', nome: 'Sem chapéu' },
+]
+export const JAQUETAS = [
+  { id: 'petroleo', nome: 'Petróleo', c: '#2f5d62', d: '#244a4e', l: '#3b7177' },
+  { id: 'vinho', nome: 'Vinho', c: '#7a2f3b', d: '#5e232d', l: '#924150' },
+  { id: 'azul', nome: 'Azul', c: '#2f4f86', d: '#243d69', l: '#3d63a3' },
+  { id: 'oliva', nome: 'Oliva', c: '#55603a', d: '#424b2c', l: '#6a774a' },
+  { id: 'grafite', nome: 'Grafite', c: '#3a3f4b', d: '#2b2f38', l: '#4b5160' },
+  { id: 'terracota', nome: 'Terracota', c: '#a4532f', d: '#843f22', l: '#bd6a43' },
+]
+export const CORPOS = [
+  { id: 'reto', nome: 'Reto' },
+  { id: 'curvas', nome: 'Com curvas' },
+]
+
+export const AVATAR_PADRAO = { pele: 'p5', cabelo: 'dreads', corCabelo: 'preto', chapeu: 'bone', jaqueta: 'petroleo', corpo: 'reto' }
+
+const ach = (lista, id) => lista.find((x) => x.id === id) || lista[0]
+
+// cabelo atrás da cabeça (desenhado antes do rosto); balança com o passo quando é solto
+function cabeloTras(tipo, h) {
+  const balanca = (inner, ang = 4) => `<g>${inner}<animateTransform attributeName="transform" type="rotate" values="0 -4 -86;${ang} -4 -86;0 -4 -86" dur=".5s" repeatCount="indefinite"/></g>`
+  const fio = (x, dx, y, w, cor) => `<path d="M${x} -86 C ${x - 1.5} -82, ${x - 2 + dx} -78, ${x - 1.5 + dx} ${y}" stroke="${cor}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`
+  switch (tipo) {
+    case 'dreads':
+      return balanca([[-1.5, -1, -74, 2.6], [-3, -2, -71, 2.8], [-4.5, -3, -68, 2.8], [-6, -4, -70, 2.7], [-7, -6, -73, 2.5]].map(([x, dx, y, w]) => fio(x, dx, y, w, h.c)).join('') + fio(-3, -2, -69, .8, h.l) + fio(-6, -4, -68, .8, h.l))
+    case 'trancas':
+      return balanca([[-2, -1, -66, 2], [-4, -2, -64, 2], [-6, -3, -65, 2], [-7.5, -5, -67, 1.9]].map(([x, dx, y, w]) => fio(x, dx, y, w, h.c)).join('') + [-66, -64].map((y, i) => `<circle cx="${-3.5 - i * 2.5}" cy="${y}" r="1.4" fill="#ffc53d"/>`).join(''))
+    case 'black':
+      return `<circle cx="-1" cy="-87" r="10.5" fill="${h.c}"/><circle cx="-4" cy="-90" r="3" fill="${h.l}" opacity=".35"/>`
+    case 'rabo':
+      return `<path d="M-6 -88 C -2 -92, 6 -92, 7 -87 L -6 -83Z" fill="${h.c}"/>` + balanca(`<path d="M-6 -86 C -12 -85, -15 -80, -14 -72 C -12 -76, -10 -80, -5 -82Z" fill="${h.c}"/>`, 8)
+    case 'coque':
+      return `<circle cx="-6" cy="-92" r="4.2" fill="${h.c}"/><path d="M-6 -88 C -2 -92, 6 -92, 7 -87 L -6 -83Z" fill="${h.c}"/>`
+    case 'longo':
+      return balanca(`<path d="M-6 -89 C -1 -93, 7 -92, 7.5 -87 L 4 -84 C 1 -86, -2 -84, -3 -80 C -3.5 -76, -4 -72, -3 -68 L -9 -68 C -10 -74, -9 -84, -6 -89Z" fill="${h.c}"/>`, 3)
+    default: // curto
+      return `<path d="M-6 -86 C -6.5 -82, -5 -79, -3 -78.5 C -3.5 -82, -2.5 -85, -1 -86Z" fill="${h.c}"/>`
+  }
+}
+
+// topo do cabelo quando não há chapéu
+function cabeloTopo(tipo, h) {
+  if (tipo === 'black') return `<path d="M-9 -88 C -9 -98, 9 -99, 9 -89 C 6 -93, -5 -94, -9 -88Z" fill="${h.c}"/>`
+  return `<path d="M-6 -85 C -6.5 -93, 7 -94, 8 -86.5 C 5 -89, 0 -89.5, -2.5 -87.5 C -4 -86.5, -5 -85.5, -6 -85Z" fill="${h.c}"/>`
+}
+
+function chapeu(tipo) {
+  if (tipo === 'gorro') return `<path d="M-7 -85 C -7.5 -96, 8 -97, 8.5 -86Z" fill="#c0392b"/><rect x="-7.5" y="-87.5" width="16.5" height="3.6" rx="1.6" fill="#962d22"/><circle cx="0.5" cy="-96.5" r="2.4" fill="#e8e1d5"/>`
+  if (tipo === 'bone') return `<path d="M-6.5 -86 C -6.5 -94, 7 -95, 7.5 -86.5 L 13 -86 C 13.5 -85, 12 -84.6, 10 -84.8 L -6.5 -85Z" fill="#ffc53d"/><path d="M-6.5 -86 L 7.5 -86.5 L 7.5 -85.2 L -6.5 -84.8Z" fill="#d4960f"/>`
+  return ''
+}
+
+// x, y: posição dos pés; s: escala; animar: false deixa parado (prévia estática)
+export function caminhanteSVG(av = AVATAR_PADRAO, { x = 0, y = 0, s = 1, animar = true } = {}) {
+  const a = { ...AVATAR_PADRAO, ...av }
+  const pele = ach(PELES, a.pele), h = ach(CORES_CABELO, a.corCabelo), j = ach(JAQUETAS, a.jaqueta)
+  const C = { pants: '#3a3d48', pantsD: '#2b2e37', boot: '#5b3a20', bootL: '#7a5130', pack: '#ffc53d', packD: '#d4960f', roll: '#6f7d5a', pole: '#9aa3b2' }
+  const rot = (vals, begin = 0) => (animar ? `<animateTransform attributeName="transform" type="rotate" additive="sum" values="${vals}" keyTimes="0;.5;.75;1" dur="1s" begin="${begin}s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1"/>` : '')
+  const perna = (tom, begin, fixo) => `<g transform="translate(0 -38) rotate(${animar ? 0 : fixo})">${rot('-26;22;0;-26', begin)}
+      <path d="M-4.2 0 L4.2 0 L3.6 19 L-3.2 19Z" fill="${tom}"/>
+      <g transform="translate(0.2 18) rotate(${animar ? 0 : 6})">${rot('4;12;48;4', begin)}
+        <path d="M-3.2 0 L3.4 0 L2.8 17 L-2.6 17Z" fill="${C.pantsD}"/>
+        <path d="M-3.4 15.5 L3.4 15.5 C 6 15.5, 9.5 17, 9.5 20 L -3.6 20Z" fill="${C.boot}"/>
+        <path d="M-3.6 19 L9.5 19 L9.5 20.4 L-3.6 20.4Z" fill="${C.bootL}"/>
+      </g></g>`
+  const braco = (tom, begin, bastao, fixo) => `<g transform="translate(1 -62) rotate(${animar ? 0 : fixo})">${rot('18;-22;0;18', begin)}
+      <rect x="-2.8" y="0" width="5.6" height="15" rx="2.8" fill="${tom}"/>
+      <g transform="translate(0 13.5)"><g transform="rotate(-28)"><rect x="-2.4" y="0" width="4.8" height="13" rx="2.4" fill="${tom}"/><circle cx="0" cy="13.5" r="2.6" fill="${pele.c}"/>
+        ${bastao ? `<line x1="0" y1="10" x2="0" y2="40" stroke="${C.pole}" stroke-width="1.6" stroke-linecap="round" transform="rotate(28 0 13)"/>` : ''}</g></g></g>`
+  const tronco = a.corpo === 'curvas'
+    ? `M-6.5 -70 C -1 -73, 6.5 -72, 8.5 -66 C 10.5 -60, 8 -54, 7.5 -50 C 8.5 -46, 10 -41, 9 -37 L -7 -36 C -8 -46, -7 -60, -6.5 -70Z`
+    : `M-7 -70 C -1 -73, 7 -72, 9 -66 C 11 -58, 10 -46, 8 -37 L -7 -36 C -8 -48, -8 -60, -7 -70Z`
+  const balanco = animar ? `<animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0;0 -2;0 0" dur="1s" repeatCount="indefinite"/>` : ''
+  return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="2" cy="1" rx="17" ry="2.8" fill="#000" opacity=".22"/>
+    <g>${balanco}
+      ${braco(j.d, -0.5, false, -16)}
+      ${perna(C.pantsD, -0.5, 18)}
+      <path d="M-19 -70 C -20 -58, -20 -46, -17 -36 L -6 -36 L -5 -70Z" fill="${C.pack}"/>
+      <path d="M-19 -70 C -20 -58, -20 -46, -17 -36 L -14 -36 C -16 -48, -16 -60, -15 -70Z" fill="${C.packD}"/>
+      <rect x="-17" y="-55" width="11" height="2.2" rx="1" fill="${C.packD}"/>
+      <rect x="-21" y="-78" width="15" height="8" rx="4" fill="${C.roll}"/>
+      ${perna(C.pants, 0, -20)}
+      <path d="${tronco}" fill="${j.c}"/>
+      <path d="M2 -70 C 7 -70, 10 -64, 9 -54 L 6 -54 C 6 -62, 5 -67, 2 -70Z" fill="${j.l}"/>
+      <path d="M-7 -40 L 8 -40 L 8 -37 L -7 -36Z" fill="${j.d}"/>
+      <path d="M-6 -68 L -3 -66 L -3 -44 L -6 -44Z" fill="${C.packD}"/>
+      ${cabeloTras(a.cabelo, h)}
+      <rect x="-1.5" y="-75" width="5" height="5" fill="${pele.d}"/>
+      <path d="M-5 -86 C -5 -92, 6 -93, 8 -86 L 10.5 -82.5 L 8.2 -81.8 C 8 -78, 5 -75.5, 1 -75.5 C -3 -75.5, -5.5 -79, -5 -86Z" fill="${pele.c}"/>
+      ${a.cabelo === 'curto' || a.cabelo === 'rabo' || a.cabelo === 'coque' ? cabeloTras('curto', h) : ''}
+      <circle cx="-0.5" cy="-82.5" r="1.6" fill="${pele.d}"/>
+      <circle cx="5.6" cy="-84.6" r=".8" fill="#17100b"/>
+      ${a.chapeu === 'nenhum' ? cabeloTopo(a.cabelo, h) : chapeu(a.chapeu)}
+      ${braco(j.c, 0, true, 14)}
+    </g></g>`
+}

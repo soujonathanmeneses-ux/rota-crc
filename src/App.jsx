@@ -1,5 +1,6 @@
 import { useRoute } from './lib/router.js'
-import { Backdrop, Sidebar, Topbar, BottomNav } from './components/Shell.jsx'
+import { Sidebar, Topbar, BottomNav } from './components/Shell.jsx'
+import TrilhaFundo from './components/TrilhaFundo.jsx'
 import Home from './pages/Home.jsx'
 import Trail from './pages/Trail.jsx'
 import Lesson from './pages/Lesson.jsx'
@@ -13,6 +14,7 @@ import More from './pages/More.jsx'
 import Questoes from './pages/Questoes.jsx'
 import Conquistas from './pages/Conquistas.jsx'
 import Novidades from './pages/Novidades.jsx'
+import Personagem from './pages/Personagem.jsx'
 import { useEffect, useRef } from 'react'
 import { useStore } from './lib/store.jsx'
 
@@ -31,6 +33,7 @@ const TITULOS = {
   questoes: 'Banco de questões',
   conquistas: 'Níveis e conquistas',
   novidades: 'Atualizações',
+  personagem: 'Seu personagem',
 }
 
 function Pagina({ rota }) {
@@ -64,6 +67,8 @@ function Pagina({ rota }) {
       return <Conquistas />
     case 'novidades':
       return <Novidades />
+    case 'personagem':
+      return <Personagem />
     default:
       return <Home />
   }
@@ -99,7 +104,7 @@ export default function App() {
   useTempoDeEstudo(rota)
   return (
     <>
-      <Backdrop />
+      <TrilhaFundo />
       <div className="app">
         <Sidebar rota={rota} />
         <main className="main">

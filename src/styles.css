@@ -957,3 +957,42 @@ select option { background: var(--bg-2); color: var(--text); }
 .nov-banner { display: flex; align-items: center; gap: 14px; padding: 14px 16px; margin-top: 16px; border-color: var(--border-brand); }
 .plan-split { padding: 14px 18px; font-size: 14.5px; color: var(--text-2); }
 .plan-split.warn { border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); background: color-mix(in srgb, var(--warn-bg) 60%, var(--glass)); }
+
+/* ---------- fundo: trilha de montanha ---------- */
+.trilha-ceu { position: absolute; inset: 0; background: linear-gradient(var(--bg) 35%, color-mix(in srgb, var(--bg) 70%, #5b3f2a)); }
+:root[data-theme='light'] .trilha-ceu { background: linear-gradient(var(--bg) 35%, #f8ead0); }
+.trilha-cena { position: absolute; left: 0; right: 0; bottom: 0; height: min(46vh, 440px); -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
+.trilha-cena svg { width: 100%; height: 100%; display: block; }
+@media (min-width: 901px) { .trilha-cena { left: 264px; } }
+.trilha-cena .loop { animation: tpan linear infinite; }
+@keyframes tpan { from { transform: translateX(0); } to { transform: translateX(-780px); } }
+.trilha-cena .far { animation-duration: 160s; } .trilha-cena .mid { animation-duration: 70s; } .trilha-cena .near { animation-duration: 22s; } .trilha-cena .front { animation-duration: 12s; }
+.trilha-cena .bird { animation: tfly 26s linear infinite; }
+@keyframes tfly { from { transform: translate(820px, 0); } to { transform: translate(-80px, -30px); } }
+.trilha-cena .wing { transform-box: fill-box; transform-origin: 50% 100%; animation: tflap .5s ease-in-out infinite alternate; }
+@keyframes tflap { to { transform: scaleY(-.6); } }
+@media (prefers-reduced-motion: reduce) { .trilha-cena .loop, .trilha-cena .bird, .trilha-cena .wing { animation: none; } }
+.trilha-cena.so-ceu { height: min(36vh, 340px); opacity: .9; }
+/* nomes das lições legíveis sobre qualquer fundo */
+.node-label { background: color-mix(in srgb, var(--bg) 82%, transparent); padding: 6px 10px; border-radius: 10px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+/* editor do personagem */
+.av-hero { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: center; }
+.av-palco { position: relative; height: 220px; border-radius: var(--r-lg); overflow: hidden; background: linear-gradient(var(--bg-2), color-mix(in srgb, var(--bg-2) 70%, #f6c98a)); }
+.av-chao { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: color-mix(in srgb, #b9996a 55%, var(--bg-2)); }
+.av-fig { position: absolute; inset: 0 0 18px; }
+.av-fig svg { width: 100%; height: 100%; display: block; }
+.av-grupo + .av-grupo { margin-top: 18px; }
+.av-opcoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.av-op { font: inherit; font-size: 14px; font-weight: 600; min-height: 40px; padding: 8px 14px; border-radius: 10px; border: 1.5px solid var(--line-strong); background: var(--glass); color: var(--text); cursor: pointer; }
+.av-op.on { border-color: var(--brand); background: var(--brand-soft); }
+.av-op.cor { width: 44px; height: 44px; padding: 5px; border-radius: 50%; }
+.av-op .sw { display: block; width: 100%; height: 100%; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+.av-op.cor.on { border-width: 3px; }
+@media (max-width: 600px) { .av-hero { grid-template-columns: 1fr; } .av-palco { height: 200px; } }
+@media (max-width: 600px) {
+  .node-label { width: 128px; padding: 4px 7px; }
+}
+@media (max-width: 900px) {
+  /* no celular a cena fica acima da barra de navegação */
+  .trilha-cena { bottom: calc(64px + env(safe-area-inset-bottom)); height: min(40vh, 360px); }
+}

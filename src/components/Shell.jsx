@@ -1,4 +1,4 @@
-import { House, Route, ChartColumn, Timer, Layers, Gauge, CalendarDays, Ellipsis, Flame, Sun, Moon, Zap, ListChecks, Trophy } from './icons.jsx'
+import { House, Route, ChartColumn, Timer, Layers, Gauge, CalendarDays, Ellipsis, Flame, Sun, Moon, Zap, ListChecks, Trophy, Footprints } from './icons.jsx'
 import { Logo, Wordmark, Insignia } from './ui.jsx'
 import { CENARIO } from './cenario.js'
 import { useStore, nivel } from '../lib/store.jsx'
@@ -13,6 +13,7 @@ const NAV = [
   { to: '/desempenho', label: 'Desempenho', icon: Gauge, match: ['desempenho'] },
   { to: '/conquistas', label: 'Níveis e conquistas', short: 'Conquistas', icon: Trophy, match: ['conquistas'] },
   { to: '/plano', label: 'Plano de estudos', icon: CalendarDays, match: ['plano', 'sync'] },
+  { to: '/personagem', label: 'Seu personagem', short: 'Personagem', icon: Footprints, match: ['personagem'] },
 ]
 
 const MOBILE = [NAV[0], NAV[1], NAV[2], NAV[4], { to: '/mais', label: 'Mais', icon: Ellipsis, match: ['mais', 'provas', 'desempenho', 'plano', 'simulado', 'conquistas', 'sync', 'novidades', 'personagem'] }]
